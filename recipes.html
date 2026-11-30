@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Everyday Egyptian recipes with the real cost for your family, worked out from this month's prices.">
+<meta name="theme-color" content="#b8492a">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mezanety – Recipes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=19">
+<script src="i18n.js?v=19"></script>
+<script src="i18n-ar.js?v=19"></script>
+<meta property="og:title" content="Mezanety – Recipes">
+<meta property="og:description" content="Everyday Egyptian recipes with the real cost for your family, worked out from this month's prices.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin-bottom:22px}
+.rc{border:1.5px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:90px}
+.rc:target{border-color:var(--red);box-shadow:0 0 0 4px var(--redbg)}
+.rc h3{margin:0}
+.rtop{display:flex;justify-content:space-between;align-items:flex-start}.rtop .ico{margin:0}
+.rc{background:var(--card)}
+.rc .ar{font-size:18px;color:var(--muted)}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.price b{font:800 24px Cairo,sans-serif}
+details summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center;color:var(--green)}
+details ul,details ol{padding-inline-start:20px;margin:6px 0 10px}
+details li{margin-bottom:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.filters2{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:-8px 0 18px}
+.filters2 .chips{margin:0}#mineBox{display:flex;align-items:center;gap:10px}
+.mine{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer;font-weight:500}
+.mine:has(input:checked){border-color:var(--green);background:var(--greenbg)}
+.mine input{width:18px;height:18px;accent-color:var(--green)}
+.allerg{font-size:13px;color:var(--muted)}.allerg b{color:var(--red);font-weight:600}
+@media(max-width:800px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html" class="on" aria-current="page">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
+<header class="page-head"><div class="wrap">
+  <div>
+  <span class="eyebrow" id="eyeCount">43 Egyptian dishes</span>
+  <h1>Recipes</h1>
+  <p>Everyday Egyptian dishes with the real cost for your family, worked out from this month's prices.</p>
+  </div>
+  <div class="head-word" aria-hidden="true"><span>وصفات</span></div>
+</div></header>
+<main id="main" class="wrap band">
+  <div class="filters">
+    <div><label for="q">Search</label><input id="q" type="search" placeholder="e.g. koshary, eggs, ملوخية"></div>
+    <div><label for="meal">Meal</label><select id="meal"><option value="">Any</option><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option><option value="snack">Snack</option></select></div>
+    <div><label for="max">Max per person</label><select id="max"><option value="">Any price</option><option value="15">Under 15 EGP</option><option value="30">Under 30 EGP</option><option value="60">Under 60 EGP</option></select></div>
+    <div><label for="people">Cost for</label><select id="people"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option></select></div>
+  </div>
+  <div class="filters2">
+    <div class="chips" id="types" role="group" aria-label="Main ingredient"></div>
+    <span id="mineBox"></span>
+  </div>
+  <p class="muted small" id="count"></p>
+  <div class="grid" id="list"></div>
+</main>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS &amp; JavaScript</span></div></div></footer>
+<script src="data.js?v=19"></script>
+<script src="common.js?v=19"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const TYPEICON = {"veg": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M8 32C8 16 18 7 33 7c0 15-9 25-25 25z\" fill=\"#1f6e45\" opacity=\".25\"/><path d=\"M8 32C8 16 18 7 33 7c0 15-9 25-25 25zM8 32L24 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "egg": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M20 5c7 0 12 11 12 18a12 12 0 0 1-24 0C8 16 13 5 20 5z\" fill=\"#f3d7b8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"16\" rx=\"2\" ry=\"4\" fill=\"#fff\"/></svg>", "dairy": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M14 5h12v6l4 6v18H10V17l4-6z\" fill=\"#fff\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10 22h20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"28\" r=\"2.5\" fill=\"#1f6e45\"/></svg>", "chicken": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M24 6c6 0 10 4 10 10s-6 10-12 9l-7 7a3 3 0 1 1-4-1 3 3 0 1 1-1-4l7-7c-1-8 2-14 7-14z\" fill=\"#f3d7b8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "beef": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M10 9c10-4 22 2 22 12s-8 12-16 12S5 27 6 19c1-5 2-8 4-10z\" fill=\"#d93d22\" opacity=\".85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"24\" cy=\"19\" rx=\"4\" ry=\"3\" fill=\"#fff\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "fish": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M5 20c6-9 18-9 24 0c-6 9-18 9-24 0zM29 20l7-6v12z\" fill=\"#1f6e45\" opacity=\".18\"/><path d=\"M5 20c6-9 18-9 24 0c-6 9-18 9-24 0zM29 20l7-6v12z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"18\" r=\"1.8\" fill=\"currentColor\"/></svg>"};
+  const typeName = {veg:t("Vegetarian"),egg:t("Eggs"),dairy:t("Dairy"),chicken:t("Chicken"),beef:t("Beef"),fish:t("Fish")};
+  const amount = (id, q) => { const it = ITEM[id];
+    if (it.unit==="pc") return (Math.round(q*10)/10) + (id==="eggs"?"":id==="bread"?t(" loaves"):t(" pcs"));
+    return q >= 1000 ? (Math.round(q/100)/10) + t(it.unit==="L"?" L":" kg") : Math.round(q) + t(it.unit==="L"?" ml":" g"); };
+  let type = "";
+  const prefs = getPrefs();
+  $("eyeCount").textContent = t("{n} Egyptian dishes",{n:RECIPES.length});
+  $("types").innerHTML = [["","All"],["veg","Vegetarian"],["egg","Eggs"],["dairy","Dairy"],["chicken","Chicken"],["beef","Beef"],["fish","Fish"]]
+    .map(([v,l]) => `<button type="button" data-v="${v}" class="${v===""?"on":""}" aria-pressed="${v===""}">${t(l)}</button>`).join("");
+  $("types").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    type = b.dataset.v; $("types").querySelectorAll("button").forEach(x => { x.classList.toggle("on", x===b); x.setAttribute("aria-pressed", x===b); }); smooth(); });
+  $("mineBox").innerHTML = prefs.done
+    ? `<label class="mine"><input type="checkbox" id="mine" checked> Only dishes that fit my tastes &amp; allergies</label> <a class="small" href="planner.html#survey">Edit</a>`
+    : `<a class="btn ghost small" href="planner.html#survey">Filter by allergies &amp; tastes</a>`;
+  function render(){
+    const q = $("q").value.trim().toLowerCase(), meal = $("meal").value, max = +$("max").value || Infinity, n = +$("people").value;
+    const mine = $("mine") && $("mine").checked;
+    const list = RECIPES.filter(r => (!meal || r.meals.includes(meal)) && costPerServing(r) <= max && (!type || r.type===type) && (!mine || prefsAllow(r, prefs)) &&
+      (!q || r.name.toLowerCase().includes(q) || r.ar.includes(q) || Object.keys(r.ing).some(i => ITEM[i].name.toLowerCase().includes(q) || ITEM[i].ar.includes(q))))
+      .sort((a,b) => costPerServing(a) - costPerServing(b));
+    $("count").textContent = t(list.length===1 ? "{n} recipe, cheapest first" : "{n} recipes, cheapest first",{n:list.length});
+    $("list").innerHTML = list.length ? list.map(r => {
+      const c = costPerServing(r);
+      return `<article class="rc lift" id="${r.id}" style="view-transition-name:rc-${r.id}">
+        <div class="rtop"><span class="ico">${TYPEICON[r.type]}</span><span class="tag grey">${t("{n} min",{n:r.time})}</span></div>
+        <div class="meta">${r.meals.map(m => `<span class="tag">${t(m)}</span>`).join("")}<span class="tag grey">${typeName[r.type]}</span></div>
+        <h3>${esc(r.name)}</h3><span class="ar" data-notr>${r.ar}</span>
+        ${(a => a.length ? `<span class="allerg">${t("Contains:")} ${a.map(id => { const x = ALLERGENS.find(z => z.id===id); const lbl = x.short + (optionalAllergens(r).includes(id) ? t(" (only in the side, skip it if needed)") : ""); return prefs.allergies.includes(id) ? `<b>${lbl}</b>` : lbl; }).join(t(", "))}</span>` : `<span class="allerg">No common allergens</span>`)(allergensOf(r))}
+        <div class="price"><span class="muted small">${t("{x} per person",{x:egp(c)})}</span><span><span class="muted small">${t("for {n}:",{n})} </span><b class="num">${egp(c*n)}</b></span></div>
+        <details${location.hash==="#"+r.id?" open":""}><summary>Ingredients &amp; how to cook</summary>
+          <ul>${Object.entries(r.ing).map(([id,qq]) => `<li>${amount(id, qq*n)} ${esc(ITEM[id].name.toLowerCase())} <span class="muted small">· ${egp((ITEM[id].unit==="pc"?qq:qq/1000)*ITEM[id].price*n)}</span></li>`).join("")}</ul>
+          <ol>${r.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+        </details></article>`;
+    }).join("") : `<p class="muted">${t("No recipes match. Try a higher price, a different meal or another type.")}</p>`;
+  }
+  const smooth = () => {
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return render();
+    try { const vt = document.startViewTransition(render); for (const p of [vt.ready, vt.finished, vt.updateCallbackDone]) p.catch(() => {}); }
+    catch (e) { render(); }
+  };
+  for (const id of ["q","meal","max","people"]) $(id).addEventListener("input", smooth);
+  if ($("mine")) $("mine").addEventListener("change", smooth);
+  render();
+  setTimeout(() => { $("list").dataset.calm = 1; }, 300);
+  if (location.hash){ const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+}
+</script>
+</body>
+</html>

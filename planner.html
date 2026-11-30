@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Enter your budget and family size and get a full Egyptian meal plan and shopping list that fits.">
+<meta name="theme-color" content="#b8492a">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mezanety – Meal Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=19">
+<script src="i18n.js?v=19"></script>
+<script src="i18n-ar.js?v=19"></script>
+<meta property="og:title" content="Mezanety – Meal Planner">
+<meta property="og:description" content="Enter your budget and family size and get a full Egyptian meal plan and shopping list that fits.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+.planner{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
+#f{position:sticky;top:86px}
+.days{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-bottom:28px}
+.day{border:1.5px solid var(--line);border-radius:16px;padding:16px;transition:box-shadow .2s}.day:hover{box-shadow:0 12px 28px -16px color-mix(in srgb,var(--ink) 35%,transparent)}
+.day h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:10px}
+.day h3 span{font:500 14px "IBM Plex Sans Arabic",sans-serif;color:var(--muted)}
+.meal{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"slot cost" "name cost";column-gap:10px;padding:10px 0;border-top:1px dashed var(--line);font-size:15px;align-items:center}
+.meal .slot{grid-area:slot;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.meal .slot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.meal .slot.s-lunch::before{background:var(--red)}.meal .slot.s-dinner::before{background:#f2b632}.meal .slot.s-snack::before{background:var(--line)}
+.meal a{grid-area:name}.meal>.num{grid-area:cost}
+.day{background:var(--card)}.day h3{padding-bottom:6px}
+.meal a{color:var(--ink);text-decoration:none;font-weight:500}.meal a:hover{text-decoration:underline}
+.warn{background:var(--redbg);color:var(--ink);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.okay{background:var(--greenbg);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.listhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cat td{background:var(--surface);font-weight:600;font-size:14px}
+.total td{font-weight:700;font-size:17px;border-bottom:0}
+.empty{border:1.5px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);background:var(--surface)}
+.empty h2{margin:0 0 6px}.empty>p{margin:0 0 16px}
+.what{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:12px}
+.what li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;align-items:start}
+.what li::before{content:"";grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--greenbg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f6e45' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat}
+.what b{font-weight:600}.what span{color:var(--muted);font-size:15px}
+.tastebox{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:1.5px dashed var(--green);border-radius:14px;padding:12px 14px;margin-bottom:16px;background:var(--greenbg)}
+.tastebox b{display:block;font-size:15px}.tastebox .btn{white-space:nowrap}.tastebox p{margin:2px 0 0;font-size:13px}
+.prefline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-6px 0 18px;font-size:14px}
+.resbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+dialog#survey{overflow:hidden;border:0;border-radius:22px;padding:0;width:min(580px,calc(100% - 20px));max-height:calc(100dvh - 30px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog#survey::backdrop{background:rgba(10,20,15,.5);backdrop-filter:blur(3px)}
+dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
+@keyframes svIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.sv{display:flex;flex-direction:column;flex:1;min-height:0;width:100%}
+.sv-top{padding:20px 22px 12px;border-bottom:1px solid var(--line)}
+.sv-top h2{margin:0 0 4px;font-size:24px}.sv-top p{margin:0;color:var(--muted);font-size:14px}
+.sv-x{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:22px;cursor:pointer}
+.sv-dots{display:flex;gap:6px;margin-top:12px}.sv-dots i{flex:1;height:5px;border-radius:9px;background:var(--line);transition:background .3s}.sv-dots i.on{background:var(--red)}
+.sv-body{padding:16px 22px;overflow:auto;flex:1}
+.sv-step{display:none}.sv-step.on{display:block;animation:fadeIn .3s both}
+.sv-foot{display:flex;justify-content:space-between;gap:10px;padding:14px 22px;border-top:1px solid var(--line)}
+.allg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.allg .choice{margin:0}.allg .choice:has(input:checked){border-color:var(--red);background:var(--redbg)}
+.allg input{width:18px;height:18px;accent-color:var(--red)}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.trow .nm{font-weight:500;font-size:15px}.trow .nm span{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-shrink:0}
+.seg label{display:flex;align-items:center;gap:4px;min-height:34px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;color:var(--muted);transition:background .2s,color .2s}
+.seg label{position:relative}.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.seg label:has(input:focus-visible){outline:2px solid var(--green);outline-offset:1px}
+.seg label.lv:has(input:checked){background:var(--green);color:#fff}
+.seg label.ok:has(input:checked){background:var(--line);color:var(--ink)}
+.seg label.ht:has(input:checked){background:var(--red);color:#fff}
+.sv-sum{display:grid;gap:12px}.sv-sum .card{padding:14px 16px}
+.bigcount{font:800 40px Cairo,sans-serif;color:var(--green);line-height:1}
+.trow{flex-wrap:wrap}@media(max-width:520px){.trow .nm{font-size:14px}.seg label{padding:0 9px}.sv-top,.sv-body,.sv-foot{padding-inline:16px}}
+@media(max-width:900px){.planner{grid-template-columns:minmax(0,1fr)}#f{position:static}}
+@media(max-width:600px){.cat td{padding-inline-start:0}.cat td::before{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html" class="on" aria-current="page">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
+<header class="page-head"><div class="wrap">
+  <div>
+  <span class="eyebrow">Plan your week</span>
+  <h1>Meal planner</h1>
+  <p>Tell us your budget and who you're feeding. We'll plan every meal and write the shopping list using this month's prices.</p>
+  </div>
+  <div class="head-word" aria-hidden="true"><span>خطة الأسبوع</span></div>
+</div></header>
+<main id="main" class="wrap band">
+<div class="planner">
+  <form id="f" class="card" autocomplete="off" novalidate>
+    <div class="row2 field">
+      <div><label for="budget">Budget (EGP)</label><input id="budget" type="number" min="50" step="10" value="1000" inputmode="numeric"></div>
+      <div><label for="per">Budget is per</label><select id="per"><option value="day">Day</option><option value="week">Week</option></select></div>
+    </div>
+    <div class="row2 field">
+      <div><label for="adults">Adults &amp; teens</label><input id="adults" type="number" min="0" max="20" value="2" inputmode="numeric"></div>
+      <div><label for="kids">Kids under 12</label><input id="kids" type="number" min="0" max="20" value="3" inputmode="numeric"></div>
+    </div>
+    <div class="row2 field">
+      <div><label for="days">Plan for</label><select id="days"><option value="1">1 day</option><option value="3">3 days</option><option value="7" selected>7 days</option></select></div>
+      <div><label for="diet">Food</label><select id="diet"><option value="all">Everything</option><option value="nobeef">No beef</option><option value="veg">Vegetarian</option></select></div>
+    </div>
+    <div class="field"><label for="time">Cooking time</label><select id="time"><option value="999">Any time</option><option value="30">Quick meals (30 min or less)</option><option value="60">Up to 1 hour</option></select></div>
+    <div class="tastebox"><div><b>Tastes &amp; allergies</b><p class="muted" id="tasteSum">Not set yet</p></div><button type="button" class="btn ghost small" id="openSurvey">Take survey</button></div>
+    <fieldset>
+      <legend>Goal</legend>
+      <label class="choice"><input type="radio" name="goal" value="best" checked> Best food for my money</label>
+      <label class="choice"><input type="radio" name="goal" value="save"> Save as much as possible</label>
+    </fieldset>
+    <div class="err" id="err"></div>
+    <button class="btn" type="submit" style="width:100%">Make my plan</button>
+  </form>
+
+  <section id="out" aria-live="polite">
+    <div class="empty">
+      <h2>Your week, planned in seconds</h2>
+      <p class="muted">Fill in your budget and family on the left. You'll get:</p>
+      <ul class="what">
+        <li><b>Every meal for every day</b><span>Breakfast, lunch, dinner and snacks, picked to fit your budget.</span></li>
+        <li><b>One shopping list</b><span>Rounded up to what you can actually buy, with this month's prices.</span></li>
+        <li><b>Only food your family eats</b><span>Allergies and dislikes from the food survey are left out.</span></li>
+      </ul>
+      <button class="btn" type="button" id="tryEx">Try it with 1,000 EGP a day for a family of 5</button>
+    </div>
+  </section>
+</div>
+</main>
+
+<dialog id="survey" aria-labelledby="svTitle">
+  <form class="sv" id="sv" method="dialog">
+    <div class="sv-top" style="position:relative">
+      <button class="sv-x" type="button" id="svClose" aria-label="Close">×</button>
+      <h2 id="svTitle">Food survey</h2>
+      <p id="svSub">3 quick questions so your plan fits your family.</p>
+      <div class="sv-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="sv-body">
+      <section class="sv-step on" data-step="0">
+        <h3>1. Is anyone allergic to anything?</h3>
+        <p class="muted small" data-tr>Tick everything that applies. These foods will <b>never</b> be in your plan.</p>
+        <div class="allg" id="svAllergy"></div>
+      </section>
+      <section class="sv-step" data-step="1">
+        <h3>2. What do you love, and what do you hate?</h3>
+        <p class="muted small" data-tr><b>Love</b> means we'll cook it more often. <b>Hate</b> means we'll leave it out completely.</p>
+        <div id="svTaste"></div>
+      </section>
+      <section class="sv-step" data-step="2">
+        <h3>3. All done</h3>
+        <div class="sv-sum" id="svSum"></div>
+      </section>
+    </div>
+    <div class="sv-foot">
+      <button class="btn ghost" type="button" id="svBack">Back</button>
+      <button class="btn" type="button" id="svNext">Next</button>
+    </div>
+  </form>
+</dialog>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS &amp; JavaScript</span></div></div></footer>
+<script src="data.js?v=19"></script>
+<script src="common.js?v=19"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const KID = 0.6;               // a child eats about 60% of an adult portion
+  const RESERVE = 0.95;          // plan to 95% of budget, keep 5% for salt, spices, rounding
+  const SLOTS = [["breakfast",.22],["lunch",.5],["dinner",.28]];
+  const dietOk = (r, diet) => diet==="veg" ? ["veg","egg","dairy"].includes(r.type) : diet==="nobeef" ? r.type!=="beef" : true;
+  // small seeded random generator, so "Shuffle" gives a new plan but reloading keeps the same one
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+  const allowed = (r, o, p) => dietOk(r, o.diet) && prefsAllow(r, p) && r.time <= (o.time || 999);
+  const loves = (r, p) => tastesOf(r).some(t => p.love.includes(t));
+
+  function makePlan(daily, o, eq, p, seed){
+    const rand = rng(seed), last = {}, out = [], missing = new Set();
+    for (let d = 0; d < o.days; d++){
+      let left = daily * RESERVE, frac = 1;
+      const day = {meals:[], cost:0};
+      for (const [slot, f] of SLOTS){
+        const target = left * f / frac; frac -= f;
+        const all = RECIPES.filter(r => r.meals.includes(slot) && allowed(r, o, p)).map(r => ({r, c: costPerServing(r, p)*eq}));
+        if (!all.length){ missing.add(slot); continue; }
+        const gap = Math.min(slot==="lunch" ? 4 : 3, all.length - 1);
+        const usedToday = x => day.meals.some(m => m.r.id === x.r.id);
+        let pool = all.filter(x => !usedToday(x) && !(last[x.r.id] !== undefined && d - last[x.r.id] <= gap));
+        if (!pool.length) pool = all.filter(x => !usedToday(x));
+        if (!pool.length) pool = all;
+        const like = x => loves(x.r, p) ? 1.45 : 1;
+        let pick;
+        if (o.goal === "save"){
+          // cheapest dishes, but mix the cheap ones up a little
+          pick = pool.map(x => ({x, s: x.c * (1 + rand()*0.5) / like(x)})).sort((a,b) => a.s-b.s)[0].x;
+        } else {
+          const fit = pool.filter(x => x.c <= target);
+          // the closer a dish uses its share of the budget, the better – with some randomness for variety
+          pick = fit.length ? fit.map(x => ({x, s: (0.35 + 0.65*x.c/target) * like(x) * (0.55 + rand()*0.45)})).sort((a,b) => b.s-a.s)[0].x
+                            : pool.slice().sort((a,b) => a.c-b.c)[0];
+        }
+        day.meals.push({slot, r:pick.r, c:pick.c}); left -= pick.c; last[pick.r.id] = d;
+      }
+      // extras: snacks & desserts when there's money left
+      const snacks = RECIPES.filter(r => r.meals.includes("snack") && allowed(r, o, p))
+        .map(r => ({r, c: costPerServing(r, p)*eq, s: (loves(r,p) ? 1.5 : 1) * rand()})).sort((a,b) => b.s-a.s);
+      const maxSnacks = o.goal === "save" ? (left > daily*0.25 ? 1 : 0) : 2;
+      for (const x of snacks){
+        if (day.meals.filter(m => m.slot==="snack").length >= maxSnacks) break;
+        if (x.c <= left){ day.meals.push({slot:"snack", r:x.r, c:x.c}); left -= x.c; }
+      }
+      day.cost = day.meals.reduce((s,m) => s+m.c, 0);
+      out.push(day);
+    }
+    return {days: out, missing: [...missing]};
+  }
+
+  function shoppingList(plan, eq, p){
+    const need = {};
+    for (const day of plan) for (const m of day.meals) for (const [id,q] of Object.entries(ingFor(m.r, p))) need[id] = (need[id]||0) + q*eq;
+    return Object.entries(need).map(([id, q]) => {
+      const it = ITEM[id]; let buy, label;
+      if (it.unit === "pc"){ buy = Math.ceil(q); label = buy + t(id==="eggs" ? " eggs" : id==="bread" ? " loaves" : " pcs"); }
+      else { const kg = q/1000, step = kg < 0.5 ? 0.05 : 0.25; buy = Math.ceil(kg/step - 1e-9)*step; label = (+buy.toFixed(2)) + t(it.unit==="L" ? " L" : " kg"); }
+      return {it, buy, label, cost: buy*it.price};
+    }).sort((a,b) => a.it.cat.localeCompare(b.it.cat) || b.cost-a.cost);
+  }
+
+  function render(o){
+    const eq = o.adults + o.kids*KID, people = o.adults + o.kids;
+    const daily = o.per === "week" ? o.budget/7 : o.budget;
+    const p = getPrefs();
+    const res = makePlan(daily, o, eq, p, o.seed || 1), plan = res.days;
+    // remember day 1 so the home page receipt can show your own plan
+    store("today", {people, daily, per:o.per, budget:o.budget, meals: plan[0].meals.map(m => ({slot:m.slot, id:m.r.id, c:m.c})), total: plan[0].cost});
+    const list = shoppingList(plan, eq, p);
+    const total = list.reduce((s,x) => s+x.cost, 0), budget = daily*o.days, left = budget-total;
+    const cheapest = makePlan(1e9, {...o, days:1, goal:"save"}, eq, p, 7).days[0].meals.filter(m => m.slot!=="snack").reduce((s,m) => s+m.c, 0) / RESERVE;
+    const ok = RECIPES.filter(r => allowed(r, o, p)).length;
+    const perPerson = total / o.days / people;
+
+    let msg;
+    if (left < 0) msg = `<div class="warn">${t("<b>Your budget is a little tight.</b> This plan costs {over} more than you have. The simplest meals for {people} people cost about <b>{cheap}</b> a day. Try “Save as much as possible”, or plan fewer days and shop again.",{over:egp(-left),people,cheap:egp(cheapest)})}</div>`;
+    else msg = `<div class="okay">${t(o.goal==="save" ? "<b>You're within budget.</b> You'll have <b>{left}</b> left over — put it aside or buy in bulk next time." : "<b>You're within budget.</b> You'll have <b>{left}</b> left over.",{left:egp(left)})}</div>`;
+
+    const nm = (list, ids) => ids.map(id => list.find(x => x.id===id).short || list.find(x => x.id===id).name);
+    const prefBits = [
+      p.allergies.length ? `<span class="tag red">${t("Allergy-free: {x}",{x:nm(ALLERGENS, p.allergies).join(t(", "))})}</span>` : "",
+      p.hate.length ? `<span class="tag grey">${t("No {x}",{x:nm(TASTES, p.hate).map(s => s.toLowerCase()).join(t(", "))})}</span>` : "",
+      p.love.length ? `<span class="tag">${t("More {x}",{x:nm(TASTES, p.love).map(s => s.toLowerCase()).join(t(", "))})}</span>` : ""].join("");
+    const prefLine = `<div class="prefline"><span class="muted">${t("{ok} of {all} dishes fit your family.",{ok,all:RECIPES.length})}</span>${prefBits}</div>`;
+    if (res.missing.length) msg += `<div class="warn">${t("<b>No {meals} dishes fit all your choices.</b> Your allergies, dislikes or cooking time rule them all out, so we left that meal empty. Try “Any time” or change your tastes.",{meals:res.missing.map(m => t(m)).join(t(" or "))})}</div>`;
+    const days = plan.map((d,i) => `<div class="day"><h3>${o.days===1 ? t("Today") : t("Day {n}",{n:i+1})}<span class="num">${egp(d.cost)}</span></h3>${
+      d.meals.map(m => `<div class="meal"><span class="slot s-${m.slot}">${t(m.slot)}</span><a href="recipes.html#${m.r.id}">${esc(m.r.name.replace(/ (with|&) bread$/,""))}${m.r.opt && m.r.opt.some(i => !(i in ingFor(m.r, p))) ? ` <span class="muted small">${t("(no {x})",{x:m.r.opt.map(i => i==="bread" ? t("bread") : ITEM[i].name.toLowerCase()).join(t(", "))})}</span>` : ""}</a><span class="num small muted">${egp(m.c)}</span></div>`).join("")
+    }</div>`).join("");
+
+    let cat = "", rows = "";
+    for (const x of list){
+      if (x.it.cat !== cat){ cat = x.it.cat; rows += `<tr class="cat"><td colspan="3">${esc(cat)}</td></tr>`; }
+      rows += `<tr><td>${esc(x.it.name)} <span class="muted small" data-notr>${x.it.ar}</span></td><td class="num">${x.label}</td><td class="r num">${egp(x.cost)}</td></tr>`;
+    }
+
+    $("out").innerHTML = `
+      <div class="stats">
+        <div class="stat"><span>Shopping total</span><b class="num">${egp(total)}</b></div>
+        <div class="stat"><span>${t(o.days>1 ? "Your budget ({n} days)" : "Your budget ({n} day)",{n:o.days})}</span><b class="num">${egp(budget)}</b></div>
+        <div class="stat"><span>Left over</span><b class="num ${left<0?"up":"good"}">${egp(left)}</b></div>
+        <div class="stat"><span>Per person per day</span><b class="num">${egp(perPerson)}</b></div>
+      </div>
+      ${msg}
+      <div class="resbar"><h2 style="margin:0">Your meal plan</h2><button class="btn ghost small" type="button" id="shuffle">Shuffle meals</button></div>
+      ${prefLine}
+      <div class="days">${days}</div>
+      <div class="listhead"><h2 style="margin:0">Shopping list</h2><button class="btn ghost small" type="button" id="copy">Copy list</button></div>
+      <p class="muted small">${t("Amounts are rounded up to what you can buy. Prices were checked on 30 Nov 2026; your shop may differ a little.")}</p>
+      <div class="scroll"><table class="stack compact list3"><thead><tr><th>Item</th><th>Buy</th><th class="r">Cost</th></tr></thead><tbody>${rows}
+        <tr class="total"><td>Total</td><td></td><td class="r num">${egp(total)}</td></tr></tbody></table></div>`;
+
+    $("shuffle").addEventListener("click", () => { const n = {...o, seed: Math.floor(Math.random()*1e9)}; store("plan", n); render(n); });
+    $("copy").addEventListener("click", async e => {
+      const text = t("Mezanety shopping list")+"\n" + list.map(x => `- ${x.it.name} (${x.it.ar}): ${x.label} ≈ ${egp(x.cost)}`).join("\n") + "\n" + t("Total") + ` ≈ ${egp(total)}`;
+      try { await navigator.clipboard.writeText(text); e.target.textContent = t("Copied!"); }
+      catch(err){ e.target.textContent = t("Copy not allowed here"); }
+      setTimeout(() => e.target.textContent = t("Copy list"), 2000);
+    });
+  }
+
+  function read(){
+    return {budget:+$("budget").value, per:$("per").value, adults:+$("adults").value, kids:+$("kids").value,
+            days:+$("days").value, diet:$("diet").value, time:+$("time").value, goal:document.querySelector("input[name=goal]:checked").value};
+  }
+  function fill(o){
+    if (!o) return;
+    for (const k of ["budget","per","adults","kids","days","diet","time"]) if (o[k] !== undefined && $(k)) $(k).value = o[k];
+    const g = document.querySelector(`input[name=goal][value="${o.goal}"]`); if (g) g.checked = true;
+  }
+
+  $("out").addEventListener("click", e => { if (e.target.id !== "tryEx") return;
+    fill({budget:1000, per:"day", adults:2, kids:3, days:7}); $("f").requestSubmit(); });
+  $("f").addEventListener("submit", e => {
+    e.preventDefault();
+    const o = read();
+    if (!(o.budget >= 10)) return $("err").textContent = t("Please enter a budget of at least 10 EGP.");
+    if (o.adults < 0 || o.kids < 0 || o.adults + o.kids < 1) return $("err").textContent = t("Add at least one person.");
+    $("err").textContent = "";
+    o.seed = Math.floor(Math.random()*1e9);   // a fresh mix of dishes every time
+    store("plan", o); render(o);
+    if (innerWidth < 900) $("out").scrollIntoView({behavior:"smooth"});
+  });
+
+
+  /* ---------- the food survey ---------- */
+  const dlg = $("survey"); let step = 0, draft;
+  const summary = p => {
+    const n = RECIPES.filter(r => prefsAllow(r, p)).length;
+    if (!p.done) return t("Not set yet. Tell us about allergies and what you like.");
+    const bits = [];
+    if (p.allergies.length) bits.push(t(p.allergies.length>1 ? "{n} allergies" : "{n} allergy",{n:p.allergies.length}));
+    if (p.love.length) bits.push(t("{n} loved",{n:p.love.length}));
+    if (p.hate.length) bits.push(t("{n} avoided",{n:p.hate.length}));
+    return (bits.join(" · ") || t("No allergies or dislikes")) + " · " + t("{n} dishes fit",{n});
+  };
+  const showSum = () => { const p = getPrefs(); $("tasteSum").textContent = summary(p); $("openSurvey").textContent = p.done ? t("Edit") : t("Take survey"); };
+  function buildSurvey(){
+    const p = getPrefs();
+    $("svAllergy").innerHTML = ALLERGENS.map(a => `<label class="choice"><input type="checkbox" value="${a.id}"${p.allergies.includes(a.id)?" checked":""}> <span>${esc(a.name)} <span class="muted small" data-notr>${a.ar}</span></span></label>`).join("");
+    $("svTaste").innerHTML = TASTES.map(ta => { const v = p.love.includes(ta.id) ? "love" : p.hate.includes(ta.id) ? "hate" : "ok";
+      return `<div class="trow"><span class="nm">${esc(ta.name)}<span data-notr>${ta.ar}</span></span><span class="seg" role="radiogroup" aria-label="${esc(ta.name)}">
+        <label class="lv"><input type="radio" name="t-${ta.id}" value="love"${v==="love"?" checked":""}>Love</label>
+        <label class="ok"><input type="radio" name="t-${ta.id}" value="ok"${v==="ok"?" checked":""}>OK</label>
+        <label class="ht"><input type="radio" name="t-${ta.id}" value="hate"${v==="hate"?" checked":""}>Hate</label></span></div>`; }).join("");
+  }
+  function collect(){
+    return {done:true, allergies:[...$("svAllergy").querySelectorAll("input:checked")].map(i => i.value),
+      love: TASTES.filter(t => dlg.querySelector(`input[name="t-${t.id}"]:checked`)?.value==="love").map(t => t.id),
+      hate: TASTES.filter(t => dlg.querySelector(`input[name="t-${t.id}"]:checked`)?.value==="hate").map(t => t.id)};
+  }
+  function go(n){
+    step = n;
+    dlg.querySelectorAll(".sv-step").forEach((s,i) => s.classList.toggle("on", i===n));
+    dlg.querySelectorAll(".sv-dots i").forEach((d,i) => d.classList.toggle("on", i<=n));
+    $("svBack").style.visibility = n ? "visible" : "hidden";
+    $("svNext").textContent = n===2 ? t("Save & update my plan") : t("Next");
+    if (n===2){
+      draft = collect();
+      const fits = RECIPES.filter(r => prefsAllow(r, draft)), bySlot = s => fits.filter(r => r.meals.includes(s)).length;
+      const nm = (L, ids) => ids.length ? ids.map(id => esc(L.find(x => x.id===id).name)).join(t(", ")) : t("None");
+      const low = ["breakfast","lunch","dinner"].filter(s => bySlot(s) < 3);
+      $("svSum").innerHTML = `<div class="card"><span class="bigcount">${fits.length}</span> <span class="muted">${t("of {all} dishes fit your family",{all:RECIPES.length})}</span>
+        <p class="small muted" style="margin:6px 0 0">${t("{b} breakfasts · {l} lunches · {d} dinners · {s} snacks",{b:bySlot("breakfast"),l:bySlot("lunch"),d:bySlot("dinner"),s:bySlot("snack")})}</p></div>
+        ${low.length ? `<div class="warn" style="margin:0">${t("Only a few {x} dishes are left, so you'll see them more often.",{x:low.map(m => t(m)).join(t(" and "))})}</div>` : ""}
+        <div class="card"><b>Allergies</b><p class="small" style="margin:4px 0 0">${nm(ALLERGENS, draft.allergies)}</p></div>
+        <div class="card"><b>Loves</b><p class="small" style="margin:4px 0 0">${nm(TASTES, draft.love)}</p></div>
+        <div class="card"><b>Hates</b><p class="small" style="margin:4px 0 0">${nm(TASTES, draft.hate)}</p></div>`;
+    }
+    dlg.querySelector(".sv-body").scrollTop = 0;
+  }
+  const openSurvey = () => { buildSurvey(); go(0); dlg.showModal(); };
+  $("openSurvey").addEventListener("click", openSurvey);
+  $("svClose").addEventListener("click", () => dlg.close());
+  $("svBack").addEventListener("click", () => go(step-1));
+  $("svNext").addEventListener("click", () => {
+    if (step < 2) return go(step+1);
+    store("prefs", draft); dlg.close(); showSum();
+    const o = read(); o.seed = Math.floor(Math.random()*1e9);
+    if (o.budget >= 10 && o.adults + o.kids >= 1){ store("plan", o); render(o); }
+  });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  showSum();
+  if (location.hash === "#survey") openSurvey();
+  // start: from the home page link, or the last plan you made
+  const q = new URLSearchParams(location.search), saved = store("plan");
+  if (q.get("budget")) fill({budget:q.get("budget"), per:q.get("per")||"day", adults:q.get("adults")||2, kids:q.get("kids")||0, days:q.get("per")==="week"?7:1});
+  else fill(saved);
+  if (q.get("budget") || (saved && saved.auto)) { const o = read(); store("plan", o); render(o); }
+  else if (saved) render({...read(), seed: saved.seed});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="What 48 everyday foods cost in Egypt now, where each price comes from, and how prices moved this month and since 2022.">
+<meta name="theme-color" content="#b8492a">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mezanety – Food Prices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=19">
+<script src="i18n.js?v=19"></script>
+<script src="i18n-ar.js?v=19"></script>
+<meta property="og:title" content="Mezanety – Food Prices">
+<meta property="og:description" content="What 48 everyday foods cost in Egypt now, where each price comes from, and how prices moved this month and since 2022.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+.stats .stat b.num{white-space:normal}
+.seclead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.seclead h2{margin:0}.seclead p{margin:4px 0 0;max-width:620px}
+.chartcard{border:1.5px solid var(--line);border-radius:20px;padding:18px;background:var(--card);margin-bottom:34px}
+.chartcard .chips{margin-bottom:10px}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:4px 0 6px}
+.big b{font:800 34px Cairo,sans-serif;line-height:1}
+.chg{font-weight:600;font-size:15px}.chg.upc{color:var(--red)}.chg.dnc{color:var(--green)}
+.fig.line{min-height:260px}
+.fig svg .grid{stroke:var(--line);stroke-width:1}
+.fig svg .axis{fill:var(--muted);font:12px "IBM Plex Sans Arabic",sans-serif}
+.fig svg .ln{fill:none;stroke:var(--red);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.fig svg .area{fill:var(--red);opacity:.08}
+.fig svg .band{fill:var(--green);opacity:.18}
+.fig svg .mid{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fig svg .pt{fill:var(--bg);stroke:var(--red);stroke-width:2.5}
+.fig svg .pt.g{stroke:var(--green)}
+.fig svg .guide{stroke:var(--muted);stroke-dasharray:3 4;stroke-width:1}
+.fig svg .hit{fill:transparent}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-115%);display:none;z-index:2}
+.tip.on{display:block}
+.cap{font-size:13px;color:var(--muted);margin:8px 0 0}
+.rise{display:grid;gap:8px;margin-top:10px}
+.rrow{display:grid;grid-template-columns:120px minmax(0,1fr) 64px;gap:10px;align-items:center;min-height:44px;font-size:14px;background:none;border:0;padding:4px 0;color:var(--ink);text-align:start;font-family:inherit;cursor:pointer;border-radius:8px}
+.rrow .bar{height:14px;border-radius:9px;background:var(--surface);overflow:hidden}
+.rrow .bar i{display:block;height:100%;border-radius:9px;background:var(--red);opacity:.75;transition:width .6s var(--ease,ease)}
+.rrow.on .bar i{opacity:1}.rrow.on{font-weight:600}
+.rrow .num{text-align:end}
+.twocol{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.tfilters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-bottom:10px}
+.srctag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.s-p,.s-o{background:var(--greenbg);color:var(--green)}.s-r,.s-w{background:var(--surface);color:var(--ink);border:1px solid var(--line)}.s-e{background:var(--redbg);color:var(--redtext)}
+td .ar{color:var(--muted);font-size:13px;margin-inline-start:6px}
+td .nt{display:block;color:var(--muted);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin:6px 0 12px}
+.legend span{display:flex;gap:6px;align-items:center}
+.srcs{font-size:14px;columns:2 280px;column-gap:28px;padding-inline-start:18px}.srcs li{margin-bottom:6px;break-inside:avoid}
+.honest{background:var(--surface);border-radius:16px;padding:14px 16px;font-size:14px;margin-bottom:28px}
+.shoptbl td,.shoptbl th{vertical-align:top}
+.sp b{font-weight:600}.sp small{display:block;color:var(--muted);font-size:12px}
+.sp.best b{color:var(--green)}.sp.best::after{content:"Cheapest";display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;background:var(--greenbg);color:var(--green);font-size:11px;font-weight:600}
+.basket{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:6px 0 16px}
+.bk{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}
+.bk.win{border-color:var(--green);background:var(--greenbg)}
+.bk span{font-size:13px;color:var(--muted)}.bk b{display:block;font:800 28px Cairo,sans-serif;margin:2px 0}
+.bk .bar{height:10px;border-radius:9px;background:var(--surface);overflow:hidden;margin-top:6px}.bk .bar i{display:block;height:100%;background:var(--green);border-radius:9px}
+@media(max-width:860px){.twocol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.rrow{grid-template-columns:90px minmax(0,1fr) 54px;font-size:13px}.big b{font-size:28px}.tfilters{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html" class="on" aria-current="page">Prices</a><a href="recipes.html">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
+<header class="page-head"><div class="wrap">
+  <div>
+  <span class="eyebrow" id="eyebrow">Checked 30 November 2026</span>
+  <h1>Food prices in Egypt</h1>
+  <p>What 48 everyday foods cost right now, where each price comes from, and how prices moved this month and since 2022.</p>
+  </div>
+  <div class="head-word" aria-hidden="true"><span>الأسعار</span></div>
+</div></header>
+<main id="main" class="wrap band">
+  <div class="stats" id="stats"></div>
+
+  <div class="honest"><b>Are these prices live?</b> Not automatically. Egypt has no public price feed a website can read, so we collect the latest published prices ourselves and note the date next to each one. Every price below says where it came from.</div>
+
+  <section>
+    <div class="seclead"><div><h2>This month, day by day</h2><p class="muted">Daily averages from the Cabinet's IDSC price portal, 4–19 November 2026. Tap or hover over the line to see each day.</p></div></div>
+    <div class="chartcard">
+      <div class="chips" id="dChips" role="group" aria-label="Choose an item"></div>
+      <div class="big"><b class="num" id="dNow"></b><span class="chg" id="dChg"></span></div>
+      <div class="fig line" id="dFig"><svg role="img" aria-label="Daily price chart"></svg><div class="tip"></div></div>
+      <p class="cap">Some days are missing because the portal didn't publish that item that day.</p>
+    </div>
+  </section>
+
+  <section class="twocol">
+    <div>
+      <div class="seclead"><div><h2>Vegetables at the wholesale market</h2><p class="muted">Lowest to highest price per kg at Obour market. Shops usually add 3–7 EGP.</p></div></div>
+      <div class="chartcard">
+        <div class="chips" id="wChips" role="group" aria-label="Choose a vegetable"></div>
+        <div class="legend"><span><svg width="18" height="10"><rect width="18" height="10" rx="3" fill="currentColor" style="color:var(--green);opacity:.25"/></svg>Low–high range</span><span><svg width="18" height="10"><path d="M1 5h16" stroke="currentColor" stroke-width="3" style="color:var(--green)"/></svg>Middle price</span></div>
+        <div class="fig line" id="wFig"><svg role="img" aria-label="Wholesale vegetable price ranges"></svg><div class="tip"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="seclead"><div><h2>How much more since 2022?</h2><p class="muted">Approximate yearly averages. Tap an item to see its line.</p></div></div>
+      <div class="chartcard">
+        <div class="big"><b class="num" id="hNow"></b><span class="chg upc" id="hChg"></span></div>
+        <div class="fig line" id="hFig" style="min-height:200px"><svg role="img" aria-label="Price since 2022"></svg><div class="tip"></div></div>
+        <div class="rise" id="rise"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section style="margin-bottom:34px">
+    <div class="seclead"><div><h2>Compare shops</h2><p class="muted">Prices on Talabat Mart and Carrefour's websites for the same staples, seen 30 November 2026. Prices change by branch, area and offer, so we show the lowest and highest we found.</p></div></div>
+    <div class="chips" id="shopChips" role="group" aria-label="Choose shops to compare"></div>
+    <div id="basket"></div>
+    <div class="scroll"><table class="stack shoptbl"><thead id="shopHead"></thead><tbody id="shopRows"></tbody></table></div>
+    <p class="cap">“Market average” is the Cabinet price portal's average for that item, not a shop. Other shops (Breadfast, Spinneys, Hyper One, BIM, Kazyon) aren't included yet.</p>
+  </section>
+  <section>
+    <div class="seclead"><div><h2>All prices</h2><p class="muted" id="tCount"></p></div></div>
+    <div class="tfilters">
+      <div><label for="q">Search</label><input id="q" type="search" placeholder="e.g. rice, فراخ, okra"></div>
+      <div><label for="src">Source</label><select id="src"><option value="">All sources</option></select></div>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="Category"></div>
+    <div class="scroll"><table class="stack compact list4"><thead><tr><th>Item</th><th class="r">Price</th><th>Source</th><th>Date</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+
+  <section style="margin-top:34px">
+    <h2>Where the prices come from</h2>
+    <ul class="srcs" id="srcList">
+      <li data-tr><b>Price portal:</b> daily averages from the Cabinet's IDSC local and global price portal, as reported by <a href="https://www.arabfinance.com/ar/news/newdetails/أسعار-اللحوم-والدواجن-والبيض-اليوم-الخميس-19-نوفمبر-2026">Arab Finance (19 Nov)</a>, <a href="https://elbalad.news/7173362">Sada Elbalad (9 Nov)</a> and <a href="https://www.banker.news/160995">Banker (16 Nov)</a>.</li>
+      <li data-tr><b>Shop averages:</b> meat, chicken, liver and fish prices from <a href="https://www.banker.news/163509">Banker (29 Nov)</a>, <a href="https://www.youlyou.com/105188">Youlyou (29 Nov)</a> and <a href="https://www.alamalbusiness.com/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D8%A7%D9%83-%D9%88%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D9%88%D8%A7%D9%84%D9%84%D8%AD%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D8%A3/">Alam Al Business (29 Nov)</a>; vegetables from <a href="https://www.banker.news/160038">Banker (11 Nov)</a> and <a href="https://www.banker.news/161609">Banker (19 Nov)</a>.</li>
+      <li data-tr><b>Wholesale market:</b> Obour market lists via <a href="https://www.banker.news/161609">Banker (19 Nov)</a>, <a href="https://www.banker.news/160039">Banker fruit (11 Nov)</a>, <a href="https://www.banker.news/159448">Banker fish (8 Nov)</a>, <a href="https://www.banker.news/160755">Banker (15 Nov)</a>, <a href="https://www.banker.news/159644">Banker (9 Nov)</a>, <a href="https://almalnews.com/2145573/">Al Mal (6 Nov)</a> and <a href="https://m.akhbarelyom.com/news/NewDetails/4900052/1/">Akhbar Elyom (1 Nov)</a>.</li>
+      <li data-tr><b>Official price:</b> bread maximum price from the Ministry of Supply, <a href="https://www.youm7.com/story/2026/8/4/وزارة-التموين-تعلن-تحديد-سعر-الخبز-السياحى-التفاصيل/7502479">Youm7 (4 Aug)</a>.</li>
+      <li data-tr><b>Shops:</b> prices listed on <a href="https://www.talabat.com/egypt/talabat-mart">Talabat Mart</a> (Cairo and Alexandria branches) and <a href="https://www.carrefouregypt.com/mafegy/en/">Carrefour Egypt</a>, as shown in search results on 30 Nov 2026.</li>
+      <li data-tr><b>Estimates:</b> items marked “Estimate” had no recent published price. If you know the price in your area, please tell us.</li>
+    </ul>
+  </section>
+</main>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS &amp; JavaScript</span></div></div></footer>
+<script src="data.js?v=19"></script>
+<script src="common.js?v=19"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const short = n => (Math.round(n*10)/10).toLocaleString("en-US");
+  const pctTxt = (a,b) => { const p = (b-a)/a*100; return (p>0?"▲ ":p<0?"▼ ":"") + Math.abs(p).toFixed(1) + "%"; };
+
+  /* ---------- a small reusable line chart ---------- */
+  function lineChart(fig, labels, getVals, opts = {}){
+    const svg = fig.querySelector("svg"), tip = fig.querySelector(".tip");
+    let vals = getVals();
+    const draw = () => {
+      vals = getVals();
+      const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+      const small = W < 420, padL = small ? 38 : 48, padR = 14, padT = 14, padB = 26;
+      const flat = vals.flatMap(v => v == null ? [] : Array.isArray(v) ? v : [v]);
+      let lo = Math.min(...flat), hi = Math.max(...flat); const span = (hi-lo) || hi*0.1 || 1;
+      lo = Math.max(0, lo - span*0.25); hi = hi + span*0.2;
+      const x = i => padL + (W-padL-padR) * (labels.length===1 ? .5 : i/(labels.length-1));
+      const y = v => padT + (H-padT-padB) * (1 - (v-lo)/(hi-lo));
+      const ticks = 4; let g = "";
+      for (let k = 0; k <= ticks; k++){ const v = lo + (hi-lo)*k/ticks, yy = y(v);
+        g += `<line class="grid" x1="${padL}" x2="${W-padR}" y1="${yy}" y2="${yy}"/><text class="axis" x="${padL-6}" y="${yy+4}" text-anchor="end">${Math.round(v)}</text>`; }
+      const step = small && labels.length > 6 ? 2 : 1;
+      labels.forEach((l,i) => { if (i % step === 0 || i === labels.length-1) g += `<text class="axis" x="${x(i)}" y="${H-6}" text-anchor="${i===0?"start":i===labels.length-1?"end":"middle"}">${l}</text>`; });
+      const pts = vals.map((v,i) => v == null ? null : [x(i), Array.isArray(v) ? v : y(v), i]).filter(Boolean);
+      if (opts.band){
+        const top = pts.map(p => `${p[0]},${y(p[1][1])}`).join(" "), bot = pts.slice().reverse().map(p => `${p[0]},${y(p[1][0])}`).join(" ");
+        g += `<polygon class="band" points="${top} ${bot}"/>`;
+        g += `<polyline class="mid" points="${pts.map(p => `${p[0]},${y((p[1][0]+p[1][1])/2)}`).join(" ")}"/>`;
+        g += pts.map(p => `<circle class="pt g" cx="${p[0]}" cy="${y((p[1][0]+p[1][1])/2)}" r="4.5"/>`).join("");
+      } else {
+        const d = pts.map((p,k) => (k?"L":"M") + p[0] + " " + p[1]).join(" ");
+        g += `<path class="area" d="${d} L${pts[pts.length-1][0]} ${H-padB} L${pts[0][0]} ${H-padB}Z"/><path class="ln" d="${d}"/>`;
+        g += pts.map(p => `<circle class="pt" cx="${p[0]}" cy="${p[1]}" r="4.5"/>`).join("");
+      }
+      g += `<line class="guide" id="gd" x1="-10" x2="-10" y1="${padT}" y2="${H-padB}"/><rect class="hit" x="0" y="0" width="${W}" height="${H}"/>`;
+      svg.innerHTML = g;
+      const show = e => {
+        const r = svg.getBoundingClientRect(), mx = e.clientX - r.left;
+        let best = null; for (const p of pts) if (!best || Math.abs(p[0]-mx) < Math.abs(best[0]-mx)) best = p;
+        if (!best) return;
+        const v = vals[best[2]], ty = opts.band ? y((v[0]+v[1])/2) : best[1];
+        svg.querySelector("#gd").setAttribute("x1", best[0]); svg.querySelector("#gd").setAttribute("x2", best[0]);
+        tip.textContent = (opts.tipLabel ? opts.tipLabel(labels[best[2]]) : labels[best[2]]) + ": " + (opts.band ? t("{a}–{b} EGP",{a:short(v[0]),b:short(v[1])}) : t("{a} EGP",{a:short(v)}));
+        tip.style.left = Math.min(Math.max(best[0], 70), W-70) + "px"; tip.style.top = ty + "px"; tip.classList.add("on");
+      };
+      svg.onpointermove = show; svg.onpointerdown = show;
+      svg.onpointerleave = () => { tip.classList.remove("on"); svg.querySelector("#gd").setAttribute("x1",-10); svg.querySelector("#gd").setAttribute("x2",-10); };
+    };
+    const ro = new ResizeObserver(draw); ro.observe(svg);
+    return draw;
+  }
+  function chips(el, list, cur, onPick){
+    el.innerHTML = list.map(s => `<button type="button" data-id="${s.id}" class="${s.id===cur?"on":""}" aria-pressed="${s.id===cur}">${esc(s.name)}</button>`).join("");
+    el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+      el.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x===b); x.setAttribute("aria-pressed", x===b); }); onPick(b.dataset.id); });
+  }
+
+  /* ---------- stats ---------- */
+  const sourced = ITEMS.filter(i => i.src !== "e").length;
+  const withHist = ITEMS.filter(i => i.hist);
+  const top = withHist.map(i => ({i, x: i.hist[i.hist.length-1]/i.hist[0]})).sort((a,b) => b.x-a.x)[0];
+  $("stats").innerHTML = `
+    <div class="stat"><span>Prices checked</span><b class="num">${t("30 Nov 2026")}</b></div>
+    <div class="stat"><span>From published reports</span><b class="num">${t("{a} of {b}",{a:sourced,b:ITEMS.length})}</b></div>
+    <div class="stat"><span>Chicken this month</span><b class="num">${pctTxt(DAILY.series[0].v[0], DAILY.series[0].v.at(-1))}</b></div>
+    <div class="stat"><span>Biggest rise since 2022</span><b class="num">${esc(top.i.name)} ×${top.x.toFixed(1)}</b></div>`;
+
+  /* ---------- daily chart ---------- */
+  let dCur = "chicken";
+  const dLabels = DAILY.days.map(d => d + " " + t("Nov"));
+  const dSeries = () => DAILY.series.find(s => s.id === dCur);
+  const dRedraw = lineChart($("dFig"), dLabels, () => dSeries().v);
+  const dInfo = () => { const v = dSeries().v.filter(x => x != null), a = v[0], b = v[v.length-1];
+    $("dNow").textContent = t("{a} EGP",{a:short(b)}); const c = $("dChg"); c.textContent = pctTxt(a,b) + " " + t("since 4 Nov"); c.className = "chg " + (b>a ? "upc" : "dnc"); };
+  chips($("dChips"), DAILY.series, dCur, id => { dCur = id; dInfo(); dRedraw(); });
+  dInfo();
+
+  /* ---------- wholesale band chart ---------- */
+  let wCur = "tomatoes";
+  const wSeries = () => WHOLESALE.series.find(s => s.id === wCur);
+  const wRedraw = lineChart($("wFig"), WHOLESALE.days.map(d => d + " " + t("Nov")), () => wSeries().v, {band:true});
+  chips($("wChips"), WHOLESALE.series, wCur, id => { wCur = id; wRedraw(); });
+
+  /* ---------- since 2022 ---------- */
+  let hCur = "beef";
+  const hItem = () => ITEM[hCur];
+  const hRedraw = lineChart($("hFig"), YEARS.map(String), () => hItem().hist);
+  const unitOf = i => i.histUnit || (i.unit === "L" ? "litre" : i.unit);
+  const hInfo = () => { const h = hItem().hist; $("hNow").textContent = `${hItem().name}: ` + t("{a} EGP",{a:short(h.at(-1))});
+    $("hChg").textContent = t("×{x} since 2022 (per {u})",{x:(h.at(-1)/h[0]).toFixed(1),u:t(unitOf(hItem()))}); };
+  const maxX = Math.max(...withHist.map(i => i.hist.at(-1)/i.hist[0]));
+  $("rise").innerHTML = withHist.map(i => ({i, x: i.hist.at(-1)/i.hist[0]})).sort((a,b) => b.x-a.x)
+    .map(({i,x}) => `<button type="button" class="rrow${i.id===hCur?" on":""}" data-id="${i.id}" aria-pressed="${i.id===hCur}"><span>${esc(i.name)}</span><span class="bar"><i style="width:${(x/maxX*100).toFixed(1)}%"></i></span><span class="num">×${x.toFixed(1)}</span></button>`).join("");
+  $("rise").addEventListener("click", e => { const b = e.target.closest(".rrow"); if (!b) return; hCur = b.dataset.id;
+    $("rise").querySelectorAll(".rrow").forEach(r => { r.classList.toggle("on", r===b); r.setAttribute("aria-pressed", r===b); }); hInfo(); hRedraw(); });
+  hInfo();
+
+
+  /* ---------- compare shops ---------- */
+  let shops = new Set(STORES.map(s => s.id));
+  const sName = id => STORES.find(s => s.id===id).name;
+  $("shopChips").innerHTML = STORES.map(s => `<button type="button" data-id="${s.id}" class="on" aria-pressed="true">${esc(s.name)}</button>`).join("");
+  $("shopChips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    if (shops.has(b.dataset.id) && shops.size === 1) return;            // keep at least one shop
+    shops.has(b.dataset.id) ? shops.delete(b.dataset.id) : shops.add(b.dataset.id);
+    b.classList.toggle("on", shops.has(b.dataset.id)); b.setAttribute("aria-pressed", shops.has(b.dataset.id)); shopTable(); });
+  function shopTable(){
+    const cols = STORES.filter(s => shops.has(s.id));
+    $("shopHead").innerHTML = `<tr><th>${t("Item")}</th>${cols.map(s => `<th>${esc(s.name)}</th>`).join("")}</tr>`;
+    $("shopRows").innerHTML = STORE_PRICES.map(it => {
+      const mins = cols.map(s => it.p[s.id] && s.id !== "portal" ? it.p[s.id][0] : Infinity), best = Math.min(...mins);
+      const multi = mins.filter(m => m < Infinity).length > 1;
+      return `<tr><td>${esc(it.name)}<span class="ar" data-notr>${it.ar}</span></td>${cols.map((s,k) => { const v = it.p[s.id];
+        if (!v) return `<td class="sp"><span class="muted">${t("Not found")}</span></td>`;
+        const range = v.length > 1 && v[1] !== v[0] ? `${egp(v[0])} – ${egp(v[1])}` : egp(v[0]);
+        return `<td class="sp${multi && mins[k]===best ? " best" : ""}"><b class="num">${range}</b>${it.what && it.what[s.id] ? `<small>${esc(it.what[s.id])}</small>` : ""}</td>`; }).join("")}</tr>`;
+    }).join("");
+    // basket: items both real shops sell, using the lowest price we saw
+    const real = cols.filter(s => s.id !== "portal");
+    const items = STORE_PRICES.filter(it => real.every(s => it.p[s.id]));
+    if (real.length < 2 || !items.length){ $("basket").innerHTML = ""; return; }
+    const tot = real.map(s => ({s, lo: items.reduce((a,it) => a + it.p[s.id][0], 0), hi: items.reduce((a,it) => a + (it.p[s.id][1] ?? it.p[s.id][0]), 0)}));
+    const min = Math.min(...tot.map(x => x.lo)), max = Math.max(...tot.map(x => x.lo));
+    $("basket").innerHTML = `<p class="small muted" style="margin:0 0 6px">${t("Basket of {n} staples ({x}) at the lowest prices we found:",{n:items.length,x:items.map(i => i.short).join(t(", "))})}</p><div class="basket">${
+      tot.map(x => `<div class="bk${x.lo===min ? " win" : ""}"><span>${esc(x.s.name)}</span><b class="num">${egp(x.lo)}</b><span>${t("Up to {x} without offers",{x:egp(x.hi)})}</span><div class="bar"><i style="width:${(x.lo/max*100).toFixed(1)}%"></i></div></div>`).join("")}</div>`;
+  }
+  shopTable();
+
+  /* ---------- table ---------- */
+  const ALL = t("All"), cats = [ALL, ...new Set(ITEMS.map(i => i.cat))]; let cat = ALL;
+  $("cats").innerHTML = cats.map(c => `<button type="button" data-c="${esc(c)}" class="${c===cat?"on":""}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
+  $("cats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c;
+    $("cats").querySelectorAll("button").forEach(x => { x.classList.toggle("on", x===b); x.setAttribute("aria-pressed", x===b); }); table(); });
+  $("src").innerHTML += Object.entries(SRC).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
+  function table(){
+    const q = $("q").value.trim().toLowerCase(), s = $("src").value;
+    const list = ITEMS.filter(i => (cat===ALL || i.cat===cat) && (!s || i.src===s) && (!q || i.name.toLowerCase().includes(q) || i.ar.includes(q)));
+    $("tCount").textContent = t(list.length===1 ? "{n} item · {s} of {all} prices come from published reports" : "{n} items · {s} of {all} prices come from published reports",{n:list.length,s:ITEMS.filter(i => i.src!=="e").length,all:ITEMS.length});
+    $("rows").innerHTML = list.map(i => `<tr><td>${esc(i.name)}<span class="ar" data-notr>${i.ar}</span>${i.note ? `<span class="nt">${esc(i.note)}</span>` : ""}</td>
+      <td class="r num">${egp(i.price)} <span class="muted small">/ ${unitLabel(i)}</span></td>
+      <td><span class="srctag s-${i.src}" title="${esc(SRC_LONG[i.src])}">${SRC[i.src]}</span></td>
+      <td class="num">${esc(i.d || "")}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">${t("No items match.")}</td></tr>`;
+  }
+  $("q").addEventListener("input", table); $("src").addEventListener("input", table);
+  table();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Mezanety plans a week of Egyptian family meals and a shopping list to fit your budget, using this month's food prices.">
+<meta name="theme-color" content="#b8492a">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mezanety – Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=19">
+<script src="i18n.js?v=19"></script>
+<script src="i18n-ar.js?v=19"></script>
+<meta property="og:title" content="Mezanety – Home">
+<meta property="og:description" content="Mezanety plans a week of Egyptian family meals and a shopping list to fit your budget, using this month's food prices.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+.hero-band{position:relative;overflow:hidden;background:var(--surface);border-bottom:1px solid var(--line)}
+.hero-band::before{content:"";position:absolute;inset:0;background:var(--star);opacity:.55;-webkit-mask:linear-gradient(90deg,transparent 35%,#000 80%);mask:linear-gradient(90deg,transparent 35%,#000 80%);pointer-events:none}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,84px)}
+.kicker{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:var(--muted);font-weight:500}
+.kicker b{font:600 30px/1 "Reem Kufi",sans-serif;color:var(--red)}
+.hero h1{margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:540px;margin-bottom:10px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-top:26px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+/* the arch and the receipt */
+.stage{position:relative;display:grid;place-items:center;padding:64px 0 36px}
+.arch{position:absolute;inset:0 2%;border-radius:999px 999px 24px 24px;background:var(--red) var(--starlight);box-shadow:inset 0 0 0 10px color-mix(in srgb,var(--bg) 20%,transparent)}
+.receipt{position:relative;width:min(calc(100% - 40px),340px);background:#fffdf8;color:#2b1d14;border-radius:6px 6px 0 0;padding:22px 22px 30px;box-shadow:0 24px 48px -20px rgba(43,29,20,.55);font-size:15px}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(-45deg,transparent 8px,#fffdf8 0) 0 0/16px 12px,linear-gradient(45deg,transparent 8px,#fffdf8 0) 0 0/16px 12px;background-repeat:repeat-x}
+.receipt .rh{text-align:center;border-bottom:1.5px dashed #c9b59f;padding-bottom:12px;margin-bottom:12px}
+.receipt .rh b{display:block;font:600 24px "Reem Kufi",sans-serif;color:#b8492a}
+.receipt .rh span{font-size:13px;color:#6b5646}
+.rl{display:flex;align-items:baseline;gap:8px;padding:6px 0}
+.rl .w{font-size:11.5px;color:#6b5646;width:80px;flex:none;text-transform:uppercase;letter-spacing:.04em}
+.rl .n{flex:1;display:flex;align-items:baseline;gap:6px}
+.rl .n::after{content:"";flex:1;border-bottom:1.5px dotted #c9b59f;transform:translateY(-4px)}
+.rl .c{font-weight:600}
+.rt{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed #c9b59f;margin-top:10px;padding-top:12px}
+.rt b{font:800 28px Cairo,sans-serif}
+.rp{font-size:13px;color:#6b5646;margin-top:2px;text-align:end}
+.rfit{margin-top:12px;font-size:13px;font-weight:600;text-align:center;border-radius:8px;padding:6px 8px}.rfit:empty{display:none}
+.rfit.ok{background:#e3e8cf;color:#3f6b3a}.rfit.over{background:#f6dccd;color:#9e3a1e}
+.stamp{position:absolute;inset-inline-end:-14px;top:-18px;width:86px;height:86px;border-radius:50%;border:3px solid #3f6b3a;color:#3f6b3a;display:grid;place-items:center;text-align:center;font:700 12px/1.15 "IBM Plex Sans Arabic",sans-serif;background:#fffdf8}
+.stamp b{display:block;font:600 20px "Reem Kufi",sans-serif}
+/* steps */
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:26px}
+.step{position:relative;padding-top:clamp(22px,2.4vw,30px)}
+.step .no{font:600 64px/1 "Reem Kufi",sans-serif;color:var(--red);display:block;margin-bottom:10px}
+.step p{margin:0;color:var(--muted)}
+/* the price board */
+.board{background:var(--board);color:var(--boardink);border-radius:24px;padding:clamp(22px,4vw,44px);position:relative;overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;background:var(--starlight);opacity:.5;pointer-events:none}
+.board>*{position:relative}
+.board h2{color:var(--boardink)}
+.board .bsub{color:color-mix(in srgb,var(--boardink) 72%,transparent);max-width:640px}
+.board .eyebrow{color:var(--gold)}
+.pricecards{display:grid;gap:1px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;background:color-mix(in srgb,var(--boardink) 16%,transparent);border-radius:16px;overflow:hidden}
+.pc{background:var(--board);padding:18px 20px;display:grid;gap:2px}
+.pc .ar{font:600 30px/1.1 "Reem Kufi",sans-serif;color:var(--gold)}
+.pc .en{font-size:14px;color:color-mix(in srgb,var(--boardink) 70%,transparent)}
+.pc b{font:800 30px/1.15 Cairo,sans-serif;margin-top:6px}.pc b small{font:500 14px "IBM Plex Sans Arabic",sans-serif;color:color-mix(in srgb,var(--boardink) 70%,transparent);margin-inline-start:4px}
+.pc .rise{font-size:14px;color:#f3a07f}
+.board .more{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.board .btn.ghost{color:var(--boardink);border-color:color-mix(in srgb,var(--boardink) 45%,transparent)}
+.board .btn.ghost:hover{background:color-mix(in srgb,var(--boardink) 10%,transparent)}
+.board :focus-visible{outline-color:var(--gold)}
+/* closing call */
+.cta{background:#a33e1f var(--starlight);color:#fff;border-radius:24px;padding:clamp(26px,4vw,52px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{margin:0;color:#fff}.cta p{margin:6px 0 0;color:#fff}
+.cta .btn{background:#fffaf2;color:#9e3a1e;box-shadow:none}.cta .btn:hover{background:#fff}
+@media(max-width:860px){.pricecards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.pricecards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.stage{max-width:460px;width:100%;margin:0 auto}}
+@media(max-width:620px){.rl .w{width:62px;font-size:10.5px}.rl{gap:6px}.receipt{padding-inline:16px}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick .btn{grid-column:1/-1}.stamp{inset-inline-end:-6px;width:74px;height:74px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html" class="on" aria-current="page">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
+<main id="main">
+<section class="hero-band"><div class="wrap hero">
+  <div>
+    <h1>Feed your family well, <em>on whatever budget you have.</em></h1>
+    <p class="lead">Tell Mezanety how much you can spend and who you're feeding. You get a week of real Egyptian meals and one shopping list, priced with this month's market prices.</p>
+    <div class="facts"><span class="tag red">Prices checked <span id="upd"></span></span></div>
+    <form id="quick" class="quick" autocomplete="off">
+      <div><label for="qb">Budget (EGP)</label><input id="qb" type="number" min="50" step="10" value="1000" inputmode="numeric" required></div>
+      <div><label for="qper">Per</label><select id="qper"><option value="day">Day</option><option value="week">Week</option></select></div>
+      <div><label for="qp">People</label><input id="qp" type="number" min="1" max="20" value="5" inputmode="numeric" required></div>
+      <button class="btn" type="submit">Plan my meals</button>
+    </form>
+  </div>
+  <div class="stage">
+    <div class="arch" aria-hidden="true"></div>
+    <div class="receipt" role="img" aria-labelledby="rcpLabel">
+      <span class="stamp" aria-hidden="true"><span><b>بالهنا</b>enjoy</span></span>
+      <div class="rh"><b>فاتورة يوم</b><span id="rcpLabel" aria-live="polite">One day of meals for a family of 5</span></div>
+      <div id="rcpLines"></div>
+      <div class="rt"><span>Total for the day</span><b class="num" id="rcpTotal"></b></div>
+      <div class="rp" id="rcpPer"></div>
+      <div class="rfit" id="rcpFit" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="eyebrow">Three steps</span>
+  <h2>How Mezanety plans your week</h2>
+  <div class="steps">
+    <div class="card step"><span class="no" aria-hidden="true" data-ar="١">1</span><h3>Tell us your budget</h3><p>Per day or per week, and how many adults and kids you're feeding. Add allergies and favourite foods in a one-minute survey.</p></div>
+    <div class="card step"><span class="no" aria-hidden="true" data-ar="٢">2</span><h3>Get a week of meals</h3><p>Ful, koshary, molokhia, mahshi and many more dishes, picked to give the best food your money can buy.</p></div>
+    <div class="card step"><span class="no" aria-hidden="true" data-ar="٣">3</span><h3>Shop with one list</h3><p>What to buy, how much, and what it costs, so there are no surprises at the till.</p></div>
+  </div>
+</div></section>
+
+<section class="wrap"><div class="board">
+  <span class="eyebrow">The market board</span>
+  <h2>What staples cost this week</h2>
+  <p class="bsub">Latest published prices, and how much each has risen since 2022.</p>
+  <div class="pricecards" id="pcs"></div>
+  <div class="more"><span class="small" style="opacity:.75">Sources and dates for every price are on the Prices page.</span><a class="btn ghost small" href="prices.html">Compare all 48 prices</a></div>
+</div></section>
+
+<section class="wrap band" style="padding-bottom:0"><div class="cta">
+  <div><h2>Ready to plan your week?</h2><p>Your budget, your family, your food. A full plan in seconds.</p></div>
+  <a class="btn" href="planner.html">Open the meal planner</a>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS &amp; JavaScript</span></div></div></footer>
+<script src="data.js?v=19"></script>
+<script src="common.js?v=19"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  if (LANG === "ar") document.querySelectorAll(".step .no").forEach(n => { n.textContent = n.dataset.ar; });
+  $("upd").textContent = t("30 Nov 2026");
+  // the receipt: a real day of meals that follows the budget and people in the form
+  const SLOTS = [["breakfast",.22,"Breakfast"],["lunch",.5,"Lunch"],["dinner",.28,"Dinner"]];
+  function pickDay(daily, eq){
+    let left = daily * 0.95, frac = 1; const out = [];
+    for (const [slot, share, label] of SLOTS){
+      const target = left * share / frac; frac -= share;
+      const all = RECIPES.filter(r => r.meals.includes(slot)).map(r => ({r, c: costPerServing(r)*eq})).sort((x,y) => x.c-y.c);
+      const fit = all.filter(x => x.c <= target), pick = fit.length ? fit[fit.length-1] : all[0];
+      out.push({w:t(label), r:pick.r, c:pick.c}); left -= pick.c;
+    }
+    const snacks = RECIPES.filter(r => r.meals.includes("snack")).map(r => ({r, c: costPerServing(r)*eq})).sort((x,y) => y.c-x.c);
+    const sn = snacks.find(x => x.c <= left); if (sn) out.push({w:t("Snack"), r:sn.r, c:sn.c});
+    return out;
+  }
+  function receipt(){
+    const b = Math.max(0, +$("qb").value || 0), people = Math.max(1, Math.min(20, Math.round(+$("qp").value) || 1));
+    const daily = $("qper").value === "week" ? b/7 : b;
+    const adults = Math.min(2, people), kids = people - adults, eq = adults + kids*0.6;
+    const day = pickDay(daily, eq), total = day.reduce((s,d) => s+d.c, 0);
+    $("rcpLabel").textContent = t(people === 1 ? "One day of meals for 1 person" : "One day of meals for a family of {n}", {n:people});
+    $("rcpLines").innerHTML = day.map(d => `<div class="rl"><span class="w">${d.w}</span><span class="n">${esc(d.r.name.replace(/ (with|&) bread$/,""))}</span><span class="c num">${egp(d.c)}</span></div>`).join("");
+    $("rcpTotal").textContent = egp(total);
+    $("rcpPer").textContent = t("about {x} a person",{x:egp(total/people)});
+    const fits = $("rcpFit");
+    if (!(b > 0)) { fits.textContent = ""; fits.className = "rfit"; }
+    else if (total <= daily) { fits.textContent = t("Fits your budget of {x} a day",{x:egp(daily)}); fits.className = "rfit ok"; }
+    else { fits.textContent = t("Even the cheapest day is {x} over your budget",{x:egp(total-daily)}); fits.className = "rfit over"; }
+  }
+  // your own plan: if you made one in the planner, the receipt shows its day 1 and the form shows your numbers
+  function savedReceipt(){
+    const s = store("today"), pl = store("plan");
+    if (!s || !s.meals || !s.meals.length) return false;
+    if (pl){ $("qb").value = pl.budget; $("qper").value = pl.per || "day"; $("qp").value = (+pl.adults||0) + (+pl.kids||0) || s.people; }
+    const label = {breakfast:"Breakfast", lunch:"Lunch", dinner:"Dinner", snack:"Snack"};
+    const day = s.meals.map(m => ({w:t(label[m.slot]), r:RECIPES.find(r => r.id === m.id), c:m.c})).filter(d => d.r);
+    $("rcpLabel").textContent = t("Your plan, day 1, for a family of {n}", {n:s.people});
+    $("rcpLines").innerHTML = day.map(d => `<div class="rl"><span class="w">${d.w}</span><span class="n">${esc(d.r.name.replace(/ (with|&) bread$/,""))}</span><span class="c num">${egp(d.c)}</span></div>`).join("");
+    $("rcpTotal").textContent = egp(s.total);
+    $("rcpPer").textContent = t("about {x} a person",{x:egp(s.total/s.people)});
+    const fits = $("rcpFit");
+    if (s.total <= s.daily) { fits.textContent = t("Fits your budget of {x} a day",{x:egp(s.daily)}); fits.className = "rfit ok"; }
+    else { fits.textContent = t("{x} over your budget for the day",{x:egp(s.total-s.daily)}); fits.className = "rfit over"; }
+    return true;
+  }
+  if (!savedReceipt()) receipt();
+  // the market board
+  const show = [["eggs",30,t("tray of 30")],["chicken",1,t("kg")],["beef",1,t("kg")],["rice",1,t("kg")],["milk",1,t("litre")],["sugar",1,t("kg")]];
+  $("pcs").innerHTML = show.map(([id,mult,unit]) => {
+    const it = ITEM[id], h = it.hist, x = (h[h.length-1]/h[0]).toFixed(1);
+    const big = LANG === "ar" ? it.name : it.ar, small = LANG === "ar" ? it.ar : it.name;
+    return `<div class="pc"><span class="ar">${big}</span><span class="en" data-notr>${esc(small)}</span><b class="num">${egp(it.price*mult)}<small>/ ${unit}</small></b><span class="rise">${t("×{x} since 2022",{x})}</span></div>`;
+  }).join("");
+  $("quick").addEventListener("submit", e => {
+    e.preventDefault();
+    const b = +$("qb").value, p = +$("qp").value, per = $("qper").value;
+    if (!(b > 0) || !(p > 0)) return;
+    const adults = Math.min(2, p), kids = p - adults;
+    store("plan", {budget:b, per, adults, kids, days: per==="week" ? 7 : 1, diet:"all", goal:"best", auto:true});
+    location.href = "planner.html?budget="+b+"&per="+per+"&adults="+adults+"&kids="+kids;
+  });
+}
+</script>
+</body>
+</html>

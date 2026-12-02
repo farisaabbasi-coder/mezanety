@@ -1,0 +1,116 @@
+/* The account button in the menu bar, and the sign-in / account window. */
+const Account = (() => {
+  let dlg, btn, afterLogin = null, tab = "in";
+  const planName = p => t(p === "family" ? "Family" : p === "plus" ? "Plus" : "Free");
+  const fmtDate = iso => new Date(iso).toLocaleDateString(LANG === "ar" ? "ar-EG" : LANG === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long" });
+
+  function build() {
+    const wrap = document.querySelector("nav.top .wrap"); if (!wrap) return;
+    btn = document.createElement("button");
+    btn.type = "button"; btn.className = "acctBtn"; btn.setAttribute("aria-haspopup", "dialog");
+    btn.addEventListener("click", () => open());
+    const lang = wrap.querySelector(".langDD"); wrap.insertBefore(btn, lang || null);
+
+    dlg = document.createElement("dialog"); dlg.className = "acct"; dlg.setAttribute("aria-labelledby", "acTitle");
+    document.body.appendChild(dlg);
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+    paintBtn(); MZ.onUser(paintBtn);
+  }
+
+  function paintBtn() {
+    if (!btn) return;
+    const u = MZ.state.user;
+    btn.innerHTML = u
+      ? `<span class="av" aria-hidden="true">${esc(u.name.trim()[0] || "?").toUpperCase()}</span><span class="nm">${esc(u.name.split(" ")[0])}</span>${u.plan !== "free" ? `<span class="pb">${esc(planName(u.plan))}</span>` : ""}`
+      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="nm">${esc(t("Sign in"))}</span>`;
+    btn.setAttribute("aria-label", u ? t("Your account") : t("Sign in"));
+  }
+
+  const modeNote = () => MZ.state.mode === "server" ? "" :
+    `<p class="demo-note">${esc(t("Demo mode: the server isn't running here, so your account is saved in this browser only."))}</p>`;
+
+  function paint(msg) {
+    const u = MZ.state.user;
+    if (!u) {
+      dlg.innerHTML = `<form method="dialog" class="ac-in" novalidate>
+        <button class="sv-x" type="button" data-x aria-label="${esc(t("Close"))}">×</button>
+        <h2 id="acTitle">${esc(t(tab === "in" ? "Welcome back" : "Create your free account"))}</h2>
+        ${msg ? `<p class="ac-msg">${esc(msg)}</p>` : ""}
+        <div class="seg2" role="tablist">
+          <button type="button" role="tab" aria-selected="${tab === "in"}" data-tab="in">${esc(t("Sign in"))}</button>
+          <button type="button" role="tab" aria-selected="${tab === "up"}" data-tab="up">${esc(t("Create account"))}</button>
+        </div>
+        ${tab === "up" ? `<div class="field"><label for="acN">${esc(t("Your name"))}</label><input id="acN" autocomplete="name" required></div>` : ""}
+        <div class="field"><label for="acE">${esc(t("Email"))}</label><input id="acE" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="acP">${esc(t("Password"))}</label><input id="acP" type="password" autocomplete="${tab === "up" ? "new-password" : "current-password"}" minlength="8" required>
+          ${tab === "up" ? `<div class="hint">${esc(t("At least 8 characters"))}</div>` : ""}</div>
+        <div class="err" id="acErr" role="alert"></div>
+        <button class="btn" type="submit" style="width:100%">${esc(t(tab === "in" ? "Sign in" : "Create account"))}</button>
+        ${modeNote()}
+      </form>`;
+      dlg.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; paint(msg); }));
+      dlg.querySelector("form").addEventListener("submit", async e => {
+        e.preventDefault();
+        const err = dlg.querySelector("#acErr"), sub = dlg.querySelector("[type=submit]");
+        err.textContent = ""; sub.disabled = true; sub.classList.add("busy");
+        try {
+          const em = dlg.querySelector("#acE").value, pw = dlg.querySelector("#acP").value;
+          const user = tab === "up" ? await MZ.signup(dlg.querySelector("#acN").value, em, pw) : await MZ.login(em, pw);
+          toast(t("Hi {n}, you're signed in", { n: user.name.split(" ")[0] }), "ok");
+          const next = afterLogin; afterLogin = null;
+          if (next) { dlg.close(); next(); } else paint();
+        } catch (x) { err.textContent = x.message; dlg.querySelector("form").classList.remove("shake"); void dlg.offsetWidth; dlg.querySelector("form").classList.add("shake"); }
+        finally { sub.disabled = false; sub.classList.remove("busy"); }
+      });
+    } else {
+      const paid = u.plan !== "free";
+      dlg.innerHTML = `<div class="ac-in">
+        <button class="sv-x" type="button" data-x aria-label="${esc(t("Close"))}">×</button>
+        <div class="ac-head"><span class="av big" aria-hidden="true">${esc(u.name.trim()[0] || "?").toUpperCase()}</span>
+          <div><h2 id="acTitle">${esc(u.name)}</h2><p class="muted" style="margin:0">${esc(u.email)}</p></div></div>
+        <div class="ac-plan ${paid ? "paid" : ""}">
+          <div><span class="muted small">${esc(t("Your plan"))}</span><b>${esc(planName(u.plan))}</b>
+          ${paid && u.planUntil ? `<span class="small">${esc(t("Free trial until {d}", { d: fmtDate(u.planUntil) }))}</span>` : `<span class="small">${esc(u.plan === "free" ? t("1 plan a week · up to 3 days · 10 recipes") : t("Unlimited plans · all 43 recipes"))}</span>`}</div>
+          ${paid ? `<button class="btn ghost small" type="button" data-free>${esc(t("Back to Free"))}</button>` : `<button class="btn small" type="button" data-trial>${esc(t("Try Plus free"))}</button>`}
+        </div>
+        <ul class="ac-links">
+          <li><a href="planner.html#saved">${esc(t("My saved plans"))} <span class="tag grey">${u.saved}</span></a></li>
+          ${u.role === "admin" ? `<li><a href="prices.html#admin">${esc(t("Edit prices (admin)"))}</a></li><li><a href="contact.html#inbox">${esc(t("Messages (admin)"))}</a></li>` : ""}
+          <li><a href="subscribe.html">${esc(t("Compare plans"))}</a></li>
+        </ul>
+        <button class="btn ghost" type="button" data-out style="width:100%">${esc(t("Sign out"))}</button>
+        ${modeNote()}
+      </div>`;
+      dlg.querySelector("[data-out]").addEventListener("click", async () => { await MZ.logout(); toast(t("You're signed out")); dlg.close(); });
+      dlg.querySelector("[data-trial]")?.addEventListener("click", () => { dlg.close(); trial("plus"); });
+      dlg.querySelector("[data-free]")?.addEventListener("click", async () => { await MZ.subscribe("free"); toast(t("You're back on the free plan")); paint(); });
+    }
+    dlg.querySelector("[data-x]").addEventListener("click", () => dlg.close());
+  }
+
+  function open(msg, startTab) {
+    if (!dlg) return;
+    if (startTab) tab = startTab;
+    paint(msg);
+    if (!dlg.open) dlg.showModal();
+    const f = dlg.querySelector("input"); if (f) f.focus();
+  }
+
+  // start a free trial; asks the person to sign in or make an account first
+  async function trial(plan, billing) {
+    if (!MZ.state.user) {
+      afterLogin = () => trial(plan, billing);
+      return open(t("Create a free account first. Then your 14-day trial starts straight away."), "up");
+    }
+    try {
+      const u = await MZ.subscribe(plan, billing || "month");
+      toast(t("{p} is on, free until {d}. Enjoy!", { p: planName(u.plan), d: fmtDate(u.planUntil) }), "ok");
+      // a small gold burst from the button that was pressed (unlocking is rare, so it can celebrate)
+      const b = document.activeElement && document.activeElement !== document.body ? document.activeElement.getBoundingClientRect() : null;
+      if (typeof Motion !== "undefined") Motion.burst(b ? b.left + b.width / 2 : null, b ? b.top + b.height / 2 : null);
+    } catch (e) { toast(e.message, "bad"); }
+  }
+
+  MZ.ready(build);
+  return { open, trial, planName };
+})();

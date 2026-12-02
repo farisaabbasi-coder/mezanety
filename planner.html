@@ -8,14 +8,16 @@
 <title>Mezanety – Meal Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
-<script src="i18n.js?v=19"></script>
-<script src="i18n-ar.js?v=19"></script>
+<link rel="stylesheet" href="style.css?v=39">
+<script src="i18n.js?v=39"></script>
+<script src="i18n-ar.js?v=39"></script>
+<script src="i18n-fr.js?v=39"></script>
+<script src="splash.js?v=39"></script>
 <meta property="og:title" content="Mezanety – Meal Planner">
 <meta property="og:description" content="Enter your budget and family size and get a full Egyptian meal plan and shopping list that fits.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="logo-icon.png">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:image" content="logo-icon.png?v=2">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
 <style>
 .planner{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
 #f{position:sticky;top:86px}
@@ -46,7 +48,7 @@
 .prefline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-6px 0 18px;font-size:14px}
 .resbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
 dialog#survey{overflow:hidden;border:0;border-radius:22px;padding:0;width:min(580px,calc(100% - 20px));max-height:calc(100dvh - 30px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
-dialog#survey::backdrop{background:rgba(10,20,15,.5);backdrop-filter:blur(3px)}
+dialog#survey::backdrop{background:rgba(10,20,15,.5)}
 dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
 @keyframes svIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
 .sv{display:flex;flex-direction:column;flex:1;min-height:0;width:100%}
@@ -55,7 +57,7 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
 .sv-x{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:22px;cursor:pointer}
 .sv-dots{display:flex;gap:6px;margin-top:12px}.sv-dots i{flex:1;height:5px;border-radius:9px;background:var(--line);transition:background .3s}.sv-dots i.on{background:var(--red)}
 .sv-body{padding:16px 22px;overflow:auto;flex:1}
-.sv-step{display:none}.sv-step.on{display:block;animation:fadeIn .3s both}
+.sv-step{display:none}.sv-step.on{display:block}
 .sv-foot{display:flex;justify-content:space-between;gap:10px;padding:14px 22px;border-top:1px solid var(--line)}
 .allg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .allg .choice{margin:0}.allg .choice:has(input:checked){border-color:var(--red);background:var(--redbg)}
@@ -74,11 +76,38 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
 .trow{flex-wrap:wrap}@media(max-width:520px){.trow .nm{font-size:14px}.seg label{padding:0 9px}.sv-top,.sv-body,.sv-foot{padding-inline:16px}}
 @media(max-width:900px){.planner{grid-template-columns:minmax(0,1fr)}#f{position:static}}
 @media(max-width:600px){.cat td{padding-inline-start:0}.cat td::before{display:none}}
+.resbtns{display:flex;gap:8px;flex-wrap:wrap}
+.resbtns .plusbadge{margin-inline-start:4px}
+.sec-saved{margin-top:clamp(40px,6vw,72px)}
+.savedgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.sp h3{margin:0 0 4px;font-size:18px}.sp{transition:opacity .3s,transform .3s}.sp.gone{opacity:0;transform:scale(.96)}
+.empty-saved{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--surface);border-radius:14px;padding:14px 16px}.empty-saved p{margin:0;flex:1;min-width:220px}
+.day{animation:fadeUp .4s calc(var(--i,0)*60ms) var(--ease) both}
+@media (prefers-reduced-motion:reduce){.day{animation:none}}
+@media print{nav.top,.page-head,#f,footer,.resbtns,.lockbar,.sec-saved,.toasts{display:none!important}.planner{display:block!important}}
+.weeklock{background:var(--board);color:var(--boardink);border-radius:20px;padding:clamp(20px,4vw,32px);animation:fadeUp .35s var(--ease) both}
+.weeklock h2{color:var(--boardink);margin:12px 0 8px}.weeklock p{max-width:56ch}
+.weeklock .muted{color:color-mix(in srgb,var(--boardink) 75%,transparent)}
+.weeklock .btn:not(.ghost){background:var(--gold);color:#2b1d14}.weeklock .btn.ghost{color:var(--boardink);border-color:color-mix(in srgb,var(--boardink) 45%,transparent)}
+@media(max-width:600px){
+  .planner{gap:14px}
+  #f.card,form#f{padding:14px}
+  #f .field{margin-bottom:10px}
+  #f .row2{gap:10px}
+  .tastebox{padding:10px 12px;margin-bottom:12px}
+  #f fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  #f fieldset legend{grid-column:1/-1}
+  #f fieldset .choice{margin:0;min-height:44px;font-size:13.5px;line-height:1.25;padding:6px 10px}
+  .day{padding:14px}.meal{font-size:14.5px}
+  .resbar{gap:10px}
+  .resbar h2{font-size:21px}
+  .weeklock{padding:18px;border-radius:16px}.weeklock h2{font-size:21px}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html" class="on" aria-current="page">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png?v=2" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html" class="on" aria-current="page">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
 <header class="page-head"><div class="wrap">
   <div>
   <span class="eyebrow">Plan your week</span>
@@ -99,7 +128,7 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
       <div><label for="kids">Kids under 12</label><input id="kids" type="number" min="0" max="20" value="3" inputmode="numeric"></div>
     </div>
     <div class="row2 field">
-      <div><label for="days">Plan for</label><select id="days"><option value="1">1 day</option><option value="3">3 days</option><option value="7" selected>7 days</option></select></div>
+      <div><label for="days">Plan for</label><select id="days"><option value="1">1 day</option><option value="3" selected>3 days</option><option value="7">7 days · Plus</option><option value="14">14 days · Plus</option><option value="30">30 days · Plus</option></select></div>
       <div><label for="diet">Food</label><select id="diet"><option value="all">Everything</option><option value="nobeef">No beef</option><option value="veg">Vegetarian</option></select></div>
     </div>
     <div class="field"><label for="time">Cooking time</label><select id="time"><option value="999">Any time</option><option value="30">Quick meals (30 min or less)</option><option value="60">Up to 1 hour</option></select></div>
@@ -126,6 +155,10 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
     </div>
   </section>
 </div>
+  <section class="sec-saved" id="saved" aria-labelledby="savedT">
+    <h2 id="savedT">My saved plans</h2>
+    <div id="savedList" aria-live="polite"></div>
+  </section>
 </main>
 
 <dialog id="survey" aria-labelledby="svTitle">
@@ -158,11 +191,15 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
     </div>
   </form>
 </dialog>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS &amp; JavaScript</span></div></div></footer>
-<script src="data.js?v=19"></script>
-<script src="common.js?v=19"></script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=2" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=39"></script>
+<script src="api.js?v=39"></script>
+<script src="account.js?v=39"></script>
+<script src="helper.js?v=39"></script>
+<script src="motion.js?v=39"></script>
+<script src="common.js?v=39"></script>
 <script>
-{
+MZ.ready(() => {
   const $ = id => document.getElementById(id);
   const KID = 0.6;               // a child eats about 60% of an adult portion
   const RESERVE = 0.95;          // plan to 95% of budget, keep 5% for salt, spices, rounding
@@ -180,7 +217,7 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
       const day = {meals:[], cost:0};
       for (const [slot, f] of SLOTS){
         const target = left * f / frac; frac -= f;
-        const all = RECIPES.filter(r => r.meals.includes(slot) && allowed(r, o, p)).map(r => ({r, c: costPerServing(r, p)*eq}));
+        const all = MZ.recipes().filter(r => r.meals.includes(slot) && allowed(r, o, p)).map(r => ({r, c: costPerServing(r, p)*eq}));
         if (!all.length){ missing.add(slot); continue; }
         const gap = Math.min(slot==="lunch" ? 4 : 3, all.length - 1);
         const usedToday = x => day.meals.some(m => m.r.id === x.r.id);
@@ -201,7 +238,7 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
         day.meals.push({slot, r:pick.r, c:pick.c}); left -= pick.c; last[pick.r.id] = d;
       }
       // extras: snacks & desserts when there's money left
-      const snacks = RECIPES.filter(r => r.meals.includes("snack") && allowed(r, o, p))
+      const snacks = MZ.recipes().filter(r => r.meals.includes("snack") && allowed(r, o, p))
         .map(r => ({r, c: costPerServing(r, p)*eq, s: (loves(r,p) ? 1.5 : 1) * rand()})).sort((a,b) => b.s-a.s);
       const maxSnacks = o.goal === "save" ? (left > daily*0.25 ? 1 : 0) : 2;
       for (const x of snacks){
@@ -225,7 +262,11 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
     }).sort((a,b) => a.it.cat.localeCompare(b.it.cat) || b.cost-a.cost);
   }
 
+  let lastO = null, lastStats = [];
   function render(o){
+    lastO = o;
+    const lim = MZ.limits().days, asked = o.days;
+    if (o.days > lim) o = {...o, days: lim};
     const eq = o.adults + o.kids*KID, people = o.adults + o.kids;
     const daily = o.per === "week" ? o.budget/7 : o.budget;
     const p = getPrefs();
@@ -235,7 +276,7 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
     const list = shoppingList(plan, eq, p);
     const total = list.reduce((s,x) => s+x.cost, 0), budget = daily*o.days, left = budget-total;
     const cheapest = makePlan(1e9, {...o, days:1, goal:"save"}, eq, p, 7).days[0].meals.filter(m => m.slot!=="snack").reduce((s,m) => s+m.c, 0) / RESERVE;
-    const ok = RECIPES.filter(r => allowed(r, o, p)).length;
+    const ok = MZ.recipes().filter(r => allowed(r, o, p)).length;
     const perPerson = total / o.days / people;
 
     let msg;
@@ -247,7 +288,7 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
       p.allergies.length ? `<span class="tag red">${t("Allergy-free: {x}",{x:nm(ALLERGENS, p.allergies).join(t(", "))})}</span>` : "",
       p.hate.length ? `<span class="tag grey">${t("No {x}",{x:nm(TASTES, p.hate).map(s => s.toLowerCase()).join(t(", "))})}</span>` : "",
       p.love.length ? `<span class="tag">${t("More {x}",{x:nm(TASTES, p.love).map(s => s.toLowerCase()).join(t(", "))})}</span>` : ""].join("");
-    const prefLine = `<div class="prefline"><span class="muted">${t("{ok} of {all} dishes fit your family.",{ok,all:RECIPES.length})}</span>${prefBits}</div>`;
+    const prefLine = `<div class="prefline"><span class="muted">${t("{ok} of {all} dishes fit your family.",{ok,all:MZ.recipes().length})}</span>${prefBits}</div>`;
     if (res.missing.length) msg += `<div class="warn">${t("<b>No {meals} dishes fit all your choices.</b> Your allergies, dislikes or cooking time rule them all out, so we left that meal empty. Try “Any time” or change your tastes.",{meals:res.missing.map(m => t(m)).join(t(" or "))})}</div>`;
     const days = plan.map((d,i) => `<div class="day"><h3>${o.days===1 ? t("Today") : t("Day {n}",{n:i+1})}<span class="num">${egp(d.cost)}</span></h3>${
       d.meals.map(m => `<div class="meal"><span class="slot s-${m.slot}">${t(m.slot)}</span><a href="recipes.html#${m.r.id}">${esc(m.r.name.replace(/ (with|&) bread$/,""))}${m.r.opt && m.r.opt.some(i => !(i in ingFor(m.r, p))) ? ` <span class="muted small">${t("(no {x})",{x:m.r.opt.map(i => i==="bread" ? t("bread") : ITEM[i].name.toLowerCase()).join(t(", "))})}</span>` : ""}</a><span class="num small muted">${egp(m.c)}</span></div>`).join("")
@@ -259,23 +300,44 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
       rows += `<tr><td>${esc(x.it.name)} <span class="muted small" data-notr>${x.it.ar}</span></td><td class="num">${x.label}</td><td class="r num">${egp(x.cost)}</td></tr>`;
     }
 
+    const upsell = asked > lim ? `<div class="lockbar"><span class="plusbadge">Plus</span><p>${t("Showing {n} days. Plans for {m} days are part of Plus.",{n:lim,m:asked})}</p><button class="btn small" type="button" data-trial>${t("Try Plus free for 14 days")}</button></div>` : "";
     $("out").innerHTML = `
+      ${upsell}
       <div class="stats">
-        <div class="stat"><span>Shopping total</span><b class="num">${egp(total)}</b></div>
-        <div class="stat"><span>${t(o.days>1 ? "Your budget ({n} days)" : "Your budget ({n} day)",{n:o.days})}</span><b class="num">${egp(budget)}</b></div>
-        <div class="stat"><span>Left over</span><b class="num ${left<0?"up":"good"}">${egp(left)}</b></div>
-        <div class="stat"><span>Per person per day</span><b class="num">${egp(perPerson)}</b></div>
+        <div class="stat"><span>Shopping total</span><b class="num" data-to="${total}">${egp(total)}</b></div>
+        <div class="stat"><span>${t(o.days>1 ? "Your budget ({n} days)" : "Your budget ({n} day)",{n:o.days})}</span><b class="num" data-to="${budget}">${egp(budget)}</b></div>
+        <div class="stat"><span>Left over</span><b class="num ${left<0?"up":"good"}" data-to="${left}">${egp(left)}</b></div>
+        <div class="stat"><span>Per person per day</span><b class="num" data-to="${perPerson}">${egp(perPerson)}</b></div>
       </div>
       ${msg}
-      <div class="resbar"><h2 style="margin:0">Your meal plan</h2><button class="btn ghost small" type="button" id="shuffle">Shuffle meals</button></div>
+      <div class="resbar"><h2 style="margin:0">Your meal plan</h2><div class="resbtns"><button class="btn ghost small" type="button" id="shuffle">Shuffle meals</button><button class="btn small" type="button" id="savePlan">Save plan</button></div></div>
       ${prefLine}
       <div class="days">${days}</div>
-      <div class="listhead"><h2 style="margin:0">Shopping list</h2><button class="btn ghost small" type="button" id="copy">Copy list</button></div>
+      <div class="listhead"><h2 style="margin:0">Shopping list</h2><div class="resbtns"><button class="btn ghost small" type="button" id="copy">Copy list</button><button class="btn ghost small" type="button" id="printList">Print list <span class="plusbadge">Plus</span></button></div></div>
       <p class="muted small">${t("Amounts are rounded up to what you can buy. Prices were checked on 30 Nov 2026; your shop may differ a little.")}</p>
       <div class="scroll"><table class="stack compact list3"><thead><tr><th>Item</th><th>Buy</th><th class="r">Cost</th></tr></thead><tbody>${rows}
         <tr class="total"><td>Total</td><td></td><td class="r num">${egp(total)}</td></tr></tbody></table></div>`;
 
-    $("shuffle").addEventListener("click", () => { const n = {...o, seed: Math.floor(Math.random()*1e9)}; store("plan", n); render(n); });
+    // numbers count from the last plan to this one
+    $("out").querySelectorAll(".stat b[data-to]").forEach((el, i) => { el.dataset.v = lastStats[i] ?? 0; countTo(el, +el.dataset.to, egp); });
+    lastStats = [total, budget, left, perPerson];
+    $("out").querySelectorAll(".day").forEach((d, i) => d.style.setProperty("--i", i));
+    $("shuffle").addEventListener("click", () => {
+      // the old plan softly blurs away, then the new one arrives
+      $("out").classList.add("swapping");
+      setTimeout(() => { $("out").classList.remove("swapping"); newPlan({...lastO, seed: Math.floor(Math.random()*1e9)}); }, Motion.calm ? 0 : 130);
+    });
+    $("savePlan").addEventListener("click", async e => {
+      if (!MZ.state.user) return Account.open(t("Sign in or create a free account to save this plan."), "up");
+      const b = e.currentTarget; b.classList.add("busy");
+      try {
+        const title = t(o.per === "week" ? "{d} days · {b} a week · {p} people" : "{d} days · {b} a day · {p} people", {d:o.days, b:egp(o.budget), p:people});
+        await MZ.plans.save(title, o, {total, perPerson, people, meals: plan[0].meals.map(m => m.r.id)});
+        toast(t("Plan saved to your account"), "ok"); loadSaved();
+      } catch (x) { toast(x.message, "bad"); }
+      finally { b.classList.remove("busy"); }
+    });
+    $("printList").addEventListener("click", () => { if (MZ.isPaid()) print(); else { toast(t("Printing the plan and list is part of Plus")); Account.trial("plus"); } });
     $("copy").addEventListener("click", async e => {
       const text = t("Mezanety shopping list")+"\n" + list.map(x => `- ${x.it.name} (${x.it.ar}): ${x.label} ≈ ${egp(x.cost)}`).join("\n") + "\n" + t("Total") + ` ≈ ${egp(total)}`;
       try { await navigator.clipboard.writeText(text); e.target.textContent = t("Copied!"); }
@@ -284,6 +346,24 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
     });
   }
 
+  /* ---------- Free makes 1 new meal plan a week ---------- */
+  const planKey = o => JSON.stringify([o.budget, o.per, o.adults, o.kids, Math.min(o.days, MZ.limits().days), o.diet, o.time, o.goal, o.seed ?? 0]);
+  async function newPlan(o){
+    let r = {ok: true};
+    try { r = await MZ.usePlan(planKey(o)); } catch (e) {}
+    if (r.ok){ store("plan", o); render(o); return true; }
+    const week = store("plan"), same = week && planKey(week) === r.key;
+    const d = new Date(r.next).toLocaleDateString(LANG === "ar" ? "ar-EG" : LANG === "fr" ? "fr-FR" : "en-GB", {weekday:"long", day:"numeric", month:"long"});
+    $("out").innerHTML = `<div class="weeklock">
+      <span class="plusbadge">Plus</span>
+      <h2>${t("You've used this week's free plan")}</h2>
+      <p>${t("The free plan makes 1 new meal plan a week. Your next free plan is on {d}.", {d})}</p>
+      <p class="muted">${t("Plus plans as often as you like: new plans, shuffles and up to 30 days at a time, with all 43 recipes.")}</p>
+      <div class="resbtns"><button class="btn" type="button" data-trial>${t("Try Plus free for 14 days")}</button>${same ? `<button class="btn ghost" type="button" data-week>${t("Show this week's plan")}</button>` : ""}</div>
+    </div>`;
+    $("out").querySelector("[data-week]")?.addEventListener("click", () => { fill(week); render(week); });
+    return false;
+  }
   function read(){
     return {budget:+$("budget").value, per:$("per").value, adults:+$("adults").value, kids:+$("kids").value,
             days:+$("days").value, diet:$("diet").value, time:+$("time").value, goal:document.querySelector("input[name=goal]:checked").value};
@@ -295,7 +375,8 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
   }
 
   $("out").addEventListener("click", e => { if (e.target.id !== "tryEx") return;
-    fill({budget:1000, per:"day", adults:2, kids:3, days:7}); $("f").requestSubmit(); });
+    fill({budget:1000, per:"day", adults:2, kids:3, days:MZ.isPaid() ? 7 : 3}); $("f").requestSubmit(); });
+  $("out").addEventListener("click", e => { if (e.target.closest("[data-trial]")) Account.trial("plus"); });
   $("f").addEventListener("submit", e => {
     e.preventDefault();
     const o = read();
@@ -303,15 +384,14 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
     if (o.adults < 0 || o.kids < 0 || o.adults + o.kids < 1) return $("err").textContent = t("Add at least one person.");
     $("err").textContent = "";
     o.seed = Math.floor(Math.random()*1e9);   // a fresh mix of dishes every time
-    store("plan", o); render(o);
-    if (innerWidth < 900) $("out").scrollIntoView({behavior:"smooth"});
+    newPlan(o).then(() => { if (innerWidth < 900) requestAnimationFrame(() => scrollTo({top: $("out").getBoundingClientRect().top + scrollY - 80, behavior: Motion.calm ? "auto" : "smooth"})); });
   });
 
 
   /* ---------- the food survey ---------- */
   const dlg = $("survey"); let step = 0, draft;
   const summary = p => {
-    const n = RECIPES.filter(r => prefsAllow(r, p)).length;
+    const n = MZ.recipes().filter(r => prefsAllow(r, p)).length;
     if (!p.done) return t("Not set yet. Tell us about allergies and what you like.");
     const bits = [];
     if (p.allergies.length) bits.push(t(p.allergies.length>1 ? "{n} allergies" : "{n} allergy",{n:p.allergies.length}));
@@ -335,17 +415,17 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
       hate: TASTES.filter(t => dlg.querySelector(`input[name="t-${t.id}"]:checked`)?.value==="hate").map(t => t.id)};
   }
   function go(n){
-    step = n;
-    dlg.querySelectorAll(".sv-step").forEach((s,i) => s.classList.toggle("on", i===n));
+    const back = n < step; step = n;
+    dlg.querySelectorAll(".sv-step").forEach((s,i) => { s.classList.toggle("on", i===n); s.classList.toggle("back", i===n && back); });
     dlg.querySelectorAll(".sv-dots i").forEach((d,i) => d.classList.toggle("on", i<=n));
     $("svBack").style.visibility = n ? "visible" : "hidden";
     $("svNext").textContent = n===2 ? t("Save & update my plan") : t("Next");
     if (n===2){
       draft = collect();
-      const fits = RECIPES.filter(r => prefsAllow(r, draft)), bySlot = s => fits.filter(r => r.meals.includes(s)).length;
+      const fits = MZ.recipes().filter(r => prefsAllow(r, draft)), bySlot = s => fits.filter(r => r.meals.includes(s)).length;
       const nm = (L, ids) => ids.length ? ids.map(id => esc(L.find(x => x.id===id).name)).join(t(", ")) : t("None");
       const low = ["breakfast","lunch","dinner"].filter(s => bySlot(s) < 3);
-      $("svSum").innerHTML = `<div class="card"><span class="bigcount">${fits.length}</span> <span class="muted">${t("of {all} dishes fit your family",{all:RECIPES.length})}</span>
+      $("svSum").innerHTML = `<div class="card"><span class="bigcount">${fits.length}</span> <span class="muted">${t("of {all} dishes fit your family",{all:MZ.recipes().length})}</span>
         <p class="small muted" style="margin:6px 0 0">${t("{b} breakfasts · {l} lunches · {d} dinners · {s} snacks",{b:bySlot("breakfast"),l:bySlot("lunch"),d:bySlot("dinner"),s:bySlot("snack")})}</p></div>
         ${low.length ? `<div class="warn" style="margin:0">${t("Only a few {x} dishes are left, so you'll see them more often.",{x:low.map(m => t(m)).join(t(" and "))})}</div>` : ""}
         <div class="card"><b>Allergies</b><p class="small" style="margin:4px 0 0">${nm(ALLERGENS, draft.allergies)}</p></div>
@@ -360,20 +440,48 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
   $("svBack").addEventListener("click", () => go(step-1));
   $("svNext").addEventListener("click", () => {
     if (step < 2) return go(step+1);
-    store("prefs", draft); dlg.close(); showSum();
+    store("prefs", draft); MZ.savePrefs(draft); dlg.close(); showSum(); toast(t("Your tastes are saved"), "ok");
     const o = read(); o.seed = Math.floor(Math.random()*1e9);
-    if (o.budget >= 10 && o.adults + o.kids >= 1){ store("plan", o); render(o); }
+    if (o.budget >= 10 && o.adults + o.kids >= 1) newPlan(o);
   });
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   showSum();
   if (location.hash === "#survey") openSurvey();
   // start: from the home page link, or the last plan you made
   const q = new URLSearchParams(location.search), saved = store("plan");
-  if (q.get("budget")) fill({budget:q.get("budget"), per:q.get("per")||"day", adults:q.get("adults")||2, kids:q.get("kids")||0, days:q.get("per")==="week"?7:1});
+  if (q.get("budget")) fill({budget:q.get("budget"), per:q.get("per")||"day", adults:q.get("adults")||2, kids:q.get("kids")||0, days:q.get("per")==="week" ? Math.min(7, MZ.limits().days) : 1});
   else fill(saved);
-  if (q.get("budget") || (saved && saved.auto)) { const o = read(); store("plan", o); render(o); }
+  if (q.get("budget") || (saved && saved.auto)) newPlan(read());
   else if (saved) render({...read(), seed: saved.seed});
-}
+
+  /* ---------- saved plans (kept in your account) ---------- */
+  const fmtDay = iso => new Date(iso).toLocaleDateString(LANG === "ar" ? "ar-EG" : LANG === "fr" ? "fr-FR" : "en-GB", {day:"numeric", month:"short"});
+  async function loadSaved(){
+    const box = $("savedList"), u = MZ.state.user;
+    if (!u){ box.innerHTML = `<div class="empty-saved"><p>${t("Sign in to keep your plans and open them on any device.")}</p><button class="btn ghost small" type="button" data-signin>${t("Sign in")}</button></div>`; return; }
+    box.innerHTML = `<p class="muted"><span class="skel"></span></p>`;
+    let list = [];
+    try { list = await MZ.plans.list(); } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+    const lim = u.limits.saved;
+    box.innerHTML = (list.length ? `<div class="savedgrid">${list.map(p => `<article class="card sp">
+        <h3>${esc(p.title)}</h3><p class="muted small">${t("Saved {d}",{d:fmtDay(p.createdAt)})} · ${t("Total {x}",{x:egp(p.summary.total || 0)})}</p>
+        <div class="resbtns"><button class="btn small" type="button" data-open="${p.id}">${t("Open")}</button><button class="btn ghost small" type="button" data-del="${p.id}">${t("Delete")}</button></div></article>`).join("")}</div>`
+      : `<p class="muted">${t("No saved plans yet. Make a plan and press “Save plan”.")}</p>`) +
+      (u.plan === "free" ? `<p class="small muted">${t("Free accounts keep {n} plan. Plus keeps as many as you like.",{n:lim})}</p>` : "");
+    box.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => {
+      const p = list.find(x => String(x.id) === b.dataset.open); fill(p.options); store("plan", p.options); render(p.options);
+      $("out").scrollIntoView({behavior:"smooth"}); toast(t("Plan opened"));
+    }));
+    box.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", async () => {
+      const card = b.closest(".sp"); card.classList.add("gone");
+      await MZ.plans.remove(isNaN(+b.dataset.del) ? b.dataset.del : +b.dataset.del); toast(t("Plan deleted")); loadSaved();
+    }));
+  }
+  $("savedList").addEventListener("click", e => { if (e.target.closest("[data-signin]")) Account.open(); });
+  loadSaved();
+  MZ.onUser(() => { loadSaved(); showSum(); if (lastO) render(lastO); });
+  if (location.hash === "#saved") setTimeout(() => $("saved").scrollIntoView({behavior:"smooth"}), 200);
+});
 </script>
 </body>
 </html>

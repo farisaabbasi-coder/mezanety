@@ -1,0 +1,10 @@
+{
+  "name": "mezanety",
+  "version": "3.0.0",
+  "description": "Plan Egyptian family meals and a shopping list that fits your budget, with a Prices API.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.13" },
+  "license": "UNLICENSED",
+  "private": true
+}

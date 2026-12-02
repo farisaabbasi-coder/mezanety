@@ -8,14 +8,16 @@
 <title>Mezanety – Subscribe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
-<script src="i18n.js?v=19"></script>
-<script src="i18n-ar.js?v=19"></script>
+<link rel="stylesheet" href="style.css?v=39">
+<script src="i18n.js?v=39"></script>
+<script src="i18n-ar.js?v=39"></script>
+<script src="i18n-fr.js?v=39"></script>
+<script src="splash.js?v=39"></script>
 <meta property="og:title" content="Mezanety – Subscribe">
 <meta property="og:description" content="Mezanety Plus and Family plans: save your plans, get your shopping list on WhatsApp, plan a whole month and more.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="logo-icon.png">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:image" content="logo-icon.png?v=2">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
 <style>
 .bill{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);margin:0 0 8px}
 .bill button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
@@ -49,9 +51,30 @@
 .plan.best li.lead::before{background:none}
 .plan.best li.star{background:color-mix(in srgb,var(--gold) 16%,transparent)}
 .plan li.star.diet::before{background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b1d14' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21c-5 0-8-4-8-9 3 0 6 1 8 4 2-3 5-4 8-4 0 5-3 9-8 9z'/%3E%3Cpath d='M12 16V7M12 7c0-2 1-4 3-4'/%3E%3C/svg%3E") center/16px no-repeat}
+.plan li.star.week::before{background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b1d14' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center/15px no-repeat}
+.plan.current{outline:3px solid var(--green);outline-offset:3px}
+.plan .curtag{display:none;font-weight:700;color:var(--green)}.plan.current .curtag{display:block}
 .plan li.star.ai::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z'/%3E%3Cpath d='M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z'/%3E%3C/svg%3E") center/16px no-repeat}
 .plan.best :focus-visible{outline-color:var(--gold)}
-.ribbon.alt{background:var(--red);color:#fff}
+.ribbon.alt{background:linear-gradient(90deg,#e0a030,#f6d27a,#e0a030);color:#2b1d14;display:inline-flex;gap:6px;align-items:center}
+/* Family: the super plan */
+.plan.super{overflow:visible;background:linear-gradient(160deg,#6e1f12 0%,#3b0f09 55%,#2a0b06 100%);color:#fbeedd;border:2px solid #e0a030;box-shadow:0 24px 60px -24px rgba(110,31,18,.75),inset 0 0 0 1px rgba(246,210,122,.25);}
+.plan.super::after{content:"";position:absolute;inset:0;border-radius:inherit;background-size:250% 100%;background-image:linear-gradient(105deg,transparent 42%,rgba(246,210,122,.14) 50%,transparent 58%);animation:sheen 6s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,55%{background-position:120% 0}100%{background-position:-20% 0}}
+.plan.super>*:not(.ribbon){position:relative;z-index:1}.plan.super .ribbon{z-index:2}
+.plan.super .for,.plan.super .price span{color:rgba(251,238,221,.78)}
+.plan.super .ar-name,.plan.super .price-note{color:#f6d27a}
+.plan.super .price b{color:#f6d27a}
+.plan.super .price .was{color:rgba(251,238,221,.55);text-decoration-color:#f6d27a}
+.plan.super li:not(.star)::before{background-color:rgba(246,210,122,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6d27a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")}
+.plan.super li.lead::before{background:none}
+.plan.super li.star{background:rgba(246,210,122,.14)}
+.plan.super .btn{background:linear-gradient(90deg,#e0a030,#f6d27a);color:#2b1d14;box-shadow:0 10px 24px -10px rgba(224,160,48,.8)}
+.plan.super .btn:hover{filter:brightness(1.06)}
+.plan.super :focus-visible{outline-color:#f6d27a}
+.plan.super .curtag{color:#f6d27a}
+.plan li.star.book::before{background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b1d14' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z'/%3E%3Cpath d='M4 19V5'/%3E%3C/svg%3E") center/15px no-repeat}
+@media (prefers-reduced-motion:reduce){.plan.super::after{animation:none;display:none}}
 .ribbon{position:absolute;top:-13px;inset-inline-start:22px;background:var(--gold);color:#2b1d14;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
 .honest{background:var(--surface);border-radius:16px;padding:14px 16px;font-size:15px;margin-top:22px}
 .compare th:not(:first-child),.compare td:not(:first-child){text-align:center}
@@ -67,16 +90,28 @@
 .thanks h3{color:var(--green);margin:0 0 6px}
 .sec{margin-top:clamp(44px,6vw,80px)}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan .for{min-height:0}.join{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .plans{gap:22px}
+  .plan{padding:18px 16px;gap:10px}
+  .plan h2{font-size:24px}.plan .ar-name{font-size:19px}
+  .price b{font-size:38px}
+  .plan li{font-size:14.5px;gap:8px}
+  .plan li.star{padding:8px 10px}
+  .plan li.more-hidden{display:none}
+  .seeall{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0;border:0;background:none;color:inherit;font:700 14.5px "IBM Plex Sans Arabic",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .compare{font-size:13px}.compare td,.compare th{padding:9px 6px}
+}
+@media(min-width:601px){.seeall{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub on" aria-current="page">Subscribe</a></div></div></nav>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png?v=2" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub on" aria-current="page">Subscribe</a></div></div></nav>
 <header class="page-head"><div class="wrap">
   <div>
   <span class="eyebrow">Mezanety Plus</span>
   <h1>Plan more, worry less</h1>
-  <p>The meal planner stays free for every family. Plus and Family add the extras that save you even more time and money.</p>
+  <p>Start free with short plans. Plus and Family plan your whole week or month, show how prices move, and do the shopping for you. Every paid plan starts with 14 days free.</p>
   </div>
   <div class="head-word" aria-hidden="true"><span>اشترك</span></div>
 </div></header>
@@ -90,22 +125,26 @@
     <section class="card plan" aria-labelledby="p-free">
       <h2 id="p-free">Free</h2><div class="ar-name" data-notr data-en="Free">مجاني</div>
       <p class="for">For every family that wants to eat well on a budget.</p>
-      <div class="price"><b class="num">0</b><span>EGP</span></div><div class="price-note" data-m="Free forever" data-y="Free forever">Free forever</div>
+      <div class="price"><b class="num">0</b><span>EGP</span></div><div class="price-note" data-m="Free forever" data-y="Free forever">Free forever</div><span class="curtag">Your plan ✓</span>
       <ul>
-        <li>Weekly meal planner</li><li>Food survey for allergies and tastes</li><li>All recipes with real costs</li><li>Prices, charts and shop comparison</li><li>Shopping list you can copy</li>
+        <li>1 new meal plan a week</li><li>Plans up to 3 days long</li><li>10 recipes</li><li>Today's food prices</li><li>Food survey for allergies and tastes</li><li>Save 1 plan</li>
       </ul>
-      <a class="btn ghost" href="planner.html">Start planning free</a>
+      <a class="btn ghost" href="planner.html" data-cur="free">Start planning free</a>
     </section>
 
     <section class="card plan best" aria-labelledby="p-plus">
-      <span class="ribbon">Best value</span>
+      <span class="ribbon">Most popular</span>
       <h2 id="p-plus">Plus</h2><div class="ar-name" data-notr data-en="Plus">بلس</div>
-      <p class="for">For families who want a plan ready every week, without thinking about it.</p>
+      <p class="for">Everything Mezanety does, unlocked. Plan as much as you like, cook all 43 dishes, and watch every price.</p>
       <div class="price"><s class="was num" data-m="499" data-y="4,990" aria-label="Regular price">499</s><b class="num" data-m="199" data-y="1,990">199</b><span class="per" data-m="EGP a month" data-y="EGP a year">EGP a month</span></div><div class="price-note" data-m="Launch price · about 7 EGP a day" data-y="Launch price · about 166 EGP a month, 2 months free">Launch price · about 7 EGP a day</div>
       <ul>
-        <li class="lead">Everything in Free, plus:</li>
+        <li class="lead">Everything unlocked:</li>
+        <li class="star week">Unlimited meal plans, any day you like, up to 30 days at a time</li>
+        <li class="star book">All 43 recipes with every ingredient and step, and new dishes every month</li>
+        <li>Shuffle a plan as often as you like, and save every plan on any device</li>
+        <li>Price history since 2022 and Talabat Mart vs Carrefour comparison</li>
+        <li>Print your plan and shopping list</li>
         <li>Your week's plan and shopping list on WhatsApp every Friday</li>
-        <li>Plan a whole month at once, with one list for the big shop</li>
         <li>Pantry mode: plans meals from what's already in your kitchen</li>
         <li>Leftover plans, so nothing goes in the bin</li>
         <li>Spending tracker: what you planned vs what you actually spent</li>
@@ -113,19 +152,21 @@
         <li class="star diet">Diet section: weight loss, high-protein, low-carb and light meal plans that still fit your budget</li>
         <li>Ramadan, Eid and school lunchbox menus</li>
         <li>Step-by-step cooking videos</li>
-        <li>Save every plan, no ads</li>
+        <li>No ads</li>
       </ul>
-      <button class="btn" type="button" data-plan="plus">Join Plus</button>
+      <button class="btn" type="button" data-plan="plus">Try Plus free for 14 days</button>
     </section>
 
-    <section class="card plan" aria-labelledby="p-family">
-      <span class="ribbon alt">Most complete</span>
+    <section class="card plan super" aria-labelledby="p-family">
+      <span class="ribbon alt"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg> The super plan</span>
       <h2 id="p-family">Family</h2><div class="ar-name" data-notr data-en="Family">العيلة</div>
-      <p class="for">Plan the week and have the groceries on their way in one tap.</p>
+      <p class="for">Mezanety does the shopping, answers your questions and looks after the whole family's health.</p>
       <div class="price"><s class="was num" data-m="899" data-y="8,990" aria-label="Regular price">899</s><b class="num" data-m="499" data-y="4,990">499</b><span class="per" data-m="EGP a month" data-y="EGP a year">EGP a month</span></div><div class="price-note" data-m="Launch price · about 17 EGP a day" data-y="Launch price · about 416 EGP a month, 2 months free">Launch price · about 17 EGP a day</div>
       <ul>
-        <li class="lead">Everything in Plus, plus:</li>
+        <li class="lead">Everything in Plus, and the super features:</li>
         <li class="star">Add your whole shopping list to your Talabat Mart cart in one tap, and get it delivered</li>
+        <li>Auto-order: your usual staples go into the Talabat Mart cart every week</li>
+        <li>Cheapest-shop finder: see which shop is cheaper for your list before you order</li>
         <li class="star ai">AI kitchen helper: ask anything, like “what can I cook tonight with 3 eggs, rice and 100 EGP?”</li>
         <li>Up to 6 households, like your parents' and in-laws' homes</li>
         <li>A monthly call with a nutritionist to set your family's goals</li>
@@ -134,22 +175,28 @@
         <li>One shared shopping list for the whole family</li>
         <li>A monthly report of how much you saved</li>
         <li>Priority help on WhatsApp, 7 days a week</li>
+        <li>Early access to every new feature</li>
       </ul>
-      <button class="btn" type="button" data-plan="family">Join Family</button>
+      <button class="btn" type="button" data-plan="family">Try Family free for 14 days</button>
     </section>
   </div>
 
-  <div class="honest"><b>Payments aren't open yet.</b> Join the list to save the plan you want. Nobody is charged until payments open.</div>
+  <div class="honest"><b>Payments aren't open yet.</b> Every paid plan starts with a 14-day free trial, and nobody is charged. Join the list below to hear when payments open.</div>
 
   <section class="sec" aria-labelledby="cmp">
     <h2 id="cmp">Compare the plans</h2>
     <div class="scroll"><table class="compare">
       <thead><tr><th>Feature</th><th>Free</th><th>Plus</th><th>Family</th></tr></thead>
       <tbody>
-        <tr><td>Weekly meal planner</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Recipes, prices and shop comparison</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>New meal plans</td><td>1 a week</td><td>Unlimited</td><td>Unlimited</td></tr>
+        <tr><td>Longest meal plan</td><td>3 days</td><td>30 days</td><td>30 days</td></tr>
+        <tr><td>Recipes</td><td>10</td><td>All 43</td><td>All 43</td></tr>
+        <tr><td>Saved plans</td><td>1</td><td>Unlimited</td><td>Unlimited</td></tr>
+        <tr><td>Today's food prices</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Shuffle meals</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Price history and shop comparison</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Print plan and shopping list</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
         <tr><td>Plan and list on WhatsApp every Friday</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Monthly plans</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
         <tr><td>Pantry mode and leftover plans</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
         <tr><td>Spending tracker</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
         <tr><td>Price alerts</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
@@ -161,8 +208,11 @@
         <tr><td>Monthly nutritionist call</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
         <tr><td>Health plans</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
         <tr><td>Add the list to your Talabat Mart cart</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Weekly auto-order of your staples</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Cheapest-shop finder</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
         <tr><td>Party and gathering planner</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
         <tr><td>Monthly savings report</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Early access to new features</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
         <tr><td>Ads</td><td>Some</td><td>None</td><td>None</td></tr>
       </tbody>
     </table></div>
@@ -190,7 +240,8 @@
   <section class="sec" aria-labelledby="faqT">
     <h2 id="faqT">Questions</h2>
     <div class="faq">
-      <details><summary>Will the free plan stay free?</summary><p>Yes. The meal planner, recipes and prices will always be free. Plus and Family only add extras.</p></details>
+      <details><summary>Will the free plan stay free?</summary><p>Yes. One meal plan a week, 10 recipes, the food survey and today's prices will always be free. Plus unlocks everything, and Family adds the shopping, the AI helper and health care.</p></details>
+      <details><summary>How does the free trial work?</summary><p>Create a free account and press “Try Plus free” or “Try Family free”. Everything unlocks straight away for 14 days. Nothing is charged, and you go back to Free by yourself when it ends.</p></details>
       <details><summary>How will I pay?</summary><p>When payments open you'll be able to pay by bank card, Fawry or mobile wallet. Until then nobody is charged.</p></details>
       <details><summary>Is it worth the price?</summary><p>Plus costs about 7 EGP a day at the launch price. If the plans, alerts and leftover ideas stop you throwing away one meal or buying one thing you didn't need each day, it pays for itself.</p></details>
       <details><summary>Can I cancel?</summary><p>Yes, any time. You keep your extras until the end of the month or year you paid for.</p></details>
@@ -198,27 +249,59 @@
     </div>
   </section>
 </main>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS &amp; JavaScript</span></div></div></footer>
-<script src="data.js?v=19"></script>
-<script src="common.js?v=19"></script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=2" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=39"></script>
+<script src="api.js?v=39"></script>
+<script src="account.js?v=39"></script>
+<script src="helper.js?v=39"></script>
+<script src="motion.js?v=39"></script>
+<script src="common.js?v=39"></script>
 <script>
-{
+MZ.ready(() => {
   const $ = id => document.getElementById(id);
   if (LANG === "ar") document.querySelectorAll(".ar-name").forEach(n => { n.textContent = n.dataset.en; n.lang = "en"; });
   let bill = "month";
   function setBill(b){
     bill = b;
     document.querySelectorAll(".bill button").forEach(x => { const on = x.dataset.bill === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
-    document.querySelectorAll(".price [data-m]").forEach(x => { x.textContent = t(b === "year" ? x.dataset.y : x.dataset.m); });
+    document.querySelectorAll(".price [data-m], .price-note[data-m]").forEach(x => {
+      const v = t(b === "year" ? x.dataset.y : x.dataset.m); if (x.textContent === v) return;
+      x.textContent = v; x.classList.remove("swap"); void x.offsetWidth; x.classList.add("swap");   // the new price rolls in
+    });
     document.querySelectorAll(".price-note[data-y]").forEach(x => { x.textContent = t(b === "year" ? x.dataset.y : x.dataset.m); });
     $("jb").value = b;
   }
   document.querySelector(".bill").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setBill(b.dataset.bill); });
-  document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => {
-    $("jp").value = b.dataset.plan; $("jb").value = bill;
-    $("join").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
-    setTimeout(() => $("jn").focus({preventScroll:true}), 350);
+  // the plan buttons start a real 14-day trial on your account
+  document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", async () => {
+    const u = MZ.state.user;
+    if (u && u.plan === b.dataset.plan) return toast(t("This is already your plan"));
+    b.classList.add("busy"); await Account.trial(b.dataset.plan, bill); b.classList.remove("busy");
   }));
+  function current(){
+    const p = MZ.plan();
+    document.querySelectorAll(".plan").forEach(card => {
+      const id = card.querySelector("[data-plan]")?.dataset.plan || "free", on = !!MZ.state.user && id === p;
+      card.classList.toggle("current", on);
+      const btn = card.querySelector("[data-plan]");
+      if (btn) btn.textContent = on ? t("Your plan ✓") : t(id === "plus" ? "Try Plus free for 14 days" : "Try Family free for 14 days");
+    });
+  }
+  current(); MZ.onUser(current);
+  // phones: long feature lists show the first 5, with a button for the rest
+  document.querySelectorAll(".plan ul").forEach(ul => {
+    const items = [...ul.querySelectorAll("li:not(.lead)")]; if (items.length <= 6) return;
+    items.slice(5).forEach(li => li.classList.add("more-hidden"));
+    const b = document.createElement("button"); b.type = "button"; b.className = "seeall"; b.setAttribute("aria-expanded", "false");
+    b.textContent = t("See all {n} features", {n: items.length});
+    b.addEventListener("click", () => {
+      const open = b.getAttribute("aria-expanded") !== "true";
+      items.slice(5).forEach((li, k) => { li.classList.toggle("more-hidden", !open); if (open && !Motion.calm) { li.style.animation = `focusIn .35s ${k * 30}ms var(--ease-out) both`; } });
+      b.setAttribute("aria-expanded", open); b.textContent = open ? t("Show fewer") : t("See all {n} features", {n: items.length});
+    });
+    ul.after(b);
+  });
+  if (MZ.state.user){ $("jn").value = MZ.state.user.name; $("je").value = MZ.state.user.email; }
   $("joinForm").addEventListener("submit", e => {
     e.preventDefault();
     const name = $("jn").value.trim(), contact = $("je").value.trim();
@@ -227,14 +310,18 @@
     $("e-je").textContent = okContact ? "" : t("Write an email or an Egyptian mobile number, like 010…");
     if (!name) return $("jn").focus();
     if (!okContact) return $("je").focus();
-    const plan = $("jp").value, b = $("jb").value;
-    try { const list = JSON.parse(localStorage.getItem("mezanety-waitlist") || "[]"); list.push({name, contact, plan, bill:b, at: new Date().toISOString()}); localStorage.setItem("mezanety-waitlist", JSON.stringify(list)); } catch (err) {}
-    $("joinForm").style.display = "none";
-    $("thanksText").textContent = t("Thanks, {name}. We saved your interest in {plan} ({bill}) on this device. When payments open we'll show how to subscribe. Nothing has been charged.", {name, plan: t(plan === "plus" ? "Plus" : "Family"), bill: t(b === "year" ? "Yearly" : "Monthly")});
-    $("thanks").classList.add("on"); $("thanks").focus?.();
+    const plan = $("jp").value, b = $("jb").value, sb = $("joinForm").querySelector("[type=submit]");
+    sb.classList.add("busy");
+    MZ.waitlist({name, contact, plan, billing: b}).then(r => {
+      $("joinForm").style.display = "none";
+      $("thanksText").textContent = (MZ.state.mode === "server"
+        ? t("Thanks, {name}. You're number {n} on the list for {plan} ({bill}). We'll tell you when payments open. Nothing has been charged.", {name, n: r.position, plan: t(plan === "plus" ? "Plus" : "Family"), bill: t(b === "year" ? "Yearly" : "Monthly")})
+        : t("Thanks, {name}. We saved your interest in {plan} ({bill}) on this device. When payments open we'll show how to subscribe. Nothing has been charged.", {name, plan: t(plan === "plus" ? "Plus" : "Family"), bill: t(b === "year" ? "Yearly" : "Monthly")}));
+      $("thanks").classList.add("on");
+    }).catch(x => toast(x.message, "bad")).finally(() => sb.classList.remove("busy"));
   });
   setBill("month");
-}
+});
 </script>
 </body>
 </html>

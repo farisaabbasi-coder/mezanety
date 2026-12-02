@@ -1,0 +1,837 @@
+{
+ "updated": "2026-12-02T11:29:27.302Z",
+ "source": "saved copy",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "cat": "Protein",
+   "unit": "pc",
+   "price": 3.83,
+   "src": "p",
+   "d": "19 Nov",
+   "note": "Carton of 30 ≈ 115 EGP",
+   "updatedAt": "2026-12-02T11:29:27.203Z"
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken",
+   "cat": "Protein",
+   "unit": "kg",
+   "price": 78,
+   "src": "r",
+   "d": "29 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.205Z"
+  },
+  {
+   "id": "beef",
+   "name": "Beef",
+   "cat": "Protein",
+   "unit": "kg",
+   "price": 435,
+   "src": "r",
+   "d": "29 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.207Z"
+  },
+  {
+   "id": "tilapia",
+   "name": "Tilapia fish",
+   "cat": "Protein",
+   "unit": "kg",
+   "price": 85,
+   "src": "r",
+   "d": "29 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.208Z"
+  },
+  {
+   "id": "liver",
+   "name": "Beef liver",
+   "cat": "Protein",
+   "unit": "kg",
+   "price": 425,
+   "src": "r",
+   "d": "29 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.209Z"
+  },
+  {
+   "id": "sardines",
+   "name": "Sardines",
+   "cat": "Protein",
+   "unit": "kg",
+   "price": 65,
+   "src": "w",
+   "d": "8 Nov",
+   "note": "Fresh; frozen is 25–45 EGP wholesale",
+   "updatedAt": "2026-12-02T11:29:27.211Z"
+  },
+  {
+   "id": "tuna",
+   "name": "Canned tuna",
+   "cat": "Protein",
+   "unit": "pc",
+   "price": 45,
+   "src": "e",
+   "d": "Nov 2026",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.212Z"
+  },
+  {
+   "id": "ful",
+   "name": "Fava beans (ful)",
+   "cat": "Grains & legumes",
+   "unit": "kg",
+   "price": 62.35,
+   "src": "p",
+   "d": "9 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.213Z"
+  },
+  {
+   "id": "lentils",
+   "name": "Lentils",
+   "cat": "Grains & legumes",
+   "unit": "kg",
+   "price": 68.63,
+   "src": "p",
+   "d": "9 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.213Z"
+  },
+  {
+   "id": "chickpeas",
+   "name": "Chickpeas",
+   "cat": "Grains & legumes",
+   "unit": "kg",
+   "price": 70,
+   "src": "e",
+   "d": "Nov 2026",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.215Z"
+  },
+  {
+   "id": "rice",
+   "name": "Rice",
+   "cat": "Grains & legumes",
+   "unit": "kg",
+   "price": 35.18,
+   "src": "p",
+   "d": "14 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.216Z"
+  },
+  {
+   "id": "pasta",
+   "name": "Pasta",
+   "cat": "Grains & legumes",
+   "unit": "kg",
+   "price": 29.51,
+   "src": "p",
+   "d": "9 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.218Z"
+  },
+  {
+   "id": "flour",
+   "name": "Flour",
+   "cat": "Grains & legumes",
+   "unit": "kg",
+   "price": 27.53,
+   "src": "p",
+   "d": "13 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.222Z"
+  },
+  {
+   "id": "semolina",
+   "name": "Semolina",
+   "cat": "Grains & legumes",
+   "unit": "kg",
+   "price": 35,
+   "src": "e",
+   "d": "Nov 2026",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.223Z"
+  },
+  {
+   "id": "bread",
+   "name": "Baladi bread",
+   "cat": "Grains & legumes",
+   "unit": "pc",
+   "price": 2,
+   "src": "o",
+   "d": "Aug 2026",
+   "note": "Official max for an 80 g loaf",
+   "updatedAt": "2026-12-02T11:29:27.225Z"
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "cat": "Dairy",
+   "unit": "L",
+   "price": 47.1,
+   "src": "p",
+   "d": "19 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.229Z"
+  },
+  {
+   "id": "cheese",
+   "name": "White cheese",
+   "cat": "Dairy",
+   "unit": "kg",
+   "price": 153.75,
+   "src": "p",
+   "d": "Sep 2026",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.231Z"
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt cup",
+   "cat": "Dairy",
+   "unit": "pc",
+   "price": 12,
+   "src": "e",
+   "d": "Nov 2026",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.234Z"
+  },
+  {
+   "id": "tomatoes",
+   "name": "Tomatoes",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 22,
+   "src": "r",
+   "d": "19 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.238Z"
+  },
+  {
+   "id": "potatoes",
+   "name": "Potatoes",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 22.5,
+   "src": "r",
+   "d": "19 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.242Z"
+  },
+  {
+   "id": "onions",
+   "name": "Onions",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 22.5,
+   "src": "r",
+   "d": "19 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.247Z"
+  },
+  {
+   "id": "garlic",
+   "name": "Garlic",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 33,
+   "src": "w",
+   "d": "19 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.254Z"
+  },
+  {
+   "id": "zucchini",
+   "name": "Zucchini",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 16,
+   "src": "r",
+   "d": "11 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.256Z"
+  },
+  {
+   "id": "cucumber",
+   "name": "Cucumber",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 20,
+   "src": "r",
+   "d": "11 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.259Z"
+  },
+  {
+   "id": "peppers",
+   "name": "Bell peppers",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 14,
+   "src": "r",
+   "d": "11 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.261Z"
+  },
+  {
+   "id": "eggplant",
+   "name": "Eggplant",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 10,
+   "src": "w",
+   "d": "19 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.262Z"
+  },
+  {
+   "id": "molokhia",
+   "name": "Molokhia",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 15,
+   "src": "w",
+   "d": "19 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.263Z"
+  },
+  {
+   "id": "carrots",
+   "name": "Carrots",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 18,
+   "src": "r",
+   "d": "11 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.264Z"
+  },
+  {
+   "id": "peas",
+   "name": "Peas",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 60,
+   "src": "r",
+   "d": "11 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.267Z"
+  },
+  {
+   "id": "okra",
+   "name": "Okra",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 50,
+   "src": "w",
+   "d": "19 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.269Z"
+  },
+  {
+   "id": "greenbeans",
+   "name": "Green beans",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 25,
+   "src": "w",
+   "d": "19 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.271Z"
+  },
+  {
+   "id": "spinach",
+   "name": "Spinach",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 30,
+   "src": "r",
+   "d": "11 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.273Z"
+  },
+  {
+   "id": "cabbage",
+   "name": "Cabbage",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 15,
+   "src": "e",
+   "d": "11 Nov",
+   "note": "Based on Obour: about 20 EGP a head",
+   "updatedAt": "2026-12-02T11:29:27.275Z"
+  },
+  {
+   "id": "cauliflower",
+   "name": "Cauliflower",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 10,
+   "src": "w",
+   "d": "11 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.277Z"
+  },
+  {
+   "id": "taro",
+   "name": "Taro (qolqas)",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 20,
+   "src": "r",
+   "d": "11 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.280Z"
+  },
+  {
+   "id": "sweetpot",
+   "name": "Sweet potatoes",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 10,
+   "src": "r",
+   "d": "11 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.283Z"
+  },
+  {
+   "id": "lemons",
+   "name": "Lemons",
+   "cat": "Vegetables",
+   "unit": "kg",
+   "price": 22,
+   "src": "w",
+   "d": "11 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.284Z"
+  },
+  {
+   "id": "bananas",
+   "name": "Bananas",
+   "cat": "Fruit",
+   "unit": "kg",
+   "price": 29,
+   "src": "w",
+   "d": "11 Nov",
+   "note": "Local bananas",
+   "updatedAt": "2026-12-02T11:29:27.286Z"
+  },
+  {
+   "id": "oranges",
+   "name": "Oranges",
+   "cat": "Fruit",
+   "unit": "kg",
+   "price": 18,
+   "src": "w",
+   "d": "11 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.287Z"
+  },
+  {
+   "id": "guava",
+   "name": "Guava",
+   "cat": "Fruit",
+   "unit": "kg",
+   "price": 20,
+   "src": "w",
+   "d": "11 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.290Z"
+  },
+  {
+   "id": "dates",
+   "name": "Dates",
+   "cat": "Fruit",
+   "unit": "kg",
+   "price": 22,
+   "src": "w",
+   "d": "11 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.291Z"
+  },
+  {
+   "id": "oil",
+   "name": "Cooking oil",
+   "cat": "Pantry",
+   "unit": "L",
+   "price": 105.36,
+   "src": "p",
+   "d": "9 Nov",
+   "note": "Sunflower oil",
+   "updatedAt": "2026-12-02T11:29:27.293Z"
+  },
+  {
+   "id": "sugar",
+   "name": "Sugar",
+   "cat": "Pantry",
+   "unit": "kg",
+   "price": 35.68,
+   "src": "p",
+   "d": "16 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.295Z"
+  },
+  {
+   "id": "tea",
+   "name": "Tea",
+   "cat": "Pantry",
+   "unit": "kg",
+   "price": 238.25,
+   "src": "p",
+   "d": "16 Nov",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.297Z"
+  },
+  {
+   "id": "tahini",
+   "name": "Tahini",
+   "cat": "Pantry",
+   "unit": "kg",
+   "price": 150,
+   "src": "e",
+   "d": "Nov 2026",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.299Z"
+  },
+  {
+   "id": "halawa",
+   "name": "Halawa",
+   "cat": "Pantry",
+   "unit": "kg",
+   "price": 120,
+   "src": "e",
+   "d": "Nov 2026",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.300Z"
+  },
+  {
+   "id": "molasses",
+   "name": "Black molasses",
+   "cat": "Pantry",
+   "unit": "kg",
+   "price": 60,
+   "src": "e",
+   "d": "Nov 2026",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.301Z"
+  },
+  {
+   "id": "nuts",
+   "name": "Mixed nuts",
+   "cat": "Pantry",
+   "unit": "kg",
+   "price": 400,
+   "src": "e",
+   "d": "Nov 2026",
+   "note": "",
+   "updatedAt": "2026-12-02T11:29:27.302Z"
+  }
+ ],
+ "stores": [
+  {
+   "id": "talabat",
+   "name": "Talabat Mart",
+   "url": "https://www.talabat.com/egypt/talabat-mart"
+  },
+  {
+   "id": "carrefour",
+   "name": "Carrefour",
+   "url": "https://www.carrefouregypt.com/mafegy/en/"
+  },
+  {
+   "id": "portal",
+   "name": "Market average",
+   "url": ""
+  }
+ ],
+ "storePrices": [
+  {
+   "id": "rice",
+   "short": "rice",
+   "name": "Egyptian rice, 1 kg",
+   "ar": "أرز",
+   "p": {
+    "talabat": [
+     35.9,
+     37.95
+    ],
+    "carrefour": [
+     24.99,
+     27.99
+    ],
+    "portal": [
+     35.18
+    ]
+   },
+   "what": {
+    "talabat": "talabat Premium Egyptian Rice",
+    "carrefour": "Darahem, Almazag, Ahl Alqema"
+   }
+  },
+  {
+   "id": "sugar",
+   "short": "sugar",
+   "name": "White sugar, 1 kg",
+   "ar": "سكر",
+   "p": {
+    "talabat": [
+     32.68,
+     36.25
+    ],
+    "carrefour": [
+     27.99,
+     32.99
+    ],
+    "portal": [
+     35.68
+    ]
+   },
+   "what": {
+    "talabat": "talabat White Sugar",
+    "carrefour": "Akwam, Ahla Mazaq, El Mazag"
+   }
+  },
+  {
+   "id": "flour",
+   "short": "flour",
+   "name": "White flour, 1 kg",
+   "ar": "دقيق",
+   "p": {
+    "talabat": [
+     37.95,
+     37.95
+    ],
+    "carrefour": [
+     19.99,
+     19.99
+    ],
+    "portal": [
+     27.53
+    ]
+   },
+   "what": {
+    "talabat": "Shahy Premium Flour",
+    "carrefour": "Ahla Mazaq White Flour"
+   }
+  },
+  {
+   "id": "pasta",
+   "short": "pasta",
+   "name": "Pasta, 1 kg",
+   "ar": "مكرونة",
+   "p": {
+    "talabat": [
+     36.95,
+     37
+    ],
+    "portal": [
+     29.51
+    ]
+   },
+   "what": {
+    "talabat": "Lametna, El Maleka"
+   }
+  },
+  {
+   "id": "oil",
+   "short": "cooking oil",
+   "name": "Mixed cooking oil, per litre",
+   "ar": "زيت خليط",
+   "p": {
+    "talabat": [
+     81.54,
+     95.71
+    ],
+    "carrefour": [
+     81.44,
+     89.99
+    ]
+   },
+   "what": {
+    "talabat": "Helwa 4.5 L, Hanady 700 ml",
+    "carrefour": "Qaleya 4.5 L, Zaza 700 ml"
+   }
+  },
+  {
+   "id": "eggs",
+   "short": "eggs",
+   "name": "Eggs, tray of 30",
+   "ar": "بيض ٣٠",
+   "p": {
+    "talabat": [
+     125.71,
+     174.95
+    ],
+    "carrefour": [
+     135.99,
+     153.99
+    ],
+    "portal": [
+     114.8
+    ]
+   },
+   "what": {
+    "talabat": "Happy Egg, talabat Fresh, Egyptian Growers",
+    "carrefour": "Healthy Choice, Premium, Royal"
+   }
+  }
+ ],
+ "daily": {
+  "days": [
+   4,
+   5,
+   8,
+   9,
+   10,
+   12,
+   17,
+   19
+  ],
+  "series": [
+   {
+    "id": "chicken",
+    "name": "Chicken (kg)",
+    "v": [
+     89.7,
+     91.8,
+     84.8,
+     89.2,
+     87.1,
+     87.8,
+     87.2,
+     83.4
+    ]
+   },
+   {
+    "id": "beef",
+    "name": "Beef (kg)",
+    "v": [
+     451.8,
+     448.5,
+     445.2,
+     441.2,
+     437.2,
+     449.7,
+     447,
+     432.2
+    ]
+   },
+   {
+    "id": "tilapia",
+    "name": "Tilapia (kg)",
+    "v": [
+     88.5,
+     89.7,
+     null,
+     88,
+     87.7,
+     87,
+     86.7,
+     86.1
+    ]
+   },
+   {
+    "id": "milk",
+    "name": "Milk (litre)",
+    "v": [
+     46.7,
+     46.9,
+     null,
+     45.5,
+     46.4,
+     46.8,
+     47.2,
+     47.1
+    ]
+   },
+   {
+    "id": "eggs",
+    "name": "Eggs (tray of 30)",
+    "v": [
+     121.3,
+     120.7,
+     null,
+     119,
+     null,
+     117,
+     null,
+     114.8
+    ]
+   }
+  ]
+ },
+ "wholesale": {
+  "days": [
+   1,
+   6,
+   9,
+   15,
+   19
+  ],
+  "series": [
+   {
+    "id": "tomatoes",
+    "name": "Tomatoes",
+    "v": [
+     [
+      7,
+      18
+     ],
+     [
+      10,
+      20
+     ],
+     [
+      10,
+      18
+     ],
+     [
+      12.5,
+      17.5
+     ],
+     [
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "potatoes",
+    "name": "Potatoes",
+    "v": [
+     [
+      12,
+      20
+     ],
+     [
+      15,
+      21
+     ],
+     [
+      16,
+      22
+     ],
+     [
+      12,
+      22
+     ],
+     [
+      14,
+      22
+     ]
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "p": "Average from the Cabinet's IDSC price portal",
+  "r": "Average shop price reported in the news",
+  "w": "Obour wholesale market mid-price plus a typical 3–7 EGP shop markup",
+  "o": "Official maximum price set by the Ministry of Supply",
+  "e": "Our estimate, not checked against a report"
+ }
+}

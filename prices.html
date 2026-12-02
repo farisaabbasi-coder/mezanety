@@ -8,14 +8,16 @@
 <title>Mezanety – Food Prices</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
-<script src="i18n.js?v=19"></script>
-<script src="i18n-ar.js?v=19"></script>
+<link rel="stylesheet" href="style.css?v=39">
+<script src="i18n.js?v=39"></script>
+<script src="i18n-ar.js?v=39"></script>
+<script src="i18n-fr.js?v=39"></script>
+<script src="splash.js?v=39"></script>
 <meta property="og:title" content="Mezanety – Food Prices">
 <meta property="og:description" content="What 48 everyday foods cost in Egypt now, where each price comes from, and how prices moved this month and since 2022.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="logo-icon.png">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:image" content="logo-icon.png?v=2">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
 <style>
 .stats .stat b.num{white-space:normal}
 .seclead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
@@ -65,11 +67,26 @@ td .nt{display:block;color:var(--muted);font-size:12px}
 .bk .bar{height:10px;border-radius:9px;background:var(--surface);overflow:hidden;margin-top:6px}.bk .bar i{display:block;height:100%;background:var(--green);border-radius:9px}
 @media(max-width:860px){.twocol{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.rrow{grid-template-columns:90px minmax(0,1fr) 54px;font-size:13px}.big b{font-size:28px}.tfilters{grid-template-columns:minmax(0,1fr)}}
+.livebar{display:flex;justify-content:flex-start;margin-bottom:14px}
+.adminbar{background:var(--board);color:var(--boardink);border-radius:14px;padding:12px 16px;margin-bottom:16px}
+.adminbar b{color:var(--gold)}
+.edit{min-height:34px;padding:0 10px;margin-inline-start:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 13px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.edit:hover{border-color:var(--ink)}
+.editf{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.editf input{width:100px;min-height:38px;padding:4px 8px}.editf .btn{min-height:38px;padding:0 12px;font-size:14px}
+.apibox .chips button{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.apiurl{display:flex;gap:10px;align-items:center;margin:12px 0 6px;flex-wrap:wrap}
+.apiurl code{flex:1;min-width:200px;background:var(--surface);border-radius:10px;padding:11px 12px;font:14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.apiout{direction:ltr;text-align:left;margin:0;background:#1c1510;color:#f3e7d6;border-radius:12px;padding:14px;max-height:340px;overflow:auto;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:80px}
+.apiout .k{color:#f0b46a}.apiout .s{color:#9cc48f}.apiout .n{color:#7fc3e8}.apiout .st{color:#e0a030;font-weight:700}
+@media(max-width:600px){
+  .apiurl code{font-size:12px}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html" class="on" aria-current="page">Prices</a><a href="recipes.html">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png?v=2" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html" class="on" aria-current="page">Prices</a><a href="recipes.html">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
 <header class="page-head"><div class="wrap">
   <div>
   <span class="eyebrow" id="eyebrow">Checked 30 November 2026</span>
@@ -79,9 +96,11 @@ td .nt{display:block;color:var(--muted);font-size:12px}
   <div class="head-word" aria-hidden="true"><span>الأسعار</span></div>
 </div></header>
 <main id="main" class="wrap band">
+  <div class="livebar"><span class="livechip" id="live"><span class="skel"></span></span></div>
+  <div class="adminbar" id="admin" hidden><b>Admin mode.</b> <span>Press “Edit” next to any price in the table below. The change is saved in the database and every visitor sees it within 20 seconds.</span></div>
   <div class="stats" id="stats"></div>
 
-  <div class="honest"><b>Are these prices live?</b> Not automatically. Egypt has no public price feed a website can read, so we collect the latest published prices ourselves and note the date next to each one. Every price below says where it came from.</div>
+  <div class="honest"><b>How do the prices get here?</b> We collect the latest published prices (the government price portal, the Obour market, the news and the shops' websites) and enter them into the Mezanety database. This page reads them from our Prices API and refreshes by itself when a price changes. Every price below says where it came from.</div>
 
   <section>
     <div class="seclead"><div><h2>This month, day by day</h2><p class="muted">Daily averages from the Cabinet's IDSC price portal, 4–19 November 2026. Tap or hover over the line to see each day.</p></div></div>
@@ -104,7 +123,7 @@ td .nt{display:block;color:var(--muted);font-size:12px}
     </div>
     <div>
       <div class="seclead"><div><h2>How much more since 2022?</h2><p class="muted">Approximate yearly averages. Tap an item to see its line.</p></div></div>
-      <div class="chartcard">
+      <div class="chartcard" id="histBox">
         <div class="big"><b class="num" id="hNow"></b><span class="chg upc" id="hChg"></span></div>
         <div class="fig line" id="hFig" style="min-height:200px"><svg role="img" aria-label="Price since 2022"></svg><div class="tip"></div></div>
         <div class="rise" id="rise"></div>
@@ -115,9 +134,11 @@ td .nt{display:block;color:var(--muted);font-size:12px}
 
   <section style="margin-bottom:34px">
     <div class="seclead"><div><h2>Compare shops</h2><p class="muted">Prices on Talabat Mart and Carrefour's websites for the same staples, seen 30 November 2026. Prices change by branch, area and offer, so we show the lowest and highest we found.</p></div></div>
+    <div id="shopBox">
     <div class="chips" id="shopChips" role="group" aria-label="Choose shops to compare"></div>
     <div id="basket"></div>
     <div class="scroll"><table class="stack shoptbl"><thead id="shopHead"></thead><tbody id="shopRows"></tbody></table></div>
+    </div>
     <p class="cap">“Market average” is the Cabinet price portal's average for that item, not a shop. Other shops (Breadfast, Spinneys, Hyper One, BIM, Kazyon) aren't included yet.</p>
   </section>
   <section>
@@ -128,6 +149,16 @@ td .nt{display:block;color:var(--muted);font-size:12px}
     </div>
     <div class="chips" id="cats" role="group" aria-label="Category"></div>
     <div class="scroll"><table class="stack compact list4"><thead><tr><th>Item</th><th class="r">Price</th><th>Source</th><th>Date</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+
+  <section style="margin-top:34px" id="api" aria-labelledby="apiT" hidden>
+    <div class="seclead"><div><h2 id="apiT">Prices API</h2><p class="muted">The prices on this page come from our own API, so other apps can use them too. Pick a request and press Send to see the answer the server gives.</p></div></div>
+    <div class="card apibox">
+      <div class="chips" id="apiChips" role="group" aria-label="Choose a request"></div>
+      <div class="apiurl"><code id="apiUrl" data-notr></code><button class="btn small" type="button" id="apiGo">Send</button></div>
+      <p class="small muted" id="apiNote"></p>
+      <pre id="apiOut" class="apiout" tabindex="0" data-notr aria-live="polite"></pre>
+    </div>
   </section>
 
   <section style="margin-top:34px">
@@ -142,21 +173,26 @@ td .nt{display:block;color:var(--muted);font-size:12px}
     </ul>
   </section>
 </main>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS &amp; JavaScript</span></div></div></footer>
-<script src="data.js?v=19"></script>
-<script src="common.js?v=19"></script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=2" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=39"></script>
+<script src="api.js?v=39"></script>
+<script src="account.js?v=39"></script>
+<script src="helper.js?v=39"></script>
+<script src="motion.js?v=39"></script>
+<script src="common.js?v=39"></script>
 <script>
-{
+MZ.ready(() => {
   const $ = id => document.getElementById(id);
-  const short = n => (Math.round(n*10)/10).toLocaleString("en-US");
+  const short = n => nf("en-US", 1).format(Math.round(n*10)/10);
   const pctTxt = (a,b) => { const p = (b-a)/a*100; return (p>0?"▲ ":p<0?"▼ ":"") + Math.abs(p).toFixed(1) + "%"; };
 
   /* ---------- a small reusable line chart ---------- */
   function lineChart(fig, labels, getVals, opts = {}){
     const svg = fig.querySelector("svg"), tip = fig.querySelector(".tip");
-    let vals = getVals();
+    let vals = getVals(), seen = false, fresh = false;
     const draw = () => {
       vals = getVals();
+      const anim = fresh && seen && !Motion.calm; fresh = false;
       const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
       const small = W < 420, padL = small ? 38 : 48, padR = 14, padT = 14, padB = 26;
       const flat = vals.flatMap(v => v == null ? [] : Array.isArray(v) ? v : [v]);
@@ -168,20 +204,21 @@ td .nt{display:block;color:var(--muted);font-size:12px}
       for (let k = 0; k <= ticks; k++){ const v = lo + (hi-lo)*k/ticks, yy = y(v);
         g += `<line class="grid" x1="${padL}" x2="${W-padR}" y1="${yy}" y2="${yy}"/><text class="axis" x="${padL-6}" y="${yy+4}" text-anchor="end">${Math.round(v)}</text>`; }
       const step = small && labels.length > 6 ? 2 : 1;
-      labels.forEach((l,i) => { if (i % step === 0 || i === labels.length-1) g += `<text class="axis" x="${x(i)}" y="${H-6}" text-anchor="${i===0?"start":i===labels.length-1?"end":"middle"}">${l}</text>`; });
+      labels.forEach((l,i) => { if ((i % step === 0 && !(step > 1 && i === labels.length-2)) || i === labels.length-1) g += `<text class="axis" x="${x(i)}" y="${H-6}" text-anchor="${i===0?"start":i===labels.length-1?"end":"middle"}">${l}</text>`; });
       const pts = vals.map((v,i) => v == null ? null : [x(i), Array.isArray(v) ? v : y(v), i]).filter(Boolean);
       if (opts.band){
         const top = pts.map(p => `${p[0]},${y(p[1][1])}`).join(" "), bot = pts.slice().reverse().map(p => `${p[0]},${y(p[1][0])}`).join(" ");
         g += `<polygon class="band" points="${top} ${bot}"/>`;
-        g += `<polyline class="mid" points="${pts.map(p => `${p[0]},${y((p[1][0]+p[1][1])/2)}`).join(" ")}"/>`;
-        g += pts.map(p => `<circle class="pt g" cx="${p[0]}" cy="${y((p[1][0]+p[1][1])/2)}" r="4.5"/>`).join("");
+        g += `<polyline class="mid" pathLength="1" points="${pts.map(p => `${p[0]},${y((p[1][0]+p[1][1])/2)}`).join(" ")}"/>`;
+        g += pts.map((p,k) => `<circle class="pt g" style="--k:${k}" cx="${p[0]}" cy="${y((p[1][0]+p[1][1])/2)}" r="4.5"/>`).join("");
       } else {
         const d = pts.map((p,k) => (k?"L":"M") + p[0] + " " + p[1]).join(" ");
-        g += `<path class="area" d="${d} L${pts[pts.length-1][0]} ${H-padB} L${pts[0][0]} ${H-padB}Z"/><path class="ln" d="${d}"/>`;
-        g += pts.map(p => `<circle class="pt" cx="${p[0]}" cy="${p[1]}" r="4.5"/>`).join("");
+        g += `<path class="area" d="${d} L${pts[pts.length-1][0]} ${H-padB} L${pts[0][0]} ${H-padB}Z"/><path class="ln" pathLength="1" d="${d}"/>`;
+        g += pts.map((p,k) => `<circle class="pt" style="--k:${k}" cx="${p[0]}" cy="${p[1]}" r="4.5"/>`).join("");
       }
       g += `<line class="guide" id="gd" x1="-10" x2="-10" y1="${padT}" y2="${H-padB}"/><rect class="hit" x="0" y="0" width="${W}" height="${H}"/>`;
       svg.innerHTML = g;
+      svg.classList.toggle("anim", anim);
       const show = e => {
         const r = svg.getBoundingClientRect(), mx = e.clientX - r.left;
         let best = null; for (const p of pts) if (!best || Math.abs(p[0]-mx) < Math.abs(best[0]-mx)) best = p;
@@ -195,7 +232,9 @@ td .nt{display:block;color:var(--muted);font-size:12px}
       svg.onpointerleave = () => { tip.classList.remove("on"); svg.querySelector("#gd").setAttribute("x1",-10); svg.querySelector("#gd").setAttribute("x2",-10); };
     };
     const ro = new ResizeObserver(draw); ro.observe(svg);
-    return draw;
+    // the line draws itself the first time you scroll to it, and again when you pick another item
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { seen = true; fresh = true; draw(); o.disconnect(); } }, {threshold: .35}).observe(fig);
+    return () => { fresh = true; draw(); };
   }
   function chips(el, list, cur, onPick){
     el.innerHTML = list.map(s => `<button type="button" data-id="${s.id}" class="${s.id===cur?"on":""}" aria-pressed="${s.id===cur}">${esc(s.name)}</button>`).join("");
@@ -280,18 +319,120 @@ td .nt{display:block;color:var(--muted);font-size:12px}
   $("cats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c;
     $("cats").querySelectorAll("button").forEach(x => { x.classList.toggle("on", x===b); x.setAttribute("aria-pressed", x===b); }); table(); });
   $("src").innerHTML += Object.entries(SRC).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
-  function table(){
+  let table = function(){
     const q = $("q").value.trim().toLowerCase(), s = $("src").value;
     const list = ITEMS.filter(i => (cat===ALL || i.cat===cat) && (!s || i.src===s) && (!q || i.name.toLowerCase().includes(q) || i.ar.includes(q)));
     $("tCount").textContent = t(list.length===1 ? "{n} item · {s} of {all} prices come from published reports" : "{n} items · {s} of {all} prices come from published reports",{n:list.length,s:ITEMS.filter(i => i.src!=="e").length,all:ITEMS.length});
-    $("rows").innerHTML = list.map(i => `<tr><td>${esc(i.name)}<span class="ar" data-notr>${i.ar}</span>${i.note ? `<span class="nt">${esc(i.note)}</span>` : ""}</td>
+    $("rows").innerHTML = list.map(i => `<tr data-id="${i.id}"><td>${esc(i.name)}<span class="ar" data-notr>${i.ar}</span>${i.note ? `<span class="nt">${esc(i.note)}</span>` : ""}</td>
       <td class="r num">${egp(i.price)} <span class="muted small">/ ${unitLabel(i)}</span></td>
       <td><span class="srctag s-${i.src}" title="${esc(SRC_LONG[i.src])}">${SRC[i.src]}</span></td>
       <td class="num">${esc(i.d || "")}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">${t("No items match.")}</td></tr>`;
-  }
-  $("q").addEventListener("input", table); $("src").addEventListener("input", table);
+  };
+  $("q").addEventListener("input", () => table()); $("src").addEventListener("input", () => table());
   table();
-}
+
+  /* ---------- where the prices came from right now ---------- */
+  const when = iso => new Date(iso).toLocaleString(LANG === "ar" ? "ar-EG" : LANG === "fr" ? "fr-FR" : "en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
+  function liveChip(){
+    const c = $("live"), st = MZ.state;
+    const was = c.textContent;
+    c.className = "livechip" + (st.source === "api" ? " api" : "");
+    c.textContent = st.source === "api" ? t("Live from the Mezanety API · updated {d}", {d: when(st.updated)})
+      : st.source === "copy" ? t("Saved copy of the prices · the server isn't running here")
+      : t("Built-in prices");
+    if (st.source === "api" && was && was !== c.textContent) { c.classList.remove("ping"); void c.offsetWidth; c.classList.add("ping"); }
+  }
+  liveChip();
+
+  /* ---------- Plus: price history and shop comparison ---------- */
+  const locks = () => { plusLock($("histBox"), t("Price history since 2022")); plusLock($("shopBox"), t("Comparing Talabat Mart and Carrefour")); };
+  locks();
+
+  /* ---------- admins can change prices ---------- */
+  const isAdmin = () => MZ.state.user && MZ.state.user.role === "admin" && MZ.state.mode === "server";
+  function adminUi(){
+    $("admin").hidden = !isAdmin();
+    document.body.classList.toggle("is-admin", isAdmin());
+    table();
+  }
+  const baseTable = table;
+  table = function(){
+    baseTable();
+    if (!isAdmin()) return;
+    $("rows").querySelectorAll("tr").forEach(tr => {
+      const it = ITEM[tr.dataset.id]; if (!it) return;
+      const b = document.createElement("button"); b.type = "button"; b.className = "edit"; b.textContent = t("Edit"); b.dataset.edit = it.id;
+      tr.cells[1].appendChild(b);
+    });
+  };
+  $("rows").addEventListener("click", async e => {
+    const b = e.target.closest("[data-edit]");
+    if (b){
+      const it = ITEM[b.dataset.edit], cell = b.closest("td");
+      cell.innerHTML = `<form class="editf"><label class="sr" for="ed-${it.id}">${esc(t("New price"))}</label><input id="ed-${it.id}" type="number" step="0.01" min="0.01" value="${it.price}" inputmode="decimal"><button class="btn" type="submit">${t("Save")}</button><button class="btn ghost" type="button" data-cancel>${t("Cancel")}</button></form>`;
+      const f = cell.querySelector("form"); f.querySelector("input").select();
+      f.querySelector("[data-cancel]").addEventListener("click", () => table());
+      f.addEventListener("submit", async ev => {
+        ev.preventDefault(); const v = +f.querySelector("input").value, sb = f.querySelector("[type=submit]"); sb.classList.add("busy");
+        try {
+          const r = await MZ.updatePrice(it.id, v);
+          it.price = r.price; it.d = locDate(r.d); MZ.state.updated = r.updated_at;
+          table(); liveChip(); flashRow(it.id);
+          toast(t("{x} is now {p}", {x: it.name, p: egp(r.price)}), "ok");
+        } catch (x) { toast(x.message, "bad"); sb.classList.remove("busy"); }
+      });
+    }
+  });
+  const flashRow = id => { const tr = $("rows").querySelector(`tr[data-id="${id}"]`);
+    if (tr){ tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash"); } };
+  adminUi();
+  // the API explorer is for developers: only the admin, or someone who opens prices.html#api, sees it
+  const apiBox = () => { $("api").hidden = !(isAdmin() || location.hash === "#api"); };
+  apiBox(); addEventListener("hashchange", () => { apiBox(); if (location.hash === "#api") $("api").scrollIntoView(); });
+  if (location.hash === "#api") setTimeout(() => $("api").scrollIntoView(), 300);
+  MZ.onUser(() => { locks(); adminUi(); apiBox(); });
+  if (location.hash === "#admin" && !isAdmin()) Account.open(t("Sign in with the admin account to edit prices."));
+
+  /* ---------- the page checks the API every 20 seconds and updates by itself ---------- */
+  if (MZ.state.mode === "server") setInterval(async () => {
+    if (document.hidden || document.querySelector(".editf")) return;
+    try {
+      const d = await MZ.raw("api/prices"), changed = [];
+      for (const n of d.items) { const it = ITEM[n.id]; if (it && it.price !== n.price) { it.price = n.price; it.d = locDate(n.d); changed.push(it); } }
+      MZ.state.updated = d.updated; liveChip();
+      if (changed.length){ table(); changed.forEach(it => flashRow(it.id));
+        toast(t("New price: {x} {p}", {x: changed[0].name, p: egp(changed[0].price)}) + (changed.length > 1 ? " " + t("and {n} more", {n: changed.length-1}) : "")); }
+    } catch (e) {}
+  }, 20000);
+
+  /* ---------- try the API ---------- */
+  const REQS = [
+    {label:"GET /api/prices?cat=Vegetables", url:"api/prices?cat=Vegetables"},
+    {label:"GET /api/prices/eggs", url:"api/prices/eggs"},
+    {label:"GET /api/prices/rice/history", url:"api/prices/rice/history"},
+    {label:"GET /api/stores", url:"api/stores"},
+    {label:"GET /api", url:"api"}];
+  let req = REQS[0];
+  const server = MZ.state.mode === "server";
+  $("apiChips").innerHTML = REQS.map((r,i) => `<button type="button" data-i="${i}" class="${i?"":"on"}" aria-pressed="${!i}" data-notr>${r.label}</button>`).join("");
+  const showUrl = () => { $("apiUrl").textContent = server ? location.origin + "/" + req.url : location.href.replace(/[^/]*$/, "") + "data/prices.json"; };
+  $("apiNote").textContent = server ? t("This is a real request to the server, like any app would send.")
+    : t("The server isn't running here, so Send reads the saved copy (data/prices.json). Run “node server.js” to try the live API.");
+  $("apiChips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; req = REQS[+b.dataset.i];
+    $("apiChips").querySelectorAll("button").forEach(x => { x.classList.toggle("on", x===b); x.setAttribute("aria-pressed", x===b); }); showUrl(); });
+  showUrl();
+  const pretty = o => { let s = JSON.stringify(o, null, 2), lines = s.split("\n"); const more = lines.length - 60;
+    s = lines.slice(0, 60).join("\n") + (more > 0 ? `\n… ${more} more lines` : "");
+    return esc(s).replace(/(&quot;[^&]*?&quot;)(\s*:)?/g, (m, a, c) => c ? `<span class="k">${a}</span>${c}` : `<span class="s">${a}</span>`).replace(/\b(-?\d+\.?\d*)\b(?![^<]*>)/g, `<span class="n">$1</span>`); };
+  $("apiGo").addEventListener("click", async () => {
+    const b = $("apiGo"); b.classList.add("busy"); const t0 = performance.now();
+    try {
+      const r = await fetch(server ? req.url : "data/prices.json", {cache:"no-store"}), j = await r.json();
+      $("apiOut").innerHTML = `<span class="st">${r.status} ${r.ok ? "OK" : ""} · ${Math.round(performance.now()-t0)} ms</span>\n` + pretty(j);
+    } catch (e) { $("apiOut").textContent = t("Couldn't reach the API."); }
+    b.classList.remove("busy");
+  });
+});
 </script>
 </body>
 </html>

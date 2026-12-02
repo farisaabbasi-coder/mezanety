@@ -2,53 +2,179 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="Why Mezanety was built, how the meal planner works and where the prices come from.">
+<meta name="description" content="Why Mezanety was built, how the meal planner picks your meals, where the prices come from and how the site is built.">
 <meta name="theme-color" content="#b8492a">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mezanety – About</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
-<script src="i18n.js?v=19"></script>
-<script src="i18n-ar.js?v=19"></script>
+<link rel="stylesheet" href="style.css?v=39">
+<script src="i18n.js?v=39"></script>
+<script src="i18n-ar.js?v=39"></script>
+<script src="i18n-fr.js?v=39"></script>
+<script src="splash.js?v=39"></script>
 <meta property="og:title" content="Mezanety – About">
 <meta property="og:description" content="Why Mezanety was built, how the meal planner works and where the prices come from.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="logo-icon.png">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:image" content="logo-icon.png?v=2">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
 <style>
-.soon{max-width:760px;margin:0 auto;text-align:center}
-.soon .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--redbg);color:var(--red);font-weight:600;font-size:14px;margin-bottom:16px}
-.soon .badge i{width:8px;height:8px;border-radius:50%;background:var(--red)}
-
-.soon ul{list-style:none;padding:0;margin:24px auto;display:grid;gap:10px;max-width:440px;text-align:left}
-.soon li{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--surface)}
-.soon li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;border:2.5px solid var(--green)}
-.soon .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.story{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.story p{font-size:17.5px;line-height:1.7;margin:0 0 14px}
+.rise{background:var(--board);color:var(--boardink);border-radius:22px;padding:clamp(22px,3vw,32px)}
+.rise .eyebrow{color:var(--gold)}
+.rise ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.rise li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px dashed color-mix(in srgb,var(--boardink) 25%,transparent)}
+.rise li:last-child{border-bottom:0;padding-bottom:0}
+.rise li b{font:800 30px/1 Cairo,sans-serif;color:var(--gold)}
+.rise li span{font-size:16px}.rise li small{display:block;opacity:.7;font-size:13px}
+.rise p{margin:14px 0 0;font-size:13.5px;opacity:.75}
+.sec{margin-top:clamp(48px,7vw,88px)}
+.sec>h2{margin:0 0 6px}.sec>.muted{margin:0 0 20px;max-width:62ch}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.three .card h3{margin:10px 0 6px;font-size:19px}.three .card p{margin:0;color:var(--muted)}
+.big{font:800 40px/1 Cairo,sans-serif;color:var(--red)}
+.how{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;counter-reset:h}
+.how li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.how li::before{counter-increment:h;content:counter(h);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--redbg);color:var(--redtext);font:800 20px Cairo,sans-serif}
+.how b{display:block;margin-bottom:4px;font-size:17px}.how span{color:var(--muted)}
+.src{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.src span{background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14.5px}
+.vals .card{border-top:4px solid var(--red)}.vals .card:nth-child(2){border-top-color:var(--green)}.vals .card:nth-child(3){border-top-color:var(--gold)}
+.stack2{display:flex;flex-wrap:wrap;gap:10px}
+.stack2 div{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:170px;flex:1}
+.stack2 b{font-size:16px}.stack2 span{font-size:13.5px;color:var(--muted)}
+.next{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.next li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--surface)}
+.next li::before{content:"";flex:none;margin-top:6px;width:10px;height:10px;border-radius:50%;border:2.5px solid var(--green)}
+.endcta{margin-top:clamp(48px,7vw,88px);background:#a33e1f var(--starlight);color:#fff;border-radius:24px;padding:clamp(26px,4vw,48px);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.endcta h2{margin:0;color:#fff}.endcta p{margin:6px 0 0;color:#fff}
+.endcta .btn{background:#fffaf2;color:#9e3a1e;box-shadow:none}.endcta .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+@media(max-width:860px){.story,.three,.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .story p{font-size:15.5px;line-height:1.6}
+  .rise{padding:18px;border-radius:18px}.rise li b{font-size:24px}
+  .sec{margin-top:40px}
+  .three{gap:10px}.big{font-size:30px}
+  .three .card:has(.big){display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;align-items:start}
+  .three .card:has(.big) .big{grid-row:span 2;padding-top:2px}
+  .three .card:has(.big) h3{margin:0 0 4px}.three .card p{font-size:14.5px}
+  .how li{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:14px}
+  .how li::before{width:36px;height:36px;font-size:17px}
+  .how b{font-size:15.5px}.how span{font-size:14px}
+  .src span{font-size:13px;padding:6px 11px}
+  .stack2 div{min-width:calc(50% - 5px);padding:10px 12px}
+  .endcta{padding:20px;border-radius:18px}.endcta .resbtns{width:100%}.endcta .btn{flex:1}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html">Recipes</a><a href="about.html" class="on" aria-current="page">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png?v=2" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html">Recipes</a><a href="about.html" class="on" aria-current="page">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
 <header class="page-head"><div class="wrap">
   <div>
-  <span class="eyebrow">Coming soon</span>
+  <span class="eyebrow">Our story</span>
   <h1>About Mezanety</h1>
-  <p>We want every family to eat well, whatever their budget.</p>
+  <p>We want every family in Egypt to eat well, whatever their budget.</p>
   </div>
   <div class="head-word" aria-hidden="true"><span>ميزانيتي</span></div>
 </div></header>
 <main id="main" class="wrap band">
-  <section class="soon card">
-    <span class="badge"><i></i>This page is coming soon</span>
-    <h2>We're still working on this page</h2>
-    <p class="muted">The story behind Mezanety, how the meal planner works and where our prices come from. Here's what it will include:</p>
-    <ul><li>Why we built Mezanety</li><li>How the planner picks your meals</li><li>Where the prices come from</li></ul>
-    <p class="muted">In the meantime, you can already plan your meals and browse recipes.</p>
-    <div class="actions"><a class="btn" href="planner.html">Open the meal planner</a><a class="btn ghost" href="recipes.html">Browse recipes</a></div>
+  <section class="story" aria-labelledby="whyT">
+    <div>
+      <h2 id="whyT">Why we built it</h2>
+      <p>Food prices in Egypt have changed fast since 2022. Many families now plan the week around what they can afford, not what they would like to cook.</p>
+      <p>Doing that by hand means checking prices, choosing dishes for every meal and adding everything up, every week. Mezanety does that work in seconds: tell it your budget and who you're feeding, and it plans real Egyptian meals with one shopping list.</p>
+      <p class="muted">Mezanety started as a university web project in Egypt, and we built it to be useful from day one.</p>
+    </div>
+    <aside class="rise" aria-labelledby="riseT">
+      <span class="eyebrow" id="riseT">Since 2022</span>
+      <ul id="rises"></ul>
+      <p>Rough yearly averages from our Prices page.</p>
+    </aside>
+  </section>
+
+  <section class="sec" aria-labelledby="doT">
+    <h2 id="doT">What Mezanety does</h2>
+    <p class="muted">Three things, in one place.</p>
+    <div class="three">
+      <div class="card"><span class="big num" id="nRecipes"></span><h3>Plans your meals</h3><p>Breakfast, lunch, dinner and a snack for every day, from everyday Egyptian dishes that fit your budget.</p></div>
+      <div class="card"><span class="big num" id="nPrices"></span><h3>Tracks real prices</h3><p>Food prices from published sources, each with its date, served from our own Prices API.</p></div>
+      <div class="card"><span class="big num">3</span><h3>Speaks your language</h3><p>English, Egyptian Arabic and French, on phones and computers.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="howT">
+    <h2 id="howT">How the planner picks your meals</h2>
+    <p class="muted">No magic: simple rules that you can check.</p>
+    <ol class="how">
+      <li><div><b>Works out your daily budget</b><span>A weekly budget is split by 7. Children under 12 count as about 60% of an adult portion.</span></div></li>
+      <li><div><b>Keeps a little aside</b><span>It plans with 95% of your money and keeps 5% for salt, spices and rounding.</span></div></li>
+      <li><div><b>Shares it between meals</b><span>About a fifth for breakfast, half for lunch and the rest for dinner, with a cheap snack when there is money left.</span></div></li>
+      <li><div><b>Picks dishes that fit</b><span>The best dish your money can buy, or the cheapest one if you choose “Save as much as possible”.</span></div></li>
+      <li><div><b>Follows your family's tastes</b><span>Allergies and foods you hate are never used. Foods you love come up more often.</span></div></li>
+      <li><div><b>Keeps it varied, then writes the list</b><span>The same dish doesn't come back for a few days, and the shopping list is rounded to what you can actually buy.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="srcT">
+    <h2 id="srcT">Where the prices come from</h2>
+    <p class="muted">We collect the latest published prices and enter them into our database. Every price on the site shows where it came from and when.</p>
+    <div class="src"><span>Government price portal (IDSC)</span><span>Obour wholesale market</span><span>Ministry of Supply</span><span>News reports</span><span>Talabat Mart</span><span>Carrefour</span></div>
+    <a class="btn ghost" href="prices.html#api">See the prices and the API</a>
+  </section>
+
+  <section class="sec vals" aria-labelledby="valT">
+    <h2 id="valT">What we believe</h2>
+    <div class="three">
+      <div class="card"><h3>Honest numbers</h3><p>We show the date and source of every price, and we say clearly when something is an estimate.</p></div>
+      <div class="card"><h3>Real Egyptian food</h3><p>Ful, koshary, molokhia and mahshi, the food families actually cook, not imported diet plans.</p></div>
+      <div class="card"><h3>Free for every family</h3><p>One meal plan a week, recipes and today's prices stay free. Plus and Family add more for those who want it.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="techT">
+    <h2 id="techT">How it's built</h2>
+    <p class="muted">A dynamic website with its own server, database and API.</p>
+    <div class="stack2">
+      <div><b>HTML, CSS and JavaScript</b><span>The 7 pages and everything you see</span></div>
+      <div><b>Node.js server</b><span>Runs the site and the API</span></div>
+      <div><b>SQLite database</b><span>Accounts, plans, prices and messages</span></div>
+      <div><b>Prices REST API</b><span>/api/prices, used by every page</span></div>
+      <div><b>AI kitchen helper</b><span>Built-in, or Claude when a key is set</span></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="nextT">
+    <h2 id="nextT">What's next</h2>
+    <ul class="next">
+      <li>Add more shops, like Breadfast, Spinneys, Hyper One, BIM and Kazyon</li>
+      <li>Send your shopping list to your Talabat Mart cart in one tap (Family)</li>
+      <li>Update prices automatically every week</li>
+      <li>A phone app for Android and iPhone</li>
+    </ul>
+  </section>
+
+  <section class="endcta">
+    <div><h2>Ready to plan your week?</h2><p>It takes less than a minute, and it's free.</p></div>
+    <div class="resbtns"><a class="btn" href="planner.html">Open the meal planner</a><a class="btn ghost" href="contact.html">Contact us</a></div>
   </section>
 </main>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS &amp; JavaScript</span></div></div></footer>
-<script src="common.js?v=19"></script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=2" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=39"></script>
+<script src="api.js?v=39"></script>
+<script src="account.js?v=39"></script>
+<script src="helper.js?v=39"></script>
+<script src="motion.js?v=39"></script>
+<script src="common.js?v=39"></script>
+<script>
+MZ.ready(() => {
+  // the numbers on this page come from the same data as the rest of the site
+  const $ = id => document.getElementById(id);
+  $("nRecipes").textContent = RECIPES.length; $("nPrices").textContent = ITEMS.length;
+  const top = ITEMS.filter(i => i.hist).map(i => ({i, x: i.hist[i.hist.length-1] / i.hist[0]})).sort((a, b) => b.x - a.x).slice(0, 4);
+  $("rises").innerHTML = top.map(({i, x}) => `<li><span>${esc(i.name)}<small data-notr>${esc(i.ar)}</small></span><b class="num">×${x.toFixed(1)}</b></li>`).join("");
+});
+</script>
 </body>
 </html>

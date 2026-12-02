@@ -25,7 +25,7 @@ a{color:var(--red)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* navigation */
-nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.top .wrap{display:flex;align-items:center;gap:16px;min-height:70px;position:relative}
 .logo{font:800 25px Cairo,sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo::after{content:"ميزانيتي";font:600 15px "Reem Kufi",sans-serif;color:var(--red);padding:2px 10px;border-radius:999px;background:var(--redbg)}
@@ -203,4 +203,441 @@ nav.top .logo img{width:48px;height:48px}
   .list4 td:nth-child(3){grid-column:1;grid-row:2}
   .list4 td:nth-child(4){grid-column:2;grid-row:2;text-align:end;font-size:13px;color:var(--muted)}
   .meal a{display:inline-block;padding-block:8px}
+}
+
+/* ---------- accounts, language menu, toasts, Plus locks (dynamic version) ---------- */
+.langSel{width:auto;min-height:42px;padding:0 30px 0 12px;border-radius:999px;border:1.5px solid var(--red);background:transparent;color:var(--redtext);font:700 15px "IBM Plex Sans Arabic",Cairo,sans-serif;cursor:pointer;flex:none;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8492a' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:14px;background-position:right 10px center}
+[dir=rtl] .langSel{padding:0 12px 0 30px;background-position:left 10px center}
+.langSel:hover{background-color:var(--redbg)}
+.acctBtn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px 0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;flex:none;transition:background var(--fast),border-color var(--fast),transform var(--fast)}
+.acctBtn:hover{border-color:var(--ink)}.acctBtn:active{transform:scale(.97)}
+.acctBtn .av,.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:800 14px Cairo,sans-serif;flex:none}
+.av.big{width:52px;height:52px;font-size:22px}
+.acctBtn .pb,.plusbadge{display:inline-block;background:var(--gold);color:#2b1d14;font:800 11.5px/1 Cairo,sans-serif;padding:4px 8px;border-radius:999px;letter-spacing:.02em}
+@media(max-width:980px){.acctBtn{order:1}.acctBtn .nm,.acctBtn .pb{display:none}.acctBtn{padding:0;width:44px;justify-content:center}.langSel{order:2}}
+@media(max-width:420px){nav.top .wrap{gap:8px}nav.top .logo img{width:42px;height:42px}.langSel{padding-inline:10px 26px;font-size:14px}#menuBtn{padding:0 12px}}
+dialog.acct{width:min(440px,calc(100vw - 24px));border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog.acct::backdrop{background:rgba(30,20,12,.55)}
+dialog.acct[open]{animation:popIn .28s var(--ease) both}
+@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.ac-in{padding:26px clamp(18px,4vw,28px) 22px;position:relative}
+.ac-in h2{margin:0 0 6px;font-size:24px;padding-inline-end:40px}
+.ac-in .sv-x{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:22px;cursor:pointer}
+.ac-msg{background:var(--redbg);border-radius:12px;padding:10px 12px;font-size:15px;margin:8px 0 12px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface);border-radius:12px;margin:12px 0 16px}
+.seg2 button{min-height:42px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.seg2 button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ac-in .field{margin-bottom:12px}.ac-in label{display:block;font-weight:600;margin-bottom:4px}
+.hint{font-size:13.5px;color:var(--muted);margin-top:4px}
+.demo-note{font-size:13.5px;color:var(--muted);margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.ac-head{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.ac-plan{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.ac-plan>div{display:grid}.ac-plan b{font:800 22px Cairo,sans-serif}
+.ac-plan.paid{background:var(--board);color:var(--boardink)}.ac-plan.paid .muted{color:color-mix(in srgb,var(--boardink) 70%,transparent)}.ac-plan.paid b{color:var(--gold)}
+.ac-plan.paid .btn.ghost{color:var(--boardink);border-color:color-mix(in srgb,var(--boardink) 40%,transparent)}
+.ac-links{list-style:none;padding:0;margin:0 0 14px}
+.ac-links a{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 4px;border-bottom:1px dashed var(--line);color:var(--ink);text-decoration:none;font-weight:500}
+.ac-links a:hover{color:var(--red)}
+.btn.small{min-height:42px;padding:0 16px;font-size:15px}
+.btn.busy{opacity:.7;pointer-events:none}
+.btn.busy::after{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.toasts{position:fixed;inset-inline:0;bottom:18px;z-index:100;display:grid;justify-items:center;gap:8px;pointer-events:none;padding:0 12px}
+.toast{background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);max-width:520px;animation:toastIn .3s var(--ease) both}
+.toast.ok{background:var(--green);color:#fff}.toast.bad{background:var(--redtext);color:#fff}
+.toast.out{opacity:0;transform:translateY(10px);transition:all .35s}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px)}}
+.locked{position:relative}
+.locked>:not(.lockbar){opacity:.3!important;pointer-events:none;user-select:none}
+.lockbar{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--board);color:var(--boardink);border-radius:16px;padding:14px 16px;margin-bottom:14px;animation:fadeIn .35s var(--ease) both}
+.lockbar p{margin:0;flex:1;min-width:200px}
+.lockbar .btn{background:var(--gold);color:#2b1d14;box-shadow:none}
+.livechip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.livechip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.livechip.api::before{background:#3aa55d;box-shadow:0 0 0 0 rgba(58,165,93,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(58,165,93,0)}100%{box-shadow:0 0 0 0 rgba(58,165,93,0)}}
+.flash{animation:flash 1.4s var(--ease)}
+@keyframes flash{0%{background:color-mix(in srgb,var(--gold) 45%,transparent)}}
+.skel{display:inline-block;min-width:4ch;height:1em;border-radius:6px;background:linear-gradient(90deg,var(--surface),var(--card),var(--surface));background-size:200% 100%;animation:skel 1.2s infinite}
+@keyframes skel{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){dialog.acct[open],.toast,.lockbar,.flash,.shake,.livechip.api::before{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+/* ---------- AI kitchen helper ---------- */
+.aiFab{position:fixed;z-index:60;bottom:18px;inset-inline-end:18px;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#6e1f12,#3b0f09);color:#f6d27a;font:700 15.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;box-shadow:0 14px 32px -12px rgba(59,15,9,.7),inset 0 0 0 1.5px rgba(246,210,122,.55);transition:transform var(--fast),box-shadow var(--fast)}
+.aiFab:hover{transform:translateY(-2px)}.aiFab:active{transform:scale(.97)}
+.aiFab svg{animation:twinkle 3.2s ease-in-out infinite}
+.aiFab.on{opacity:0;pointer-events:none}
+@keyframes twinkle{0%,80%,100%{transform:none}88%{transform:rotate(18deg) scale(1.15)}}
+.aiPanel{position:fixed;z-index:61;bottom:18px;inset-inline-end:18px;width:min(410px,calc(100vw - 24px));height:min(620px,calc(100dvh - 100px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.45);overflow:hidden;animation:aiIn .3s var(--ease) both}
+.aiPanel[hidden]{display:none}
+@keyframes aiIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.aiHead{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:linear-gradient(135deg,#6e1f12,#3b0f09);color:#fbeedd}
+.aiHead h2{margin:0;font-size:18px;color:#fbeedd}.aiHead>div{flex:1;min-width:0}
+.aiMode{font-size:12.5px;color:#f6d27a;display:block}
+.aiIcon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(246,210,122,.16);color:#f6d27a;flex:none}
+.aiHead .sv-x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fbeedd;font-size:22px;cursor:pointer;flex:none}
+.aiLog{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.aiLog.sample{filter:saturate(.8);opacity:.85}
+.aiMsg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.5;animation:fadeUp .25s var(--ease) both;overflow-wrap:anywhere}
+.aiMsg p{margin:0 0 6px}.aiMsg p:last-child{margin-bottom:0}
+.aiMsg ol,.aiMsg ul{margin:6px 0;padding-inline-start:20px}.aiMsg li{margin-bottom:3px}
+.aiMsg.user{align-self:flex-end;background:var(--btn);color:#fff;border-end-end-radius:5px}
+.aiMsg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-end-start-radius:5px}
+.aiMsg a{color:var(--redtext);font-weight:700}
+.aiDish{background:var(--surface);border-radius:12px;padding:8px 10px;margin:6px 0}
+.aiDishTop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.aiDish p{margin:2px 0 0}
+.aiList{list-style:none;padding:0!important}
+.aiMsg.typing{display:flex;gap:5px;padding:14px}
+.aiMsg.typing span{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.aiMsg.typing span:nth-child(2){animation-delay:.15s}.aiMsg.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-4px)}}
+.aiChips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
+.aiChips button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;white-space:nowrap}
+.aiChips button:hover{border-color:var(--ink)}
+.aiForm{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line);background:var(--card)}
+.aiForm input{flex:1;min-width:0;min-height:46px;border-radius:999px;padding:0 16px}
+.aiForm .btn{min-height:46px;width:46px;padding:0;border-radius:50%;flex:none}
+[dir=rtl] .aiForm .btn svg{transform:scaleX(-1)}
+.aiLocked{padding:14px 16px 16px;border-top:1px solid var(--line);background:var(--card)}
+.aiLocked p{margin:8px 0 12px;font-size:15px}.aiLocked .btn{width:100%;background:linear-gradient(90deg,#e0a030,#f6d27a);color:#2b1d14;box-shadow:none}
+.plusbadge.fam{background:linear-gradient(90deg,#6e1f12,#3b0f09);color:#f6d27a}
+@media(max-width:600px){.aiFab span{display:none}.aiFab{width:54px;padding:0;justify-content:center;bottom:14px;inset-inline-end:14px}
+  .aiPanel{inset:auto 0 0 0;width:100%;height:min(86dvh,640px);border-radius:22px 22px 0 0}}
+@media print{.aiFab,.aiPanel{display:none!important}}
+@media (prefers-reduced-motion:reduce){.aiFab svg,.aiPanel,.aiMsg,.aiMsg.typing span{animation:none}}
+.toasts{bottom:84px}
+.aiHead .sv-x{position:static}.aiDishTop b{white-space:nowrap;flex:none}.aiDishTop a{min-width:0}
+
+/* =====================================================================
+   MOTION SYSTEM v2
+   Smooth focus-in for content, playful touches only for rare moments,
+   instant for things you use all the time. Only transform, opacity and filter move.
+   ===================================================================== */
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);          /* arriving */
+  --ease-in:cubic-bezier(.55,0,1,.45);           /* leaving */
+  --ease-io:cubic-bezier(.65,0,.35,1);           /* changing while visible */
+  /* spring, no overshoot (like spring duration .45 bounce 0) */
+  --spring:linear(0,.009,.035 2.1%,.141 4.4%,.281 6.7%,.723 12.9%,.938 16.7%,1.017 19.4%,1.074 22.3%,1.092 24.5%,1.097 26.9%,1.075 31.2%,1.022 38.6%,.998 44.5%,.99 50.9%,1.001 66.2%,1);
+  --spring-soft:linear(0,.06,.22 6%,.49 13%,.74 21%,.89 30%,.97 41%,1 55%,1.004 70%,1);
+  /* small bounce, for rare happy moments only */
+  --spring-pop:linear(0,.012,.05,.115,.205,.32 6.6%,.682 13.4%,.928 18.8%,1.068 23.4%,1.142 27.6%,1.157 30.6%,1.15 33.6%,1.093 39.3%,1.013 47.4%,.975 53.4%,.968 58.6%,.996 74.2%,1.004 82.5%,1);
+  --d-xs:.12s;--d-s:.2s;--d-m:.32s;--d-l:.5s;
+  --ease:var(--ease-out);--fast:var(--d-xs);--mid:var(--d-s);
+}
+
+/* ---------- page to page: the content cross-fades, the menu bar and the active pill stay ---------- */
+@view-transition{navigation:auto}
+nav.top{view-transition-name:topnav}
+.aiFab{view-transition-name:aifab}
+.navpill{position:absolute;inset:0;border-radius:inherit;background:var(--red);z-index:-1;view-transition-name:navpill}
+.links a.on{isolation:isolate;background:transparent!important}
+::view-transition-old(root){animation:vtOut .16s var(--ease-in) both}
+::view-transition-new(root){animation:vtIn .34s var(--ease-out) both}
+::view-transition-group(navpill){animation-duration:.4s;animation-timing-function:var(--spring-soft)}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
+
+/* ---------- page opening: heading, text and form come into focus one after another ---------- */
+@keyframes focusIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes artIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.page-head .wrap>div,.hero>div:first-child{animation:none}
+.page-head .wrap>div>*,.hero>div:first-child>*{animation:focusIn .6s var(--spring-soft) both;animation-delay:calc(var(--i,0)*70ms + 40ms)}
+.page-head .wrap>div>:nth-child(2),.hero>div:first-child>:nth-child(2){--i:1}
+.page-head .wrap>div>:nth-child(3),.hero>div:first-child>:nth-child(3){--i:2}
+.page-head .wrap>div>:nth-child(4),.hero>div:first-child>:nth-child(4){--i:3}
+.page-head .wrap>div>:nth-child(5),.hero>div:first-child>:nth-child(5){--i:4}
+.hero h1 em{display:inline-block;animation:focusIn .7s .22s var(--spring-soft) both}
+.head-art,.hero-art,.head-word{animation:artIn .8s .12s var(--spring-soft) both}
+
+/* ---------- scrolling: sections and cards come into focus once, in a quick wave ---------- */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .5s var(--ease-out),transform .65s var(--spring-soft);transition-delay:calc(var(--i,0)*65ms)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- menu bar ---------- */
+.links a:not(.on)::after{transition:transform var(--d-s) var(--ease-out)}
+.links.open{animation:none}
+@media(max-width:980px){
+  .links.open{animation:menuIn .32s var(--ease-out) both}
+  .links.open a{animation:focusIn .34s var(--ease-out) both;animation-delay:calc(var(--i,0)*35ms + 40ms)}
+}
+@keyframes menuIn{from{opacity:0;clip-path:inset(0 0 100% 0 round 18px)}to{opacity:1;clip-path:inset(0 0 0 0 round 18px)}}
+
+/* ---------- buttons and cards: quick feedback ---------- */
+.btn,.chips button,.seg2 button,.aiChips button,.acctBtn,.langSel{transition:background var(--d-xs),color var(--d-xs),border-color var(--d-xs),box-shadow var(--d-s) var(--ease-out),transform var(--d-s) var(--ease-out)}
+.btn:active,.chips button:active,.aiChips button:active,.acctBtn:active{transform:scale(.97);transition-duration:.06s}
+.btn:not(.ghost):hover{transform:translateY(-1px)}
+.btn .arr,.btn svg{transition:transform var(--d-s) var(--ease-out)}
+.btn:hover .arr{transform:translateX(3px)}[dir=rtl] .btn:hover .arr{transform:translateX(-3px)}
+a.lift,.lift:has(> a:only-child),.rc,.pc,.plan,.stat,.step{transition:transform var(--d-m) var(--spring-soft),box-shadow var(--d-m) var(--ease-out)}
+@media(hover:hover){.rc:hover,.pc:hover,.step:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px color-mix(in srgb,var(--ink) 45%,transparent)}
+  .plan:hover{transform:translateY(-4px)}}
+input,select,textarea{transition:border-color var(--d-xs),box-shadow var(--d-s) var(--ease-out)}
+
+/* ---------- the home receipt prints, then the stamp lands ---------- */
+.receipt.printing{animation:print 1.1s .25s var(--ease-out) both}
+@keyframes print{from{clip-path:inset(-60px -60px 100% -60px)}to{clip-path:inset(-60px -60px -60px -60px)}}
+.stage .arch{animation:artIn .8s .05s var(--spring-soft) both}
+.receipt.printing .rl,.receipt.printing .rt,.receipt.printing .rp,.receipt.printing .rfit{animation:focusIn .45s var(--ease-out) both;animation-delay:calc(.45s + var(--i,0)*110ms)}
+.receipt.printing .rl:nth-child(2){--i:1}.receipt.printing .rl:nth-child(3){--i:2}.receipt.printing .rl:nth-child(4){--i:3}
+.receipt.printing .rt{--i:4}.receipt.printing .rp{--i:5}.receipt.printing .rfit{--i:6}
+.receipt.printing .stamp{animation:stamp .55s 1.45s var(--spring-pop) both}
+@keyframes stamp{from{opacity:0;transform:scale(1.6) rotate(-24deg)}to{opacity:1;transform:rotate(-8deg)}}
+
+/* ---------- planner: the plan arrives in a wave ---------- */
+.day{animation:focusIn .5s var(--spring-soft) both;animation-delay:calc(var(--i,0)*70ms)}
+.day .meal{animation:focusIn .4s var(--ease-out) both;animation-delay:calc(var(--i,0)*70ms + var(--j,0)*45ms + 120ms)}
+.day:nth-child(n+8),.day:nth-child(n+8) .meal{animation:none}
+.day .meal:nth-child(2){--j:1}.day .meal:nth-child(3){--j:2}.day .meal:nth-child(4){--j:3}.day .meal:nth-child(5){--j:4}
+#out .stats .stat{animation:focusIn .45s var(--ease-out) both}
+#out .stats .stat:nth-child(2){animation-delay:50ms}#out .stats .stat:nth-child(3){animation-delay:100ms}#out .stats .stat:nth-child(4){animation-delay:150ms}
+#out.swapping>*{opacity:.3;transform:translateY(4px);transition:opacity .12s var(--ease-in),transform .12s var(--ease-in)}
+.weeklock{animation:popCard .5s var(--spring-soft) both}
+@keyframes popCard{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.sv-step.on{animation:stepIn .34s var(--ease-out) both}
+.sv-step.on.back{animation-name:stepBack}
+@keyframes stepIn{from{opacity:0;transform:translateX(24px)}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-24px)}}
+[dir=rtl] .sv-step.on{animation-name:stepBack}[dir=rtl] .sv-step.on.back{animation-name:stepIn}
+
+/* ---------- windows (sign-in, survey): open into focus, close quietly ---------- */
+dialog{opacity:0;transform:translateY(10px) scale(.97);transition:opacity .2s var(--ease-in),transform .2s var(--ease-in),overlay .2s allow-discrete,display .2s allow-discrete}
+dialog[open]{opacity:1;transform:none;transition:opacity .3s var(--ease-out),transform .45s var(--spring-soft),overlay .45s allow-discrete,display .45s allow-discrete}
+@starting-style{dialog[open]{opacity:0;transform:translateY(16px) scale(.96)}}
+dialog::backdrop{opacity:0;transition:opacity .25s var(--ease-out),overlay .25s allow-discrete,display .25s allow-discrete}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+dialog.acct[open]{animation:none}
+
+/* ---------- toasts ---------- */
+.toast{animation:toastIn .45s var(--spring-soft) both}
+@keyframes toastIn{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.toast.out{opacity:0;transform:translateY(6px);transition:opacity .2s var(--ease-in),transform .2s var(--ease-in)}
+
+/* ---------- Plus locks melt away when you unlock ---------- */
+[data-lockable]>*{transition:opacity .6s var(--ease-out)}
+.lockbar{animation:focusIn .4s var(--ease-out) both}
+
+/* ---------- prices: the line draws itself, the dots pop in ---------- */
+.fig svg.anim .ln,.fig svg.anim .mid{stroke-dasharray:1;animation:draw 1s var(--ease-io) both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.fig svg.anim .area,.fig svg.anim .band{animation:fadeFrom .6s .35s var(--ease-out) both}
+@keyframes fadeFrom{from{opacity:0}}
+.fig svg.anim .pt{transform-box:fill-box;transform-origin:center;animation:ptIn .4s var(--spring-pop) both;animation-delay:calc(.2s + var(--k,0)*45ms)}
+@keyframes ptIn{from{opacity:0;transform:scale(.5)}}
+.livechip.api::before{animation:none}
+.livechip.ping::before{animation:ping .9s var(--ease-out) 2}
+@keyframes ping{from{box-shadow:0 0 0 0 rgba(58,165,93,.55)}to{box-shadow:0 0 0 10px rgba(58,165,93,0)}}
+tr.flash td{animation:flash 1.4s var(--ease-out)}
+
+/* ---------- subscription: prices roll when you switch monthly / yearly ---------- */
+.price .swap,.price-note.swap{display:inline-block;animation:roll .38s var(--spring-soft) both}
+@keyframes roll{from{opacity:0;transform:translateY(-10px)}}
+.plan.super::after{animation:none;opacity:0}
+.plan.super.shine::after{animation:glow 1.8s .3s var(--ease-io) 1 both}
+@keyframes glow{40%{opacity:1}100%{opacity:0}}
+
+/* ---------- AI helper: grows out of its button ---------- */
+.aiFab svg{animation:none}
+.aiFab.hello svg{animation:twinkle .9s var(--spring-pop) 2}
+@keyframes twinkle{50%{transform:rotate(20deg) scale(1.2)}}
+.aiPanel{transform-origin:bottom right;animation:aiIn .45s var(--spring-soft) both}
+[dir=rtl] .aiPanel{transform-origin:bottom left}
+@keyframes aiIn{from{opacity:0;transform:translateY(14px) scale(.92)}}
+.aiPanel.closing{animation:aiOut .18s var(--ease-in) both}
+@keyframes aiOut{to{opacity:0;transform:translateY(8px) scale(.97)}}
+.aiMsg{animation:none}
+.aiMsg.user{animation:msgEnd .32s var(--spring-soft) both;transform-origin:bottom right}
+.aiMsg.bot{animation:msgStart .4s var(--spring-soft) both;transform-origin:bottom left}
+[dir=rtl] .aiMsg.user{transform-origin:bottom left}[dir=rtl] .aiMsg.bot{transform-origin:bottom right}
+@keyframes msgEnd{from{opacity:0;transform:translateY(8px) scale(.94)}}
+@keyframes msgStart{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.aiMsg.bot .aiDish{animation:focusIn .4s var(--ease-out) both}
+.aiMsg.bot .aiDish:nth-of-type(2){animation-delay:.09s}.aiMsg.bot .aiDish:nth-of-type(3){animation-delay:.18s}
+
+/* ---------- a small gold burst when you unlock a plan (rare, so it can celebrate) ---------- */
+.burst{position:fixed;z-index:120;pointer-events:none;width:0;height:0}
+.burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:2px;background:var(--c,#e0a030);animation:spark .8s var(--ease-out) both}
+@keyframes spark{from{opacity:1;transform:translate(0,0) rotate(0) scale(1)}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4)}}
+
+/* ---------- the contact "sent" tick draws itself ---------- */
+.thanks.on h3::before{content:"";display:inline-block;width:22px;height:22px;margin-inline-end:8px;vertical-align:-4px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;animation:ptIn .5s .15s var(--spring-pop) both}
+
+/* ---------- reduced motion: everything appears instantly, nothing moves ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none;filter:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  dialog,dialog[open]{filter:none;transform:none}
+}
+
+.aiPanel,.toast,.receipt.printing{will-change:transform,opacity}
+.fig{contain:layout paint}
+/* long lists: the browser skips drawing cards that are far off screen */
+.day:nth-child(n+4),.rc:nth-child(n+7),.sp{content-visibility:auto;contain-intrinsic-size:auto 280px}
+.resbtns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* =====================================================================
+   TOP BAR v2: language dropdown and phone menu
+   ===================================================================== */
+.langSel{display:none!important}
+.langDD{position:relative;flex:none}
+.langBtn2{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 12px 0 11px;border-radius:999px;border:1.5px solid var(--red);background:transparent;color:var(--redtext);font:700 15px "IBM Plex Sans Arabic",Cairo,sans-serif;cursor:pointer;transition:background var(--d-xs),transform var(--d-s) var(--ease-out)}
+.langBtn2:hover{background:var(--redbg)}.langBtn2:active{transform:scale(.97)}
+.langBtn2 .code{display:none}
+.langBtn2 .chev{transition:transform .28s var(--spring-soft)}
+.langBtn2[aria-expanded=true]{background:var(--redbg)}
+.langBtn2[aria-expanded=true] .chev{transform:rotate(180deg)}
+.langMenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:190px;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 18px 40px -16px rgba(43,29,20,.35),0 2px 6px -2px rgba(43,29,20,.12);z-index:40;
+  transform-origin:top right;opacity:0;transform:translateY(-6px) scale(.95);
+  transition:opacity .14s var(--ease-in),transform .14s var(--ease-in)}
+[dir=rtl] .langMenu{transform-origin:top left}
+.langMenu.show{opacity:1;transform:none;transition:opacity .2s var(--ease-out),transform .34s var(--spring-soft)}
+.langMenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:11px;background:transparent;color:var(--ink);font:600 15.5px "IBM Plex Sans Arabic",Cairo,sans-serif;cursor:pointer;text-align:start;
+  opacity:0;transform:translateY(-4px);transition:background var(--d-xs),opacity .2s var(--ease-out),transform .26s var(--spring-soft);transition-delay:0s,calc(var(--i)*40ms + 40ms),calc(var(--i)*40ms + 40ms)}
+.langMenu.show button{opacity:1;transform:none}
+.langMenu button:hover,.langMenu button:focus-visible{background:var(--surface);outline:none}
+.langMenu button[aria-checked=true]{color:var(--redtext)}
+.langMenu .lc{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--surface);font:800 12.5px Cairo,sans-serif;color:var(--ink);flex:none}
+.langMenu button[aria-checked=true] .lc{background:var(--red);color:#fff}
+.langMenu .tick{margin-inline-start:auto}
+
+/* menu icon that becomes an X */
+#menuBtn{width:44px;padding:0!important;justify-content:center}
+.burger{position:relative;width:18px;height:14px;display:block}
+.burger i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .32s var(--spring-soft),opacity .15s var(--ease-out),top .32s var(--spring-soft)}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:6px}.burger i:nth-child(3){top:12px}
+#menuBtn.x .burger i:nth-child(1){top:6px;transform:rotate(45deg)}
+#menuBtn.x .burger i:nth-child(2){opacity:0;transform:scaleX(.3)}
+#menuBtn.x .burger i:nth-child(3){top:6px;transform:rotate(-45deg)}
+.navScrim{position:fixed;inset:0;z-index:15;background:rgba(30,20,12,.35);opacity:0;transition:opacity .2s var(--ease-out)}
+.navScrim.show{opacity:1}
+.navScrim[hidden]{display:none}
+
+@media(max-width:980px){
+  nav.top .wrap{gap:8px;min-height:62px}
+  nav.top .logo img{width:42px;height:42px}
+  .langBtn2 .full{display:none}.langBtn2 .code{display:inline}
+  .langBtn2{padding:0 10px;gap:5px}
+  /* the menu: a card that drops down under the bar */
+  .links{top:calc(100% + 1px)!important;left:10px!important;right:10px!important;border:1px solid var(--line)!important;border-radius:0 0 20px 20px;padding:8px!important;gap:2px;
+    box-shadow:0 24px 48px -20px rgba(43,29,20,.45);background:var(--card)!important}
+  .links.open{animation:menuDrop .34s var(--spring-soft) both!important;transform-origin:top}
+  .links.closing{animation:menuUp .18s var(--ease-in) both!important}
+  .links a{display:flex;align-items:center;min-height:48px;padding:0 16px!important;border-radius:14px;font-size:16.5px}
+  .links a.sub:not(.on){margin-top:6px;justify-content:center;background:var(--redbg)}
+  .links.open a{animation:navItem .3s var(--ease-out) both!important;animation-delay:calc(var(--i,0)*30ms + 50ms)!important}
+  .links a:not(.on)::after{display:none}
+}
+@keyframes menuDrop{from{opacity:0;transform:translateY(-10px) scaleY(.96)}}
+@keyframes menuUp{to{opacity:0;transform:translateY(-8px) scaleY(.98)}}
+@keyframes navItem{from{opacity:0;transform:translateY(-6px)}}
+
+/* =====================================================================
+   PHONE LAYOUT: everything a bit smaller and tighter, made for one hand
+   ===================================================================== */
+@media(max-width:600px){
+  body{font-size:15.5px;line-height:1.55;padding-bottom:64px}
+  h1{font-size:29px}h2{font-size:22px}h3{font-size:17px}
+  .wrap{padding:0 16px}
+  .band{padding-block:24px 32px}
+  .card{padding:16px;border-radius:16px}
+  .btn{min-height:46px;font-size:15.5px;padding:0 18px;border-radius:12px}
+  .btn.small{min-height:40px;font-size:14px;padding:0 14px}
+  .eyebrow{font-size:13px;margin-bottom:6px}
+  .tag{font-size:12px;padding:2px 9px}
+  label{font-size:14px}
+  input,select,textarea{min-height:44px;padding:8px 12px}       /* text stays 16px so phones don't zoom in */
+
+  /* page headers: short, so the page starts right away */
+  .page-head{padding:18px 0 20px}
+  .page-head p{font-size:15px;line-height:1.5}
+  .page-head h1{margin-bottom:6px}
+
+  /* filter buttons: one row you swipe sideways */
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 4px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none;min-height:38px;padding:0 14px;font-size:13.5px;scroll-snap-align:start}
+
+  /* number tiles */
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+  .stat{padding:10px 12px;border-radius:14px}
+  .stat span{font-size:12.5px;line-height:1.35;display:block}
+  .stat b{font-size:18px;margin-top:2px}
+  .honest{font-size:14px;padding:12px 14px}
+  .lockbar{padding:12px;gap:8px 10px;font-size:14.5px}
+  .lockbar p{min-width:0;flex-basis:calc(100% - 60px)}
+  .lockbar .btn{width:100%}
+  .livechip{font-size:12.5px;padding:5px 10px}
+
+  /* charts */
+  .fig{min-height:220px}
+  .chartcard{padding:14px}
+
+  /* account window and survey */
+  .ac-in{padding:20px 16px 16px}
+  .ac-in h2{font-size:21px}
+
+  /* AI button: smaller, tucked into the corner */
+  .aiFab{width:50px;min-height:50px;bottom:12px;inset-inline-end:12px}
+  .toasts{bottom:72px}
+
+  footer{margin-top:36px}
+  .foot{padding-block:32px 20px;gap:22px}
+}
+.aiFab{transition:transform .35s var(--spring-soft),opacity .2s var(--ease-out),box-shadow var(--d-s)}
+.aiFab.tuck{transform:translateY(90px);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.aiFab.tuck{transform:none;opacity:0}}
+
+/* =====================================================================
+   LOADING SCREEN: logo + loading ring, then zoom through the م
+   ===================================================================== */
+html.splashing body{visibility:hidden;animation:splashSafety 0s 4s forwards}    /* if anything goes wrong, the page still shows after 4s */
+@keyframes splashSafety{to{visibility:visible}}
+html.splashing body *:not(.splash,.splash *),html.splash-hold body *:not(.splash,.splash *){animation-play-state:paused!important}  /* the page's own opening waits for the logo */
+.splash{visibility:visible;position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--bg);background-image:var(--star);background-size:56px;
+  transition:background-color .5s var(--ease-out),opacity .32s var(--ease-out)}
+.splash.in{animation:splashIn .22s var(--ease-out) both}
+@keyframes splashIn{from{opacity:0}}
+.splash-logo{position:relative;width:156px;height:156px;display:grid;place-items:center;will-change:transform;
+  animation:logoIn .6s var(--spring-pop) both}
+.splash.in .splash-logo{animation:none}
+@keyframes logoIn{from{opacity:0;transform:scale(.8)}}
+.splash-logo img{width:132px;height:132px;border-radius:50%;display:block;box-shadow:0 18px 40px -18px rgba(59,40,28,.55)}
+.splash .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.splash .ring circle{fill:none;stroke-width:4;stroke-linecap:round}
+.splash .ring .track{stroke:color-mix(in srgb,var(--gold) 30%,transparent)}
+.splash .ring .arc{stroke:var(--red);stroke-dasharray:.28 1;transform-origin:60px 60px;animation:ringSpin 1s linear infinite}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+.splash.full .ring .arc{animation:none;stroke-dasharray:1 1;stroke-dashoffset:0;transition:stroke-dasharray .25s var(--ease-out)}
+/* the zoom: a round window opens through the hole in the م (driven frame by frame in splash.js) */
+.splash.zoom{pointer-events:none;transition:none;
+  -webkit-mask:radial-gradient(circle at var(--hx) var(--hy),transparent var(--r),#000 calc(var(--r) + 1.5px));
+  mask:radial-gradient(circle at var(--hx) var(--hy),transparent var(--r),#000 calc(var(--r) + 1.5px))}
+.splash.zoom .ring{opacity:0;transition:opacity .2s}
+.splash.zoom .splash-logo{animation:none}
+.splash.zoom .splash-logo img{box-shadow:none}
+.splash.fade{opacity:0}
+.splash.fade .splash-logo{transform:scale(.96);transition:transform .32s var(--ease-out)}
+@media (prefers-reduced-motion:reduce){.splash .ring .arc{animation:none;stroke-dasharray:1 1}.splash-logo{animation:none}}
+/* language change: the page stays visible behind the logo, softly blurred */
+.splash.lang{background:color-mix(in srgb,var(--bg) 42%,transparent);background-image:none;-webkit-backdrop-filter:blur(14px) saturate(1.05);backdrop-filter:blur(14px) saturate(1.05)}
+.splash.lang .splash-logo{animation:logoIn .45s var(--spring-pop) both}
+.splash.lang.fade{opacity:0;transition:opacity .36s var(--ease-out)}
+@media (prefers-reduced-motion:reduce){.splash.lang{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}}
+/* phones: slightly slimmer top bar */
+@media(max-width:600px){
+  nav.top .wrap{min-height:56px;gap:6px}
+  nav.top .logo img{width:38px;height:38px}
+  .langBtn2,.acctBtn,#menuBtn{min-height:40px}
+  .acctBtn,#menuBtn{width:40px}
+  .langBtn2{padding:0 9px;font-size:14px}
+  .links{top:calc(100% + 1px)!important}
+  html{scroll-padding-top:64px}
 }

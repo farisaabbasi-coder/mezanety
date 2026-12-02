@@ -8,14 +8,16 @@
 <title>Mezanety – Recipes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
-<script src="i18n.js?v=19"></script>
-<script src="i18n-ar.js?v=19"></script>
+<link rel="stylesheet" href="style.css?v=39">
+<script src="i18n.js?v=39"></script>
+<script src="i18n-ar.js?v=39"></script>
+<script src="i18n-fr.js?v=39"></script>
+<script src="splash.js?v=39"></script>
 <meta property="og:title" content="Mezanety – Recipes">
 <meta property="og:description" content="Everyday Egyptian recipes with the real cost for your family, worked out from this month's prices.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="logo-icon.png">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:image" content="logo-icon.png?v=2">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
 <style>
 .filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin-bottom:22px}
 .rc{border:1.5px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:90px}
@@ -37,11 +39,31 @@ details li{margin-bottom:4px}
 .mine input{width:18px;height:18px;accent-color:var(--green)}
 .allerg{font-size:13px;color:var(--muted)}.allerg b{color:var(--red);font-weight:600}
 @media(max-width:800px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters>div:first-child{grid-column:1/-1}}
+.rc-locked{background:color-mix(in srgb,var(--card) 60%,var(--surface));border-style:dashed}
+.rc-locked h3,.rc-locked .ar{opacity:.75}
+.rc-locked .unlock{margin-top:auto;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.freebar{margin:6px 0 14px}
+@media(max-width:600px){
+  .filters{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin-bottom:12px}
+  .filters>div:first-child{grid-column:1/-1}
+  .filters label{font-size:12.5px}
+  .filters2{margin:0 0 12px;gap:8px}
+  .filters2 .chips{width:calc(100% + 32px)}
+  #list{gap:10px}
+  .rc{padding:14px;gap:6px;border-radius:16px}
+  .rc{position:relative}
+  .rtop{position:absolute;top:12px;inset-inline-end:12px}
+  .rtop .ico{display:none}
+  .rc .meta{padding-inline-end:64px}
+
+  .rc h3{font-size:17px}.rc .ar{font-size:15px}
+  .rc details summary{min-height:40px;display:flex;align-items:center}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html" class="on" aria-current="page">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png?v=2" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html" class="on" aria-current="page">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
 <header class="page-head"><div class="wrap">
   <div>
   <span class="eyebrow" id="eyeCount">43 Egyptian dishes</span>
@@ -61,14 +83,19 @@ details li{margin-bottom:4px}
     <div class="chips" id="types" role="group" aria-label="Main ingredient"></div>
     <span id="mineBox"></span>
   </div>
+  <div class="lockbar freebar" id="freeBar" hidden><span class="plusbadge">Plus</span><p></p><button class="btn small" type="button">Try Plus free for 14 days</button></div>
   <p class="muted small" id="count"></p>
   <div class="grid" id="list"></div>
 </main>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS &amp; JavaScript</span></div></div></footer>
-<script src="data.js?v=19"></script>
-<script src="common.js?v=19"></script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=2" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=39"></script>
+<script src="api.js?v=39"></script>
+<script src="account.js?v=39"></script>
+<script src="helper.js?v=39"></script>
+<script src="motion.js?v=39"></script>
+<script src="common.js?v=39"></script>
 <script>
-{
+MZ.ready(() => {
   const $ = id => document.getElementById(id);
   const TYPEICON = {"veg": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M8 32C8 16 18 7 33 7c0 15-9 25-25 25z\" fill=\"#1f6e45\" opacity=\".25\"/><path d=\"M8 32C8 16 18 7 33 7c0 15-9 25-25 25zM8 32L24 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "egg": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M20 5c7 0 12 11 12 18a12 12 0 0 1-24 0C8 16 13 5 20 5z\" fill=\"#f3d7b8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"16\" rx=\"2\" ry=\"4\" fill=\"#fff\"/></svg>", "dairy": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M14 5h12v6l4 6v18H10V17l4-6z\" fill=\"#fff\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10 22h20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"28\" r=\"2.5\" fill=\"#1f6e45\"/></svg>", "chicken": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M24 6c6 0 10 4 10 10s-6 10-12 9l-7 7a3 3 0 1 1-4-1 3 3 0 1 1-1-4l7-7c-1-8 2-14 7-14z\" fill=\"#f3d7b8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "beef": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M10 9c10-4 22 2 22 12s-8 12-16 12S5 27 6 19c1-5 2-8 4-10z\" fill=\"#d93d22\" opacity=\".85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"24\" cy=\"19\" rx=\"4\" ry=\"3\" fill=\"#fff\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "fish": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M5 20c6-9 18-9 24 0c-6 9-18 9-24 0zM29 20l7-6v12z\" fill=\"#1f6e45\" opacity=\".18\"/><path d=\"M5 20c6-9 18-9 24 0c-6 9-18 9-24 0zM29 20l7-6v12z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"18\" r=\"1.8\" fill=\"currentColor\"/></svg>"};
   const typeName = {veg:t("Vegetarian"),egg:t("Eggs"),dairy:t("Dairy"),chicken:t("Chicken"),beef:t("Beef"),fish:t("Fish")};
@@ -90,10 +117,19 @@ details li{margin-bottom:4px}
     const mine = $("mine") && $("mine").checked;
     const list = RECIPES.filter(r => (!meal || r.meals.includes(meal)) && costPerServing(r) <= max && (!type || r.type===type) && (!mine || prefsAllow(r, prefs)) &&
       (!q || r.name.toLowerCase().includes(q) || r.ar.includes(q) || Object.keys(r.ing).some(i => ITEM[i].name.toLowerCase().includes(q) || ITEM[i].ar.includes(q))))
-      .sort((a,b) => costPerServing(a) - costPerServing(b));
+      .sort((a,b) => (MZ.recipeOpen(b) - MZ.recipeOpen(a)) || costPerServing(a) - costPerServing(b));   // open recipes first
+    const open = list.filter(r => MZ.recipeOpen(r)).length;
+    $("freeBar").hidden = MZ.isPaid();
+    $("freeBar").querySelector("p").textContent = t("The free plan includes 10 recipes. Plus unlocks all {n}, with every ingredient and step.", {n: RECIPES.length});
     $("count").textContent = t(list.length===1 ? "{n} recipe, cheapest first" : "{n} recipes, cheapest first",{n:list.length});
     $("list").innerHTML = list.length ? list.map(r => {
       const c = costPerServing(r);
+      if (!MZ.recipeOpen(r)) return `<article class="rc lift rc-locked" id="${r.id}" style="view-transition-name:rc-${r.id}">
+        <div class="rtop"><span class="ico">${TYPEICON[r.type]}</span><span class="plusbadge">Plus</span></div>
+        <div class="meta">${r.meals.map(m => `<span class="tag">${t(m)}</span>`).join("")}<span class="tag grey">${typeName[r.type]}</span></div>
+        <h3>${esc(r.name)}</h3><span class="ar" data-notr>${r.ar}</span>
+        <div class="price"><span class="muted small">${t("{x} per person",{x:egp(c)})}</span></div>
+        <button class="btn ghost small unlock" type="button" data-trial><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> ${t("Unlock with Plus")}</button></article>`;
       return `<article class="rc lift" id="${r.id}" style="view-transition-name:rc-${r.id}">
         <div class="rtop"><span class="ico">${TYPEICON[r.type]}</span><span class="tag grey">${t("{n} min",{n:r.time})}</span></div>
         <div class="meta">${r.meals.map(m => `<span class="tag">${t(m)}</span>`).join("")}<span class="tag grey">${typeName[r.type]}</span></div>
@@ -112,11 +148,14 @@ details li{margin-bottom:4px}
     catch (e) { render(); }
   };
   for (const id of ["q","meal","max","people"]) $(id).addEventListener("input", smooth);
+  $("list").addEventListener("click", e => { if (e.target.closest("[data-trial]")) Account.trial("plus"); });
+  $("freeBar").querySelector("button").addEventListener("click", () => Account.trial("plus"));
+  MZ.onUser(() => render());
   if ($("mine")) $("mine").addEventListener("change", smooth);
   render();
   setTimeout(() => { $("list").dataset.calm = 1; }, 300);
   if (location.hash){ const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
-}
+});
 </script>
 </body>
 </html>

@@ -7,7 +7,9 @@
         "e" = our estimate — please update with prices from your local shop.
    d: date of the report the price comes from.
    hist: approximate yearly average price, 2022 → 2026 (same unit as "histUnit" or the item unit). */
-const PRICES_UPDATED = "late November 2026";
+// the 10 recipes in the free plan (they cover breakfast, lunch, dinner and a snack); Plus and Family get all of them
+const FREE_RECIPES = new Set(["ful-medames","shakshuka","taameya","koshary","molokhia","chicken-rice","mahshi","lentil-soup","fruit","rice-pudding"]);
+let PRICES_UPDATED = "late November 2026";
 const SRC = {p:"Price portal", r:"Shop average", w:"Market + markup", o:"Official price", e:"Estimate"};
 const SRC_LONG = {p:"Average from the Cabinet's IDSC price portal", r:"Average shop price reported in the news", w:"Obour wholesale market mid-price plus a typical 3–7 EGP shop markup", o:"Official maximum price set by the Ministry of Supply", e:"Our estimate, not checked against a report"};
 /* Daily averages from the Cabinet's IDSC price portal, November 2026 (reported by Arab Finance). */
@@ -247,7 +249,10 @@ const STORE_PRICES = [
 ];
 
 /* ---------- helpers shared by every page ---------- */
-function egp(n){ const v = (Math.round(n*100)/100).toLocaleString("en-US",{maximumFractionDigits:n<100?2:0}); return typeof LANG !== "undefined" && LANG === "ar" ? v + " جنيه" : v + " EGP"; }
+// number formatters are slow to create, so make each one once and reuse it
+const NF = {};
+const nf = (loc, d) => NF[loc + d] || (NF[loc + d] = new Intl.NumberFormat(loc, {maximumFractionDigits: d}));
+function egp(n){ const L = typeof LANG !== "undefined" ? LANG : "en"; const v = nf(L === "fr" ? "fr-FR" : "en-US", n < 100 ? 2 : 0).format(Math.round(n*100)/100); return L === "ar" ? v + " جنيه" : v + " EGP"; }
 /* ingredients for this family: optional sides (like bread) are dropped if someone is allergic to them */
 function ingFor(r, p){
   if (!p || !r.opt) return r.ing;
@@ -294,7 +299,9 @@ const TASTES = [
 ];
 function allergensOf(r, p){ const ing = ingFor(r, p); return ALLERGENS.filter(a => a.items.some(i => i in ing)).map(a => a.id); }
 function optionalAllergens(r){ return (r.opt||[]).flatMap(i => ALLERGENS.filter(a => a.items.includes(i)).map(a => a.id)); }
-function tastesOf(r){ return TASTES.filter(t => t.items.some(i => i in r.ing && !(i==="sugar" && r.id==="milk-tea"))).map(t => t.id); }
+const TASTE_MEMO = new Map();   // a recipe's tastes never change, so work them out once
+function tastesOf(r){ if (TASTE_MEMO.has(r.id)) return TASTE_MEMO.get(r.id); const v = tastesOf0(r); TASTE_MEMO.set(r.id, v); return v; }
+function tastesOf0(r){ return TASTES.filter(t => t.items.some(i => i in r.ing && !(i==="sugar" && r.id==="milk-tea"))).map(t => t.id); }
 /* prefs = {allergies:[ids], love:[ids], hate:[ids]} saved in the browser */
 function getPrefs(){ const p = store("prefs") || {}; return {allergies:p.allergies||[], love:p.love||[], hate:p.hate||[], done:!!p.done}; }
 function prefsAllow(r, p){

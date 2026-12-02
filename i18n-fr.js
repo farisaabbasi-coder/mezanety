@@ -842,7 +842,13 @@ Object.assign(FR, {
 "Passwords are never stored as you type them. The server keeps only a scrambled version (a hash) that can't be turned back into your password.": "Les mots de passe ne sont jamais enregistrés tels que vous les tapez. Le serveur ne garde qu'une version brouillée (un hachage) qui ne peut pas redevenir votre mot de passe.",
 "Why Mezanety was built, how the meal planner picks your meals, where the prices come from and how the site is built.": "Pourquoi Mezanety a été créé, comment le planificateur choisit vos repas, d'où viennent les prix et comment le site est construit.",
 "See all {n} features": "Voir les {n} fonctionnalités",
-"Show fewer": "Afficher moins"
+"Show fewer": "Afficher moins",
+"Family demo": "Démo Famille",
+"Plus demo": "Démo Plus",
+"everything in this plan is unlocked": "tout est débloqué dans cette formule",
+"Leave demo": "Quitter la démo",
+"You're back on the free version": "Vous êtes revenu à la version gratuite",
+"Demo links are turned off on this server": "Les liens de démo sont désactivés sur ce serveur"
 });
 Object.assign(FR_HTML, {
 "<b>Price portal:</b> daily averages from the Cabinet's IDSC local and global price portal, as reported by <a href=\"https://www.arabfinance.com/ar/news/newdetails/أسعار-اللحوم-والدواجن-والبيض-اليوم-الخميس-19-نوفمبر-2026\">Arab Finance (19 Nov)</a>, <a href=\"https://elbalad.news/7173362\">Sada Elbalad (9 Nov)</a> and <a href=\"https://www.banker.news/160995\">Banker (16 Nov)</a>.": "<b>Portail des prix :</b> moyennes quotidiennes du portail des prix locaux et mondiaux de l'IDSC du Conseil des ministres, publiées par <a href=\"https://www.arabfinance.com/ar/news/newdetails/أسعار-اللحوم-والدواجن-والبيض-اليوم-الخميس-19-نوفمبر-2026\">Arab Finance (19 nov.)</a>, <a href=\"https://elbalad.news/7173362\">Sada Elbalad (9 nov.)</a> et <a href=\"https://www.banker.news/160995\">Banker (16 nov.)</a>.",

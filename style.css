@@ -641,3 +641,9 @@ html.splashing body *:not(.splash,.splash *),html.splash-hold body *:not(.splash
   .links{top:calc(100% + 1px)!important}
   html{scroll-padding-top:64px}
 }
+/* demo links: a slim gold bar under the menu */
+.demobar{position:sticky;top:70px;z-index:19;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:7px 16px;background:linear-gradient(90deg,#6e1f12,#3b0f09);color:#fbeedd;font-size:14px;text-align:center;animation:focusIn .4s var(--ease-out) both}
+.demobar b{color:#f6d27a}
+.demobar button{min-height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(246,210,122,.6);background:transparent;color:#f6d27a;font:700 13px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+@media(max-width:980px){.demobar{top:62px}}
+@media(max-width:600px){.demobar{top:56px;font-size:13px;padding:5px 12px;gap:10px;flex-wrap:nowrap}.demobar .long{display:none}.demobar button{min-height:28px;font-size:12.5px}}

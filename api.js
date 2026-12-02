@@ -76,7 +76,24 @@ const MZ = (() => {
   }
   const changed = () => { for (const f of listeners) f(state.user); };
 
-  const ready = (async () => { await detect(); await Promise.all([loadPrices(), loadMe()]); })();
+  /* demo links: ?demo=family or ?demo=plus opens the site signed in to a ready-made account with that plan
+     (for showing what each plan unlocks); ?demo=free leaves the demo */
+  async function demoLink() {
+    let want = null;
+    try { want = new URLSearchParams(location.search).get("demo"); } catch (e) {}
+    if (!want || !["family", "plus", "free"].includes(want)) return;
+    try { const u = new URL(location.href); u.searchParams.delete("demo"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {}
+    if (want === "free") {
+      if (state.mode === "server") { try { await call("POST", "api/logout"); } catch (e) {} }
+      else { const d = demo.get(); if (d.me && d.me.endsWith("-demo@mezanety.example")) { d.me = null; demo.put(d); } }
+      return;
+    }
+    if (state.mode === "server") { try { await call("POST", "api/demo", { plan: want }); } catch (e) {} return; }
+    const d = demo.get(), email = want + "-demo@mezanety.example";
+    d.users[email] = { name: want === "family" ? "Family demo" : "Plus demo", email, pw: "", plan: want, billing: "month", planUntil: null, prefs: (d.users[email] || {}).prefs };
+    d.me = email; demo.put(d);
+  }
+  const ready = (async () => { await detect(); await demoLink(); await Promise.all([loadPrices(), loadMe()]); })();
 
   return {
     ready: fn => ready.then(fn).catch(e => { console.error(e); }),
@@ -84,6 +101,7 @@ const MZ = (() => {
     plan: () => (state.user ? state.user.plan : "free"),
     limits: () => LIMITS[state.user ? state.user.plan : "free"],
     isPaid: () => !!state.user && state.user.plan !== "free",
+    isDemo: () => !!state.user && /-demo@mezanety\.example$/.test(state.user.email || ""),
 
     async signup(name, email, password) {
       name = name.trim(); email = email.trim().toLowerCase();

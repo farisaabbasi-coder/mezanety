@@ -76,6 +76,17 @@ Other endpoints: `POST /api/helper` (AI kitchen helper, Family), `POST /api/sign
 
 Payments are not open. Every paid plan starts as a 14-day free trial; the server enforces the limits.
 
+## Demo links (to show each plan)
+
+| Link | Opens the site as |
+|---|---|
+| `…/mezanety/` | Free (what everyone sees) |
+| `…/mezanety/?demo=family` | **Family demo**: everything unlocked, including the AI kitchen helper |
+| `…/mezanety/?demo=plus` | Plus demo |
+| `…/mezanety/?demo=free` | Leaves the demo |
+
+A gold bar shows while you're in a demo, with a "Leave demo" button. On the server, demo links sign in to ready-made demo accounts; turn them off with `DEMO_LINKS=0 node server.js`.
+
 ## Without the server
 
 GitHub Pages can't run Node.js, so the live link runs in **demo mode**: prices come from `data/prices.json`

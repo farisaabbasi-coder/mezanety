@@ -23,6 +23,8 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "mezanety-admin";
 //   ANTHROPIC_API_KEY=sk-ant-...  node server.js      (Windows PowerShell: $env:ANTHROPIC_API_KEY="sk-ant-..."; node server.js)
 // without a key, the website's built-in helper answers instead.
 const AI_KEY = process.env.ANTHROPIC_API_KEY || "";
+// demo links (?demo=family, ?demo=plus) sign in to ready-made accounts, for showing the plans. Turn off with DEMO_LINKS=0
+const DEMO_LINKS = process.env.DEMO_LINKS !== "0";
 const AI_MODEL = process.env.ANTHROPIC_MODEL || "claude-haiku-5-5";
 
 /* ---------- plans and what each one allows (the website uses the same numbers) ---------- */
@@ -267,6 +269,16 @@ route("DELETE", "/api/plans/:id", (req, res, p) => {
   const u = currentUser(req); if (!u) return fail(res, 401, "Please sign in");
   db.prepare("DELETE FROM plans WHERE id=? AND user_id=?").run(Number(p.id), u.id);
   send(res, 200, { ok: true });
+});
+
+route("POST", "/api/demo", async (req, res) => {
+  if (!DEMO_LINKS) return fail(res, 403, "Demo links are turned off on this server");
+  const b = await body(req), plan = b.plan === "plus" ? "plus" : "family", email = plan + "-demo@mezanety.example";
+  let u = db.prepare("SELECT * FROM users WHERE email=?").get(email);
+  if (!u) { makeUser(plan === "family" ? "Family demo" : "Plus demo", email, crypto.randomBytes(18).toString("hex")); u = db.prepare("SELECT * FROM users WHERE email=?").get(email); }
+  db.prepare("UPDATE users SET plan=?, billing='month', plan_until=NULL WHERE id=?").run(plan, u.id);   // a demo plan never runs out
+  startSession(res, u.id);
+  send(res, 200, publicUser(db.prepare("SELECT * FROM users WHERE id=?").get(u.id)));
 });
 
 route("POST", "/api/subscribe", async (req, res) => {

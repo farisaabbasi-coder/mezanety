@@ -17,7 +17,20 @@ const Account = (() => {
     paintBtn(); MZ.onUser(paintBtn);
   }
 
+  // a slim gold bar under the menu while you're in a demo account
+  function demoBar() {
+    let bar = document.querySelector(".demobar");
+    if (!MZ.isDemo()) { if (bar) bar.remove(); return; }
+    const plan = MZ.state.user.plan;
+    if (!bar) {
+      bar = document.createElement("div"); bar.className = "demobar"; bar.setAttribute("role", "status");
+      document.querySelector("nav.top")?.after(bar);
+    }
+    bar.innerHTML = `<span><b>${esc(t(plan === "family" ? "Family demo" : "Plus demo"))}</b><span class="long"> · ${esc(t("everything in this plan is unlocked"))}</span></span><button type="button">${esc(t("Leave demo"))}</button>`;
+    bar.querySelector("button").addEventListener("click", async () => { await MZ.logout(); toast(t("You're back on the free version")); });
+  }
   function paintBtn() {
+    demoBar();
     if (!btn) return;
     const u = MZ.state.user;
     btn.innerHTML = u

@@ -761,7 +761,13 @@ Object.assign(AR, {
 "Passwords are never stored as you type them. The server keeps only a scrambled version (a hash) that can't be turned back into your password.": "الباسورد عمره ما بيتحفظ زي ما بتكتبه. السيرفر بيحتفظ بنسخة متشفرة بس (هاش) متتحولش تاني للباسورد بتاعك.",
 "Why Mezanety was built, how the meal planner picks your meals, where the prices come from and how the site is built.": "ميزانيتي اتعمل ليه، والخطة بتختار أكلك إزاي، والأسعار جاية منين، والموقع معمول إزاي.",
 "See all {n} features": "شوف الـ {n} ميزة كلهم",
-"Show fewer": "اعرض أقل"
+"Show fewer": "اعرض أقل",
+"Family demo": "تجربة باقة العيلة",
+"Plus demo": "تجربة باقة بلس",
+"everything in this plan is unlocked": "كل حاجة في الباقة دي مفتوحة",
+"Leave demo": "اخرج من التجربة",
+"You're back on the free version": "رجعت للنسخة المجانية",
+"Demo links are turned off on this server": "روابط التجربة مقفولة على السيرفر ده"
 });
 Object.assign(AR_HTML, {
 "<b>Price portal:</b> daily averages from the Cabinet's IDSC local and global price portal, as reported by <a href=\"https://www.arabfinance.com/ar/news/newdetails/أسعار-اللحوم-والدواجن-والبيض-اليوم-الخميس-19-نوفمبر-2026\">Arab Finance (19 Nov)</a>, <a href=\"https://elbalad.news/7173362\">Sada Elbalad (9 Nov)</a> and <a href=\"https://www.banker.news/160995\">Banker (16 Nov)</a>.": "<b>بوابة الأسعار:</b> متوسطات يومية من بوابة الأسعار المحلية والعالمية بمركز المعلومات بمجلس الوزراء، زي ما نشرها <a href=\"https://www.arabfinance.com/ar/news/newdetails/أسعار-اللحوم-والدواجن-والبيض-اليوم-الخميس-19-نوفمبر-2026\">أراب فاينانس (19 نوفمبر)</a>، و<a href=\"https://elbalad.news/7173362\">صدى البلد (9 نوفمبر)</a>، و<a href=\"https://www.banker.news/160995\">بانكير (16 نوفمبر)</a>.",

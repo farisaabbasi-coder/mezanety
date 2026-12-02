@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T11:29:27.302Z",
+ "updated": "2026-12-02T11:42:48.135Z",
  "source": "saved copy",
  "items": [
   {
@@ -11,7 +11,7 @@
    "src": "p",
    "d": "19 Nov",
    "note": "Carton of 30 ≈ 115 EGP",
-   "updatedAt": "2026-12-02T11:29:27.203Z"
+   "updatedAt": "2026-12-02T11:42:48.034Z"
   },
   {
    "id": "chicken",
@@ -22,7 +22,7 @@
    "src": "r",
    "d": "29 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.205Z"
+   "updatedAt": "2026-12-02T11:42:48.038Z"
   },
   {
    "id": "beef",
@@ -33,7 +33,7 @@
    "src": "r",
    "d": "29 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.207Z"
+   "updatedAt": "2026-12-02T11:42:48.040Z"
   },
   {
    "id": "tilapia",
@@ -44,7 +44,7 @@
    "src": "r",
    "d": "29 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.208Z"
+   "updatedAt": "2026-12-02T11:42:48.043Z"
   },
   {
    "id": "liver",
@@ -55,7 +55,7 @@
    "src": "r",
    "d": "29 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.209Z"
+   "updatedAt": "2026-12-02T11:42:48.046Z"
   },
   {
    "id": "sardines",
@@ -66,7 +66,7 @@
    "src": "w",
    "d": "8 Nov",
    "note": "Fresh; frozen is 25–45 EGP wholesale",
-   "updatedAt": "2026-12-02T11:29:27.211Z"
+   "updatedAt": "2026-12-02T11:42:48.048Z"
   },
   {
    "id": "tuna",
@@ -77,7 +77,7 @@
    "src": "e",
    "d": "Nov 2026",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.212Z"
+   "updatedAt": "2026-12-02T11:42:48.055Z"
   },
   {
    "id": "ful",
@@ -88,7 +88,7 @@
    "src": "p",
    "d": "9 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.213Z"
+   "updatedAt": "2026-12-02T11:42:48.057Z"
   },
   {
    "id": "lentils",
@@ -99,7 +99,7 @@
    "src": "p",
    "d": "9 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.213Z"
+   "updatedAt": "2026-12-02T11:42:48.060Z"
   },
   {
    "id": "chickpeas",
@@ -110,7 +110,7 @@
    "src": "e",
    "d": "Nov 2026",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.215Z"
+   "updatedAt": "2026-12-02T11:42:48.063Z"
   },
   {
    "id": "rice",
@@ -121,7 +121,7 @@
    "src": "p",
    "d": "14 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.216Z"
+   "updatedAt": "2026-12-02T11:42:48.065Z"
   },
   {
    "id": "pasta",
@@ -132,7 +132,7 @@
    "src": "p",
    "d": "9 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.218Z"
+   "updatedAt": "2026-12-02T11:42:48.069Z"
   },
   {
    "id": "flour",
@@ -143,7 +143,7 @@
    "src": "p",
    "d": "13 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.222Z"
+   "updatedAt": "2026-12-02T11:42:48.073Z"
   },
   {
    "id": "semolina",
@@ -154,7 +154,7 @@
    "src": "e",
    "d": "Nov 2026",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.223Z"
+   "updatedAt": "2026-12-02T11:42:48.075Z"
   },
   {
    "id": "bread",
@@ -165,7 +165,7 @@
    "src": "o",
    "d": "Aug 2026",
    "note": "Official max for an 80 g loaf",
-   "updatedAt": "2026-12-02T11:29:27.225Z"
+   "updatedAt": "2026-12-02T11:42:48.079Z"
   },
   {
    "id": "milk",
@@ -176,7 +176,7 @@
    "src": "p",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.229Z"
+   "updatedAt": "2026-12-02T11:42:48.081Z"
   },
   {
    "id": "cheese",
@@ -187,7 +187,7 @@
    "src": "p",
    "d": "Sep 2026",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.231Z"
+   "updatedAt": "2026-12-02T11:42:48.084Z"
   },
   {
    "id": "yogurt",
@@ -198,7 +198,7 @@
    "src": "e",
    "d": "Nov 2026",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.234Z"
+   "updatedAt": "2026-12-02T11:42:48.088Z"
   },
   {
    "id": "tomatoes",
@@ -209,7 +209,7 @@
    "src": "r",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.238Z"
+   "updatedAt": "2026-12-02T11:42:48.090Z"
   },
   {
    "id": "potatoes",
@@ -220,7 +220,7 @@
    "src": "r",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.242Z"
+   "updatedAt": "2026-12-02T11:42:48.092Z"
   },
   {
    "id": "onions",
@@ -231,7 +231,7 @@
    "src": "r",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.247Z"
+   "updatedAt": "2026-12-02T11:42:48.094Z"
   },
   {
    "id": "garlic",
@@ -242,7 +242,7 @@
    "src": "w",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.254Z"
+   "updatedAt": "2026-12-02T11:42:48.097Z"
   },
   {
    "id": "zucchini",
@@ -253,7 +253,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.256Z"
+   "updatedAt": "2026-12-02T11:42:48.099Z"
   },
   {
    "id": "cucumber",
@@ -264,7 +264,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.259Z"
+   "updatedAt": "2026-12-02T11:42:48.102Z"
   },
   {
    "id": "peppers",
@@ -275,7 +275,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.261Z"
+   "updatedAt": "2026-12-02T11:42:48.104Z"
   },
   {
    "id": "eggplant",
@@ -286,7 +286,7 @@
    "src": "w",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.262Z"
+   "updatedAt": "2026-12-02T11:42:48.106Z"
   },
   {
    "id": "molokhia",
@@ -297,7 +297,7 @@
    "src": "w",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.263Z"
+   "updatedAt": "2026-12-02T11:42:48.108Z"
   },
   {
    "id": "carrots",
@@ -308,7 +308,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.264Z"
+   "updatedAt": "2026-12-02T11:42:48.109Z"
   },
   {
    "id": "peas",
@@ -319,7 +319,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.267Z"
+   "updatedAt": "2026-12-02T11:42:48.111Z"
   },
   {
    "id": "okra",
@@ -330,7 +330,7 @@
    "src": "w",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.269Z"
+   "updatedAt": "2026-12-02T11:42:48.112Z"
   },
   {
    "id": "greenbeans",
@@ -341,7 +341,7 @@
    "src": "w",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.271Z"
+   "updatedAt": "2026-12-02T11:42:48.113Z"
   },
   {
    "id": "spinach",
@@ -352,7 +352,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.273Z"
+   "updatedAt": "2026-12-02T11:42:48.114Z"
   },
   {
    "id": "cabbage",
@@ -363,7 +363,7 @@
    "src": "e",
    "d": "11 Nov",
    "note": "Based on Obour: about 20 EGP a head",
-   "updatedAt": "2026-12-02T11:29:27.275Z"
+   "updatedAt": "2026-12-02T11:42:48.115Z"
   },
   {
    "id": "cauliflower",
@@ -374,7 +374,7 @@
    "src": "w",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.277Z"
+   "updatedAt": "2026-12-02T11:42:48.116Z"
   },
   {
    "id": "taro",
@@ -385,7 +385,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.280Z"
+   "updatedAt": "2026-12-02T11:42:48.118Z"
   },
   {
    "id": "sweetpot",
@@ -396,7 +396,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.283Z"
+   "updatedAt": "2026-12-02T11:42:48.119Z"
   },
   {
    "id": "lemons",
@@ -407,7 +407,7 @@
    "src": "w",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.284Z"
+   "updatedAt": "2026-12-02T11:42:48.120Z"
   },
   {
    "id": "bananas",
@@ -418,7 +418,7 @@
    "src": "w",
    "d": "11 Nov",
    "note": "Local bananas",
-   "updatedAt": "2026-12-02T11:29:27.286Z"
+   "updatedAt": "2026-12-02T11:42:48.122Z"
   },
   {
    "id": "oranges",
@@ -429,7 +429,7 @@
    "src": "w",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.287Z"
+   "updatedAt": "2026-12-02T11:42:48.123Z"
   },
   {
    "id": "guava",
@@ -440,7 +440,7 @@
    "src": "w",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.290Z"
+   "updatedAt": "2026-12-02T11:42:48.125Z"
   },
   {
    "id": "dates",
@@ -451,7 +451,7 @@
    "src": "w",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.291Z"
+   "updatedAt": "2026-12-02T11:42:48.126Z"
   },
   {
    "id": "oil",
@@ -462,7 +462,7 @@
    "src": "p",
    "d": "9 Nov",
    "note": "Sunflower oil",
-   "updatedAt": "2026-12-02T11:29:27.293Z"
+   "updatedAt": "2026-12-02T11:42:48.127Z"
   },
   {
    "id": "sugar",
@@ -473,7 +473,7 @@
    "src": "p",
    "d": "16 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.295Z"
+   "updatedAt": "2026-12-02T11:42:48.129Z"
   },
   {
    "id": "tea",
@@ -484,7 +484,7 @@
    "src": "p",
    "d": "16 Nov",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.297Z"
+   "updatedAt": "2026-12-02T11:42:48.130Z"
   },
   {
    "id": "tahini",
@@ -495,7 +495,7 @@
    "src": "e",
    "d": "Nov 2026",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.299Z"
+   "updatedAt": "2026-12-02T11:42:48.131Z"
   },
   {
    "id": "halawa",
@@ -506,7 +506,7 @@
    "src": "e",
    "d": "Nov 2026",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.300Z"
+   "updatedAt": "2026-12-02T11:42:48.132Z"
   },
   {
    "id": "molasses",
@@ -517,7 +517,7 @@
    "src": "e",
    "d": "Nov 2026",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.301Z"
+   "updatedAt": "2026-12-02T11:42:48.134Z"
   },
   {
    "id": "nuts",
@@ -528,7 +528,7 @@
    "src": "e",
    "d": "Nov 2026",
    "note": "",
-   "updatedAt": "2026-12-02T11:29:27.302Z"
+   "updatedAt": "2026-12-02T11:42:48.135Z"
   }
  ],
  "stores": [

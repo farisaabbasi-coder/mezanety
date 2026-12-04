@@ -1,3 +1,5 @@
+/* light / dark: set before anything draws, so the page never flashes the wrong colours */
+try { const th = localStorage.getItem("mezanety-theme"); if (th === "dark" || th === "light") document.documentElement.dataset.theme = th; } catch (e) {}
 /* Mezanety loading screen.
    - First visit (once per browser session): the logo appears, a green ring loads around it,
      then we zoom through the hole in the red م and land on the page.

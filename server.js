@@ -101,7 +101,10 @@ function currentUser(req) {
   if (!s || s.expires < now()) return null;
   return db.prepare("SELECT * FROM users WHERE id=?").get(s.user_id) || null;
 }
+// the subscription is switched off for now: every account gets every feature. Start with OPEN_ACCESS=0 to bring the plans back
+const OPEN_ACCESS = process.env.OPEN_ACCESS !== "0";
 function planOf(u) {
+  if (OPEN_ACCESS) return "family";
   if (!u) return "free";
   if (u.plan !== "free" && u.plan_until && u.plan_until < now()) return "free"; // trial or period ended
   return u.plan;
@@ -319,10 +322,11 @@ function helperBrief() {
 const recent = new Map();   // a simple limit: 20 questions a minute per account
 route("POST", "/api/helper", async (req, res) => {
   const u = currentUser(req);
-  if (!u) return fail(res, 401, "Please sign in");
-  if (planOf(u) !== "family" && u.role !== "admin") return fail(res, 402, "The AI kitchen helper is part of the Family plan");
+  if (!u && !OPEN_ACCESS) return fail(res, 401, "Please sign in");
+  if (!OPEN_ACCESS && planOf(u) !== "family" && u.role !== "admin") return fail(res, 402, "The AI kitchen helper is part of the Family plan");
   if (!AI_KEY) return fail(res, 503, "The AI isn't set up on this server");
-  const times = (recent.get(u.id) || []).filter(x => Date.now() - x < 60000); times.push(Date.now()); recent.set(u.id, times);
+  const who = u ? u.id : "ip:" + req.socket.remoteAddress;   // open access: visitors without an account are limited by address
+  const times = (recent.get(who) || []).filter(x => Date.now() - x < 60000); times.push(Date.now()); recent.set(who, times);
   if (times.length > 20) return fail(res, 429, "Too many questions. Wait a minute and try again.");
   const b = await body(req), message = clean(b.message, 600);
   if (!message) return fail(res, 400, "Please write a question");

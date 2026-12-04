@@ -5,6 +5,16 @@ English, Egyptian Arabic and French.
 
 **Live site (no server, demo mode):** https://farisaabbasi-coder.github.io/mezanety/
 
+## What's new in v5 (app-style design)
+- Phones get a bottom tab bar: Home, Plan, + (new plan), List (shopping list) and Recipes. The page menu, language menu, sign-in and food survey open as sheets from the bottom.
+- Home shows **Your plan** once you've made one: money left (ring), tonight's dinner, the staple whose price moved most this month, today's meals and shopping-list progress.
+- Shopping list: tick items as you shop; the ticks are saved in the browser and show on the home page.
+- Light / dark switch in the top bar (remembered in the browser).
+- Rounder, card-based (bento) layout. New file: `app.js`.
+
+- **Subscription switched off for now:** `FREE_FOR_ALL = true` at the top of `api.js` gives everyone every feature and hides the plans (the server does the same unless started with `OPEN_ACCESS=0`). Set it to `false` to bring Free / Plus / Family back.
+- **Owner mode** (when the subscription is on): open the site once with `?me=faris` (e.g. `https://farisaabbasi-coder.github.io/mezanety/?me=faris`) and that browser gets every feature, with no subscription badges or locks. `?me=off` turns it off. Everyone else still sees Free / Plus / Family.
+
 ## What makes it dynamic
 
 - **Node.js server + database** (`server.js`): accounts, saved meal plans, subscriptions, contact messages and the waiting list are stored in a SQLite database (`mezanety.db`).
@@ -52,7 +62,7 @@ A chat button on every page. Family members can ask things like *"What can I coo
 
 | Request | What it gives |
 |---|---|
-| `GET /api/prices` | All 48 prices. Filter with `?cat=Vegetables` or `?q=tomato` |
+| `GET /api/prices` | All 49 prices. Filter with `?cat=Vegetables` or `?q=tomato` |
 | `GET /api/prices/:id` | One item with its price history, e.g. `/api/prices/rice` |
 | `GET /api/prices/:id/history` | How one price changed over time |
 | `PUT /api/prices/:id` | Change a price (admin only), body `{"price": 36.5}` |
@@ -108,3 +118,8 @@ GitHub Pages can't run Node.js, so the live link runs in **demo mode**: prices c
 
 Prices were collected from the Cabinet's IDSC price portal, the Obour wholesale market, the Ministry of Supply,
 news reports and the Talabat Mart and Carrefour websites in November 2026. Every price on the site shows its source and date.
+
+## API Studio (private)
+The Prices page has an API Studio for testing the Prices API. Visitors never see it: it only appears in a browser
+that opened the site once with `?me=faris` (owner mode), or for a signed-in admin when the server is running.
+`?me=off` hides it again.

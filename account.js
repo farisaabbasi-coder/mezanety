@@ -83,7 +83,7 @@ const Account = (() => {
           <div><h2 id="acTitle">${esc(u.name)}</h2><p class="muted" style="margin:0">${esc(u.email)}</p></div></div>
         <div class="ac-plan ${paid ? "paid" : ""}">
           <div><span class="muted small">${esc(t("Your plan"))}</span><b>${esc(planName(u.plan))}</b>
-          ${paid && u.planUntil ? `<span class="small">${esc(t("Free trial until {d}", { d: fmtDate(u.planUntil) }))}</span>` : `<span class="small">${esc(u.plan === "free" ? t("1 plan a week · up to 3 days · 10 recipes") : t("Unlimited plans · all 43 recipes"))}</span>`}</div>
+          ${paid && u.planUntil ? `<span class="small">${esc(t("Free trial until {d}", { d: fmtDate(u.planUntil) }))}</span>` : `<span class="small">${esc(u.plan === "free" ? t("1 plan a week · up to 3 days · 10 recipes") : t("Unlimited plans · all 59 recipes"))}</span>`}</div>
           ${paid ? `<button class="btn ghost small" type="button" data-free>${esc(t("Back to Free"))}</button>` : `<button class="btn small" type="button" data-trial>${esc(t("Try Plus free"))}</button>`}
         </div>
         <ul class="ac-links">

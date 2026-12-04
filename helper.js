@@ -147,7 +147,7 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
   const KEY = "mezanety-helper";
   const saved = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   const keep = msgs => { try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-30))); } catch (e) {} };
-  const isFamily = () => { const u = MZ.state.user; return !!u && (u.plan === "family" || u.role === "admin"); };
+  const isFamily = () => { const u = MZ.state.user; return MZ.open || (!!u && (u.plan === "family" || u.role === "admin")); };
   const sparkle = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>`;
 
   function build() {

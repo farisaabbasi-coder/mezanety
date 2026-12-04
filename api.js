@@ -2,6 +2,23 @@
    - With the server: prices come from the Prices API, accounts and saved plans live in the database.
    - Without it (GitHub Pages, or opening the file): prices come from data/prices.json and accounts are a demo
      kept in this browser only. Every page waits for MZ.ready before drawing. */
+/* Owner mode: open https://…/mezanety/?me=faris once and this browser gets every feature and the private
+   API Studio. Everyone else never sees the API. ?me=off turns it off again. */
+/* FREE_FOR_ALL: the subscription is switched off for now and everyone gets every feature.
+   To bring Free / Plus / Family back later, set it to false (owner mode below still works then). */
+const FREE_FOR_ALL = true;
+/* OWNER: only this browser (after ?me=faris) sees the private tools, like the API Studio on the Prices page. */
+const OWNER = (() => {
+  try {
+    const q = new URLSearchParams(location.search).get("me");
+    if (q === "faris") localStorage.setItem("mezanety-owner", "1");
+    if (q === "off") localStorage.removeItem("mezanety-owner");
+    if (q) { const u = new URL(location.href); u.searchParams.delete("me"); history.replaceState(null, "", u.pathname + u.search + u.hash); sessionStorage.setItem("mz-owner-msg", q === "off" ? "off" : "on"); }
+    return localStorage.getItem("mezanety-owner") === "1";
+  } catch (e) { return false; }
+})();
+const OPEN_ACCESS = FREE_FOR_ALL || OWNER;
+if (OPEN_ACCESS) document.documentElement.classList.add("open-access");
 const LIMITS = {
   free:   { days: 3,  saved: 1,    plansPerWeek: 1,    recipes: 10 },
   plus:   { days: 30, saved: 1000, plansPerWeek: 1000, recipes: 1000 },
@@ -57,7 +74,7 @@ const MZ = (() => {
     },
     user(d) {
       const u = d.me && d.users[d.me]; if (!u) return null;
-      let plan = u.plan || "free"; if (plan !== "free" && u.planUntil && u.planUntil < new Date().toISOString()) plan = "free";
+      let plan = OPEN_ACCESS ? "family" : u.plan || "free"; if (!OPEN_ACCESS) if (plan !== "free" && u.planUntil && u.planUntil < new Date().toISOString()) plan = "free";
       return { name: u.name, email: u.email, role: "user", plan, billing: u.billing, planUntil: u.planUntil, prefs: u.prefs || null, saved: (d.plans[u.email] || []).length, limits: LIMITS[plan], demo: true };
     },
   };
@@ -66,7 +83,9 @@ const MZ = (() => {
   async function detect() {
     // GitHub Pages and opening the file directly have no server, so there is nothing to ask
     if (location.protocol === "file:" || location.hostname.endsWith("github.io")) return;
-    try { const h = await call("GET", "api/health"); if (h && h.ok) { state.mode = "server"; state.ai = !!h.ai; } } catch (e) {}
+    // a static copy (GitHub Pages, a preview or a file) has no server, so don't ask and leave a red 404 in the console
+    const STATIC = location.protocol === "file:" || /\.github\.io$|claudeusercontent\.com$|\.claude\.ai$|\.pages\.dev$|\.netlify\.app$/.test(location.hostname);
+    if (!STATIC) try { const h = await call("GET", "api/health"); if (h && h.ok) { state.mode = "server"; state.ai = !!h.ai; } } catch (e) {}
   }
   async function loadMe() {
     if (state.mode === "server") { try { state.user = await call("GET", "api/me"); } catch (e) { state.user = null; } }
@@ -98,9 +117,10 @@ const MZ = (() => {
   return {
     ready: fn => ready.then(fn).catch(e => { console.error(e); }),
     state, onUser: f => listeners.push(f),
-    plan: () => (state.user ? state.user.plan : "free"),
-    limits: () => LIMITS[state.user ? state.user.plan : "free"],
-    isPaid: () => !!state.user && state.user.plan !== "free",
+    open: OPEN_ACCESS,
+    plan: () => (OPEN_ACCESS ? "family" : state.user ? state.user.plan : "free"),
+    limits: () => LIMITS[OPEN_ACCESS ? "family" : state.user ? state.user.plan : "free"],
+    isPaid: () => OPEN_ACCESS || (!!state.user && state.user.plan !== "free"),
     isDemo: () => !!state.user && /-demo@mezanety\.example$/.test(state.user.email || ""),
 
     async signup(name, email, password) {

@@ -53,7 +53,7 @@ const QuickSearch = (() => {
     const prices = (typeof ITEMS !== "undefined" ? ITEMS : []).map(i => ({g: "Prices", icon: "tag", title: i.name, ar: LANG !== "ar" ? i.ar : "", sub: t(i.cat),
       right: egp(i.price) + " / " + t(i.unit), href: "prices.html#item=" + i.id, keys: [i.name, i.ar, i.id, i.cat, t(i.cat)].join(" ")}));
     const dark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
-    const lang = l => () => { try { localStorage.setItem("mezanety-lang", l); } catch (e) {} (typeof Splash !== "undefined" ? Splash.cover() : Promise.resolve()).then(() => location.reload()); };
+    const lang = l => () => { if (window.MZLang) MZLang.set(l); else try { localStorage.setItem("mezanety-lang", l); } catch (e) {} const u = new URL(location.href); u.searchParams.set("mzl", l); if (document.documentElement.dataset.theme) u.searchParams.set("mzt", document.documentElement.dataset.theme); (typeof Splash !== "undefined" ? Splash.cover() : Promise.resolve()).then(() => location.replace(u.href)); };
     const actions = [
       {g: "Actions", icon: "bolt", title: t("Plan my meals"), href: "planner.html", keys: "plan make meals week خطة"},
       {g: "Actions", icon: "spark", title: t("Ask the kitchen helper"), run: () => document.querySelector(".aiFab")?.click(), keys: "ai helper ask chat مساعد"},
@@ -125,7 +125,7 @@ const QuickSearch = (() => {
     if (x.run) return setTimeout(x.run, 60);
     const [path, hash] = x.href.split("#"), here = (location.pathname.split("/").pop() || "index.html");
     if (path === here && hash) { location.hash = hash; dispatchEvent(new HashChangeEvent("hashchange")); }
-    else location.href = x.href;
+    else window.MZGo ? MZGo.leave(x.href) : (location.href = x.href);
   }
   function open(){
     if (!dlg) build();

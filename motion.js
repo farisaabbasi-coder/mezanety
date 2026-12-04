@@ -54,7 +54,7 @@ const Motion = (() => {
     if (calm) return;
     if (x == null) { x = innerWidth / 2; y = innerHeight / 2; }
     const b = document.createElement("div"); b.className = "burst"; b.style.left = x + "px"; b.style.top = y + "px";
-    const colors = ["#e0a030", "#f6d27a", "#b8492a", "#3f6b3a"];
+    const colors = ["#e0a030", "#f6d27a", "#d93d22", "#1f6e45"];
     for (let k = 0; k < 18; k++) {
       const i = document.createElement("i"), a = (k / 18) * Math.PI * 2 + Math.random() * .3, d = 60 + Math.random() * 70;
       i.style.setProperty("--x", Math.cos(a) * d + "px"); i.style.setProperty("--y", Math.sin(a) * d - 20 + "px");
@@ -73,7 +73,7 @@ const Motion = (() => {
 
   /* ---------- the AI button says hello once, a moment after the page opens ---------- */
   function hello() {
-    const f = document.querySelector(".aiFab"); if (!f || calm || sessionStorage.getItem("mz-hello")) return;
+    const f = document.querySelector(".aiFab"); let said = false; try { said = !!sessionStorage.getItem("mz-hello"); } catch (e) {} if (!f || calm || said) return;
     setTimeout(() => { f.classList.add("hello"); setTimeout(() => f.classList.remove("hello"), 2000); try { sessionStorage.setItem("mz-hello", 1); } catch (e) {} }, 1400);
   }
 

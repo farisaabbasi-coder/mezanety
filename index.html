@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="description" content="Mezanety plans a week of Egyptian family meals and a shopping list to fit your budget, using this month's food prices.">
-<meta name="theme-color" content="#b8492a">
+<meta name="theme-color" content="#d93d22">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mezanety – Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=104">
-<script src="i18n.js?v=104"></script>
-<script src="i18n-ar.js?v=104"></script>
-<script src="i18n-fr.js?v=104"></script>
-<script src="splash.js?v=104"></script>
+<link rel="stylesheet" href="style.css?v=121">
+<script src="i18n.js?v=121"></script>
+<script src="i18n-ar.js?v=121"></script>
+<script src="i18n-fr.js?v=121"></script>
+<script src="i18n-v6.js?v=121"></script>
+<script src="splash.js?v=121"></script>
 <meta property="og:title" content="Mezanety – Home">
 <meta property="og:description" content="Mezanety plans a week of Egyptian family meals and a shopping list to fit your budget, using this month's food prices.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="logo-icon.png?v=2">
+<link rel="canonical" href="https://farisaabbasi-coder.github.io/mezanety/">
+<meta property="og:url" content="https://farisaabbasi-coder.github.io/mezanety/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/logo-icon.png">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <style>
 .hero-band{position:relative;overflow:hidden;background:var(--surface);border-bottom:1px solid var(--line)}
@@ -32,22 +37,22 @@
 /* the arch and the receipt */
 .stage{position:relative;display:grid;place-items:center;padding:64px 0 36px}
 .arch{position:absolute;inset:0 2%;border-radius:999px 999px 24px 24px;background:var(--red) var(--starlight);box-shadow:inset 0 0 0 10px color-mix(in srgb,var(--bg) 20%,transparent)}
-.receipt{position:relative;width:min(calc(100% - 40px),340px);background:#fffdf8;color:#2b1d14;border-radius:6px 6px 0 0;padding:22px 22px 30px;box-shadow:0 24px 48px -20px rgba(43,29,20,.55);font-size:15px}
-.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(-45deg,transparent 8px,#fffdf8 0) 0 0/16px 12px,linear-gradient(45deg,transparent 8px,#fffdf8 0) 0 0/16px 12px;background-repeat:repeat-x}
-.receipt .rh{text-align:center;border-bottom:1.5px dashed #c9b59f;padding-bottom:12px;margin-bottom:12px}
-.receipt .rh b{display:block;font:600 24px "Reem Kufi",sans-serif;color:#b8492a}
-.receipt .rh span{font-size:13px;color:#6b5646;display:block;padding-inline:40px}
+.receipt{position:relative;width:min(calc(100% - 40px),340px);background:#ffffff;color:#14231b;border-radius:6px 6px 0 0;padding:22px 22px 30px;box-shadow:0 24px 48px -20px rgba(20,35,27,.55);font-size:15px}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(-45deg,transparent 8px,#ffffff 0) 0 0/16px 12px,linear-gradient(45deg,transparent 8px,#ffffff 0) 0 0/16px 12px;background-repeat:repeat-x}
+.receipt .rh{text-align:center;border-bottom:1.5px dashed #afbdb3;padding-bottom:12px;margin-bottom:12px}
+.receipt .rh b{display:block;font:600 24px "Reem Kufi",sans-serif;color:#d93d22}
+.receipt .rh span{font-size:13px;color:#56635a;display:block;padding-inline:40px}
 .rl{display:flex;align-items:baseline;gap:8px;padding:6px 0}
-.rl .w{font-size:11.5px;color:#6b5646;width:80px;flex:none;text-transform:uppercase;letter-spacing:.04em}
+.rl .w{font-size:11.5px;color:#56635a;width:80px;flex:none;text-transform:uppercase;letter-spacing:.04em}
 .rl .n{flex:1;display:flex;align-items:baseline;gap:6px}
-.rl .n::after{content:"";flex:1;border-bottom:1.5px dotted #c9b59f;transform:translateY(-4px)}
+.rl .n::after{content:"";flex:1;border-bottom:1.5px dotted #afbdb3;transform:translateY(-4px)}
 .rl .c{font-weight:600}
-.rt{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed #c9b59f;margin-top:10px;padding-top:12px}
+.rt{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed #afbdb3;margin-top:10px;padding-top:12px}
 .rt b{font:800 28px Cairo,sans-serif}
-.rp{font-size:13px;color:#6b5646;margin-top:2px;text-align:end}
+.rp{font-size:13px;color:#56635a;margin-top:2px;text-align:end}
 .rfit{margin-top:12px;font-size:13px;font-weight:600;text-align:center;border-radius:8px;padding:6px 8px}.rfit:empty{display:none}
-.rfit.ok{background:#e3e8cf;color:#3f6b3a}.rfit.over{background:#f6dccd;color:#9e3a1e}
-.stamp{position:absolute;inset-inline-end:-14px;top:-18px;width:86px;height:86px;border-radius:50%;border:3px solid #3f6b3a;color:#3f6b3a;display:grid;place-items:center;text-align:center;font:700 12px/1.15 "IBM Plex Sans Arabic",sans-serif;background:#fffdf8}
+.rfit.ok{background:#e2efe7;color:#1f6e45}.rfit.over{background:#fbe3dc;color:#b3301a}
+.stamp{position:absolute;inset-inline-end:-14px;top:-18px;width:86px;height:86px;border-radius:50%;border:3px solid #1f6e45;color:#1f6e45;display:grid;place-items:center;text-align:center;font:700 12px/1.15 "IBM Plex Sans Arabic",sans-serif;background:#ffffff}
 .stamp b{display:block;font:700 17px/1.1 "Reem Kufi",Cairo,sans-serif;padding:0 6px}
 [lang=ar-EG] .stamp b{font-size:22px;font-weight:600}
 [lang=fr] .stamp b{font-size:14px}
@@ -77,9 +82,9 @@
 .board .btn.ghost:hover{background:color-mix(in srgb,var(--boardink) 10%,transparent)}
 .board :focus-visible{outline-color:var(--gold)}
 /* closing call */
-.cta{background:#a33e1f var(--starlight);color:#fff;border-radius:24px;padding:clamp(26px,4vw,52px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta{background:#b3301a var(--starlight);color:#fff;border-radius:24px;padding:clamp(26px,4vw,52px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .cta h2{margin:0;color:#fff}.cta p{margin:6px 0 0;color:#fff}
-.cta .btn{background:#fffaf2;color:#9e3a1e;box-shadow:none}.cta .btn:hover{background:#fff}
+.cta .btn{background:#ffffff;color:#b3301a;box-shadow:none}.cta .btn:hover{background:#fff}
 @media(max-width:860px){.pricecards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.pricecards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.stage{max-width:460px;width:100%;margin:0 auto}}
@@ -121,7 +126,7 @@
 /* v7: price tags around the receipt */
 .ftags{position:absolute;inset:0;pointer-events:none;z-index:3}
 .ftag{position:absolute;display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;background:var(--card);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;
-  box-shadow:0 10px 24px -12px rgba(43,29,20,.45),0 1px 2px rgba(43,29,20,.1);border:1px solid var(--line-soft,var(--line));animation:ftagIn .7s var(--spring-pop) both,ftagFloat 5s ease-in-out infinite;animation-delay:calc(1.2s + var(--d)),calc(2s + var(--d))}
+  box-shadow:0 10px 24px -12px rgba(20,35,27,.45),0 1px 2px rgba(20,35,27,.1);border:1px solid var(--line-soft,var(--line));animation:ftagIn .7s var(--spring-pop) both,ftagFloat 5s ease-in-out infinite;animation-delay:calc(1.2s + var(--d)),calc(2s + var(--d))}
 .ftag i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 20%,transparent)}
 .ftag b{color:var(--redtext)}
 /* the tags sit beside the receipt, in the space between the text and the arch, never on top of the receipt */
@@ -133,7 +138,7 @@
 @media (prefers-reduced-motion:reduce){.ftag{animation:none}}
 /* numbers strip */
 .statstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(-34px,-3vw,-20px);position:relative;z-index:2;
-  background:var(--card);border-radius:24px;border:1px solid var(--line-soft,var(--line));box-shadow:0 20px 40px -24px rgba(43,29,20,.4)}
+  background:var(--card);border-radius:24px;border:1px solid var(--line-soft,var(--line));box-shadow:0 20px 40px -24px rgba(20,35,27,.4)}
 .statstrip>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 10px;text-align:center}
 .statstrip>div+div{border-inline-start:1px dashed var(--line)}
 .statstrip b{font:800 clamp(26px,3.4vw,38px)/1 Cairo,sans-serif;background:linear-gradient(160deg,var(--red),color-mix(in srgb,var(--red) 60%,var(--gold)));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -143,16 +148,16 @@
 .feats{padding-bottom:clamp(40px,6vw,80px)}
 .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .fx{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:24px;background:var(--card);color:var(--ink);text-decoration:none;text-align:start;font:inherit;cursor:pointer;
-  border:1px solid var(--line-soft,var(--line));box-shadow:var(--sh-2,0 10px 28px -14px rgba(43,29,20,.22));overflow:hidden;transition:transform .3s var(--spring-soft),box-shadow .3s}
+  border:1px solid var(--line-soft,var(--line));box-shadow:var(--sh-2,0 10px 28px -14px rgba(20,35,27,.22));overflow:hidden;transition:transform .3s var(--spring-soft),box-shadow .3s}
 .fx h3{margin:6px 0 0;font-size:19px}.fx p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
 .fx.big{grid-row:span 2;background:radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--gold) 22%,transparent),transparent 70%),var(--card)}
 .fx.wide{grid-column:span 2}
 .fi{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--red) 85%,#fff),var(--red) 60%,color-mix(in srgb,var(--red) 80%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 20px -10px color-mix(in srgb,var(--red) 80%,#000)}
 .fx:nth-child(2) .fi{background:linear-gradient(150deg,#6aa55f,var(--green));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 20px -10px #2b4a27}
-.fx:nth-child(3) .fi{background:linear-gradient(150deg,#8a2a17,#3b0f09);color:#f6d27a}
-.fx:nth-child(4) .fi{background:linear-gradient(150deg,#f0c050,#c8861f);color:#3b281c}
-.fx:nth-child(5) .fi{background:linear-gradient(150deg,#5b4636,#2f2219)}
-@media(hover:hover){.fx:hover{transform:translateY(-4px);box-shadow:var(--sh-3,0 22px 44px -20px rgba(43,29,20,.32))}}
+.fx:nth-child(3) .fi{background:linear-gradient(150deg,#8f2812,#3d120a);color:#f6d27a}
+.fx:nth-child(4) .fi{background:linear-gradient(150deg,#f0c050,#c8861f);color:#1b3024}
+.fx:nth-child(5) .fi{background:linear-gradient(150deg,#5b4636,#14231b)}
+@media(hover:hover){.fx:hover{transform:translateY(-4px);box-shadow:var(--sh-3,0 22px 44px -20px rgba(20,35,27,.32))}}
 .fx:active{transform:scale(.98)}
 .fdemo{margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:24px;font-weight:700}
 .fd-a,.fd-b{padding:10px 14px;border-radius:14px;background:var(--surface);font-size:14px}
@@ -189,7 +194,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png?v=2" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html" class="on" aria-current="page">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png?v=3" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html" class="on" aria-current="page">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
 <main id="main">
 <section class="dash wrap" id="dash" hidden aria-labelledby="dashT"></section>
 <section class="hero-band"><div class="wrap hero">
@@ -279,15 +284,15 @@
   <a class="btn" href="planner.html">Open the meal planner</a>
 </div></section>
 </main>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=2" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
-<script src="data.js?v=104"></script>
-<script src="api.js?v=104"></script>
-<script src="account.js?v=104"></script>
-<script src="helper.js?v=104"></script>
-<script src="motion.js?v=104"></script>
-<script src="common.js?v=104"></script>
-<script src="app.js?v=104"></script>
-<script src="search.js?v=104"></script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=121"></script>
+<script src="api.js?v=121"></script>
+<script src="account.js?v=121"></script>
+<script src="helper.js?v=121"></script>
+<script src="motion.js?v=121"></script>
+<script src="common.js?v=121"></script>
+<script src="app.js?v=121"></script>
+<script src="search.js?v=121"></script>
 <script>
 MZ.ready(() => {
   const $ = id => document.getElementById(id);
@@ -433,7 +438,8 @@ MZ.ready(() => {
     // "Week" is how the budget is counted; the free plan makes up to 3 days, Plus and Family a full week
     const days = per === "week" ? (MZ.isPaid() ? 7 : MZ.limits().days) : 1;
     store("plan", {budget:b, per, adults, kids, days, diet:"all", goal:"best", auto:true});
-    location.href = "planner.html?budget="+b+"&per="+per+"&adults="+adults+"&kids="+kids;
+    const to = "planner.html?budget="+b+"&per="+per+"&adults="+adults+"&kids="+kids;
+    window.MZGo ? MZGo.leave(to, e.submitter || $("quick")) : (location.href = to);
   });
   const lc = document.getElementById("live"), st = MZ.state;
   lc.classList.toggle("api", st.source === "api");

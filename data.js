@@ -10,8 +10,8 @@
 // the 10 recipes in the free plan (they cover breakfast, lunch, dinner and a snack); Plus and Family get all of them
 const FREE_RECIPES = new Set(["ful-medames","shakshuka","taameya","koshary","molokhia","chicken-rice","mahshi","lentil-soup","fruit","rice-pudding"]);
 let PRICES_UPDATED = "late November 2026";
-const SRC = {p:"Price portal", r:"Shop average", w:"Market + markup", o:"Official price", e:"Estimate"};
-const SRC_LONG = {p:"Average from the Cabinet's IDSC price portal", r:"Average shop price reported in the news", w:"Obour wholesale market mid-price plus a typical 3–7 EGP shop markup", o:"Official maximum price set by the Ministry of Supply", e:"Our estimate, not checked against a report"};
+const SRC = {p:"Price portal", r:"Shop average", s:"Shop website", w:"Market + markup", o:"Official price", e:"Estimate"};
+const SRC_LONG = {p:"Average from the Cabinet's IDSC price portal", r:"Average shop price reported in the news", s:"Price on a supermarket's own website (Carrefour Egypt or Osman Market) on the date shown", w:"Obour wholesale market mid-price plus a typical 3–7 EGP shop markup", o:"Official maximum price set by the Ministry of Supply", e:"Our estimate, not checked against a report"};
 /* Daily averages from the Cabinet's IDSC price portal, November 2026 (reported by Arab Finance). */
 const DAILY = {
   days: [4, 5, 8, 9, 10, 12, 17, 19],
@@ -41,18 +41,19 @@ const ITEMS = [
   {id:"tilapia",  name:"Tilapia fish",      ar:"سمك بلطي",     cat:"Protein",          unit:"kg", price:85,  src:"r", d:"29 Nov"},
   {id:"liver",    name:"Beef liver",        ar:"كبدة",         cat:"Protein",          unit:"kg", price:465,   src:"r", d:"4 Dec"},
   {id:"sardines", name:"Sardines",          ar:"سردين",        cat:"Protein",          unit:"kg", price:65,    src:"w", d:"8 Nov", note:"Fresh; frozen is 25–45 EGP wholesale"},
-  {id:"tuna",     name:"Canned tuna",       ar:"تونة",         cat:"Protein",          unit:"pc", price:45,    src:"e", d:"Nov 2026"},
+  {id:"tuna",     name:"Tuna, shredded (140 g can)", ar:"تونة مفتتة (علبة 140 جم)", cat:"Protein", unit:"pc", g:140, best:"tunasolid", price:35, src:"s", d:"4 Dec", note:"Dolphin or Mario shredded; 32–37 EGP at Carrefour. Used when you choose “Save”"},
+  {id:"tunasolid",name:"Tuna, solid piece (185 g can)", ar:"تونة قطعة واحدة (علبة 185 جم)", cat:"Protein", unit:"pc", g:185, price:72.5, src:"s", d:"4 Dec", note:"Sunshine solid tuna 72.50 EGP at Carrefour (Tunato and Dolphin solid 71–94). Used when you choose “Best food”"},
   {id:"ful",      name:"Fava beans (ful)",  ar:"فول",          cat:"Grains & legumes", unit:"kg", price:62.35,    src:"p", d:"9 Nov", hist:[20,40,55,55,62]},
   {id:"lentils",  name:"Lentils",           ar:"عدس",          cat:"Grains & legumes", unit:"kg", price:68.63,    src:"p", d:"9 Nov", hist:[30,50,60,62,69]},
-  {id:"chickpeas",name:"Chickpeas",         ar:"حمص",          cat:"Grains & legumes", unit:"kg", price:70,    src:"e", d:"Nov 2026"},
+  {id:"chickpeas",name:"Chickpeas",         ar:"حمص",          cat:"Grains & legumes", unit:"kg", price:60,    src:"r", d:"6 Nov", note:"50–70 EGP a kilo (Kafr El Sheikh supply directorate)"},
   {id:"rice",     name:"Rice",              ar:"أرز",          cat:"Grains & legumes", unit:"kg", price:35.18, src:"p", d:"14 Nov", hist:[12,22,32,33,35]},
   {id:"pasta",    name:"Pasta",             ar:"مكرونة",       cat:"Grains & legumes", unit:"kg", price:29.51, src:"p", d:"9 Nov"},
   {id:"flour",    name:"Flour",             ar:"دقيق",         cat:"Grains & legumes", unit:"kg", price:27.53, src:"p", d:"13 Nov"},
-  {id:"semolina", name:"Semolina",          ar:"سميد",         cat:"Grains & legumes", unit:"kg", price:35,    src:"e", d:"Nov 2026"},
+  {id:"semolina", name:"Semolina",          ar:"سميد",         cat:"Grains & legumes", unit:"kg", price:37,    src:"s", d:"4 Dec", note:"Lamatna, 1 kg bag at Carrefour"},
   {id:"bread",    name:"Baladi bread",      ar:"عيش بلدي",     cat:"Grains & legumes", unit:"pc", price:2,   src:"o", d:"Aug 2026", note:"Official max for an 80 g loaf"},
   {id:"milk",     name:"Milk",              ar:"لبن",          cat:"Dairy",            unit:"L",  price:47.1,  src:"p", d:"19 Nov", hist:[18,30,40,42,47]},
   {id:"cheese",   name:"White cheese",      ar:"جبنة بيضاء",   cat:"Dairy",            unit:"kg", price:153.75,   src:"p", d:"Sep 2026"},
-  {id:"yogurt",   name:"Yogurt cup",        ar:"زبادي",        cat:"Dairy",            unit:"pc", price:12,    src:"e", d:"Nov 2026"},
+  {id:"yogurt",   name:"Yogurt cup",        ar:"زبادي",        cat:"Dairy",            unit:"pc", price:8.5,   src:"s", d:"4 Dec", note:"Juhayna 105 g; 12 cups for 102 EGP at Carrefour"},
   {id:"tomatoes", name:"Tomatoes",          ar:"طماطم",        cat:"Vegetables",       unit:"kg", price:22,    src:"r", d:"19 Nov"},
   {id:"potatoes", name:"Potatoes",          ar:"بطاطس",        cat:"Vegetables",       unit:"kg", price:22.5,    src:"r", d:"19 Nov"},
   {id:"onions",   name:"Onions",            ar:"بصل",          cat:"Vegetables",       unit:"kg", price:22.5,    src:"r", d:"19 Nov"},
@@ -67,7 +68,7 @@ const ITEMS = [
   {id:"okra",     name:"Okra",              ar:"بامية",        cat:"Vegetables",       unit:"kg", price:50,    src:"w", d:"19 Nov"},
   {id:"greenbeans",name:"Green beans",      ar:"فاصوليا خضراء",cat:"Vegetables",       unit:"kg", price:25,    src:"w", d:"19 Nov"},
   {id:"spinach",  name:"Spinach",           ar:"سبانخ",        cat:"Vegetables",       unit:"kg", price:30,    src:"r", d:"11 Nov"},
-  {id:"cabbage",  name:"Cabbage",           ar:"كرنب",         cat:"Vegetables",       unit:"kg", price:15,    src:"e", d:"11 Nov", note:"Based on Obour: about 20 EGP a head"},
+  {id:"cabbage",  name:"Cabbage",           ar:"كرنب",         cat:"Vegetables",       unit:"kg", price:7,     src:"w", d:"3 Dec", note:"Obour: 4–6 EGP for a 3 kg head, plus the shop's markup"},
   {id:"cauliflower",name:"Cauliflower",     ar:"قرنبيط",       cat:"Vegetables",       unit:"kg", price:10,    src:"w", d:"11 Nov"},
   {id:"taro",     name:"Taro (qolqas)",     ar:"قلقاس",        cat:"Vegetables",       unit:"kg", price:20,    src:"r", d:"11 Nov"},
   {id:"sweetpot", name:"Sweet potatoes",    ar:"بطاطا",        cat:"Vegetables",       unit:"kg", price:10,    src:"r", d:"11 Nov"},
@@ -79,9 +80,9 @@ const ITEMS = [
   {id:"oil",      name:"Cooking oil",       ar:"زيت",          cat:"Pantry",           unit:"L",  price:105.36,    src:"p", d:"9 Nov", note:"Sunflower oil"},
   {id:"sugar",    name:"Sugar",             ar:"سكر",          cat:"Pantry",           unit:"kg", price:35.68, src:"p", d:"16 Nov", hist:[12,25,38,33,36]},
   {id:"tea",      name:"Tea",               ar:"شاي",          cat:"Pantry",           unit:"kg", price:238.25,src:"p", d:"16 Nov"},
-  {id:"tahini",   name:"Tahini",            ar:"طحينة",        cat:"Pantry",           unit:"kg", price:150,   src:"e", d:"Nov 2026"},
-  {id:"halawa",   name:"Halawa",            ar:"حلاوة طحينية", cat:"Pantry",           unit:"kg", price:120,   src:"e", d:"Nov 2026"},
-  {id:"molasses", name:"Black molasses",    ar:"عسل أسود",     cat:"Pantry",           unit:"kg", price:60,    src:"e", d:"Nov 2026"},
+  {id:"tahini",   name:"Tahini",            ar:"طحينة",        cat:"Pantry",           unit:"kg", price:250,   src:"s", d:"4 Dec", note:"El Bawadi 480 g ≈ 120 EGP at Carrefour"},
+  {id:"halawa",   name:"Halawa",            ar:"حلاوة طحينية", cat:"Pantry",           unit:"kg", price:185,   src:"s", d:"4 Dec", note:"El Bawadi 760 g family pack = 140 EGP (Osman Market)"},
+  {id:"molasses", name:"Black molasses",    ar:"عسل أسود",     cat:"Pantry",           unit:"kg", price:73.5,  src:"s", d:"4 Dec", note:"El Bawadi 680 g = 50 EGP at Carrefour"},
   {id:"nuts",     name:"Mixed nuts",        ar:"مكسرات",       cat:"Pantry",           unit:"kg", price:400,   src:"e", d:"Nov 2026"}
 ];
 const ITEM = Object.fromEntries(ITEMS.map(i => [i.id, i]));
@@ -161,7 +162,7 @@ const RECIPES = [
   {id:"liver", name:"Alexandrian liver sandwiches", ar:"كبدة إسكندراني", meals:["lunch","dinner"], type:"beef", time:20,
    ing:{liver:200,peppers:30,garlic:5,lemons:5,oil:10,bread:1.5},
    steps:["Cut the liver into thin strips.","Fry quickly in hot oil with garlic and hot green pepper.","Add cumin, salt and a squeeze of lemon.","Stuff into bread."]},
-  {id:"chicken-shawarma", name:"Chicken shawarma wraps", ar:"شاورما فراخ", meals:["lunch","dinner"], type:"chicken", time:35,
+  {id:"chicken-shawarma", auto:false, name:"Chicken shawarma wraps", ar:"شاورما فراخ", meals:["lunch","dinner"], type:"chicken", time:35,
    ing:{chickbreast:200,tahini:15,garlic:5,cucumber:40,tomatoes:40,lemons:5,oil:5,bread:1.5},
    steps:["Cut the chicken into strips and marinate with garlic, lemon and shawarma spices.","Fry in a hot pan until browned.","Mix tahini with lemon and water to make a sauce.","Wrap the chicken in bread with cucumber, tomato and tahini."]},
   {id:"bamya", name:"Okra stew with beef & rice", ar:"بامية باللحمة", meals:["lunch"], type:"beef", time:75,
@@ -312,6 +313,47 @@ const OUT = {
   "hawawshi":         {lo:80, hi:130, src:"t", per:"sandwich", n:1.5}
 };
 
+/* ---------- which brand to buy ----------
+   Packaged food: a cheaper brand ("save") and a better one ("best"), with the pack and the price range on
+   Carrefour Egypt's website on 4 Dec 2026 (a few from the kanbkam price tracker of the same shop).
+   [English brand, Arabic brand, pack, price range in EGP]. Fresh food has no brand: it says where to buy it. */
+const BUY = {
+  rice:      {save:["Darahem","دراهم","1 kg","25–28"],                 best:["El Doha","الضحى","1 kg","34–44"]},
+  pasta:     {save:["El Maleka","الملكة","1 kg","30–35"],              best:["Regina","ريجينا","1 kg","66"]},
+  oil:       {save:["Zaza sunflower oil","زيت عباد الشمس ظاظا","700 ml","74"], best:["Crystal sunflower oil","زيت عباد الشمس كريستال","1 L","108–124"]},
+  lentils:   {save:["Rehana yellow lentils","عدس أصفر ريحانة","500 g","52"], best:["El Doha yellow lentils","عدس أصفر الضحى","500 g","63"]},
+  ful:       {save:["Darahem fava beans","فول تدميس دراهم","500 g","24"], best:["El Doha fava beans","فول تدميس الضحى","500 g","54"]},
+  chickpeas: {save:["Loose, from the grocer (attar)","سايب من العطار","1 kg","50–70"], best:["El Doha chickpeas","حمص الشام الضحى","500 g","101–108"]},
+  flour:     {save:["El Mazag all-purpose flour","دقيق المزاج","1 kg","25"], best:["El Doha fine flour","دقيق فاخر الضحى","1 kg","25–36"]},
+  semolina:  {save:["Lamatna semolina","سميد لمتنا","1 kg","37"]},
+  sugar:     {save:["El Mazag or Akwam","المزاج أو أكوام","1 kg","30"],   best:["El Doha","الضحى","1 kg","35–43"]},
+  milk:      {save:["Bashayer full-cream milk","لبن بشاير كامل الدسم","1 L","42"], best:["Juhayna full-cream milk","لبن جهينة كامل الدسم","1 L","47–54"]},
+  cheese:    {save:["Domty Feta","جبنة فيتا دومتي","500 g","49"],      best:["Domty white cheese with cream","جبنة بيضاء دومتي بالقشطة","450 g","122"]},
+  yogurt:    {save:["Juhayna yogurt","زبادي جهينة","105 g","8.5"]},
+  tea:       {save:["Lipton fine tea","شاي ليبتون ناعم","250 g","63"], best:["El Arosa beads tea","شاي العروسة خرز","250 g","81"]},
+  tahini:    {save:["El Bawadi tahini","طحينة البوادي","480 g","120"], best:["El Rashidi El Mizan tahini","طحينة الرشيدي الميزان","450 g","110–128"]},
+  halawa:    {save:["El Bawadi halawa","حلاوة البوادي","745 g","146"], best:["El Rashidi El Mizan halawa","حلاوة الرشيدي الميزان","510 g","100–116"]},
+  molasses:  {save:["El Bawadi black molasses","عسل أسود البوادي","680 g","50"]},
+  tuna:      {save:["Dolphin or Mario shredded tuna","تونة مفتتة دولفين أو ماريو","140 g","32–37"]},
+  tunasolid: {best:["Sunshine solid tuna","تونة قطعة واحدة صن شاين","185 g","72–78"]},
+  eggs:      {save:["Loose tray from the grocer","كرتونة سايبة من البقال","30 eggs","115"], best:["Healthy Choice or Royal tray","كرتونة هيلثي تشويس أو رويال","30 eggs","136–154"]}
+};
+// where fresh food is bought (no brand)
+const WHERE = {market:"Loose, from the market or greengrocer", poultry:"From the poultry shop", butcher:"From the butcher",
+  fish:"From the fish market", bakery:"Baladi bread from the bakery, 2 EGP a loaf", nuts:"Loose, from the nut shop (mahmasa)"};
+const WHERE_OF = {chicken:"poultry", chickbreast:"poultry", beef:"butcher", liver:"butcher", tilapia:"fish", sardines:"fish", bread:"bakery", nuts:"nuts"};
+// one line: what to buy for this item. grade "save" or "best"; with no grade, both choices.
+function buyLine(id, grade){
+  const L = typeof LANG !== "undefined" ? LANG : "en", tt = typeof t === "function" ? t : (x => x);
+  const b = BUY[id];
+  if (!b) { return tt(WHERE[WHERE_OF[id] || "market"]); }
+  const size = x => L === "ar" ? x.replace(/ kg$/, " كجم").replace(/ g$/, " جم").replace(/ ml$/, " مل").replace(/ L$/, " لتر").replace(/^30 eggs$/, "30 بيضة") : L === "fr" ? x.replace(/^30 eggs$/, "30 œufs") : x;
+  const one = o => `${L === "ar" ? o[1] : tt(o[0])}${L === "ar" ? "، " : ", "}${size(o[2])} · ${o[3]} ${L === "ar" ? "جنيه" : "EGP"}`;
+  if (grade) { const o = b[grade] || b.save || b.best; return one(o); }
+  if (b.save && b.best) return `${tt("Cheaper:")} ${one(b.save)} — ${tt("Best:")} ${one(b.best)}`;
+  return one(b.save || b.best);
+}
+
 /* ---------- helpers shared by every page ---------- */
 // number formatters are slow to create, so make each one once and reuse it
 const NF = {};
@@ -319,9 +361,17 @@ const nf = (loc, d) => NF[loc + d] || (NF[loc + d] = new Intl.NumberFormat(loc, 
 function egp(n){ const L = typeof LANG !== "undefined" ? LANG : "en"; const v = nf(L === "fr" ? "fr-FR" : "en-US", n < 100 ? 2 : 0).format(Math.round(n*100)/100); return L === "ar" ? v + " جنيه" : v + " EGP"; }
 /* ingredients for this family: optional sides (like bread) are dropped if someone is allergic to them */
 function ingFor(r, p){
-  if (!p || !r.opt) return r.ing;
-  const no = new Set(ALLERGENS.filter(a => p.allergies.includes(a.id)).flatMap(a => a.items));
-  return Object.fromEntries(Object.entries(r.ing).filter(([id]) => !(r.opt.includes(id) && no.has(id))));
+  let ing = r.ing;
+  if (p && r.opt) {
+    const no = new Set(ALLERGENS.filter(a => (p.allergies || []).includes(a.id)).flatMap(a => a.items));
+    ing = Object.fromEntries(Object.entries(ing).filter(([id]) => !(r.opt.includes(id) && no.has(id))));
+  }
+  // "Best food" buys the better kind of an item (solid tuna instead of shredded); the amount stays the same in grams
+  if (p && p.grade === "best") ing = Object.fromEntries(Object.entries(ing).map(([id, q]) => {
+    const it = ITEM[id], up = it && it.best && ITEM[it.best];
+    return up ? [it.best, it.unit === "pc" && it.g && up.g ? q * it.g / up.g : q] : [id, q];
+  }));
+  return ing;
 }
 function costPerServing(r, p){
   return Object.entries(ingFor(r, p)).reduce((s,[id,q]) => {
@@ -337,7 +387,7 @@ const ALLERGENS = [
   {id:"egg", short:"Eggs",    name:"Eggs",               ar:"بيض",      items:["eggs"]},
   {id:"dairy", short:"Dairy",  name:"Milk & dairy",       ar:"ألبان",    items:["milk","cheese","yogurt"]},
   {id:"gluten", short:"Gluten", name:"Wheat / gluten",     ar:"قمح",      items:["bread","flour","pasta","semolina"]},
-  {id:"fish", short:"Fish",   name:"Fish",               ar:"سمك",      items:["tilapia","sardines","tuna"]},
+  {id:"fish", short:"Fish",   name:"Fish",               ar:"سمك",      items:["tilapia","sardines","tuna","tunasolid"]},
   {id:"sesame", short:"Sesame", name:"Sesame (tahini, halawa)", ar:"سمسم", items:["tahini","halawa"]},
   {id:"nuts", short:"Nuts",   name:"Nuts",               ar:"مكسرات",   items:["nuts"]},
   {id:"fava", short:"Fava",   name:"Fava beans (favism / G6PD)", ar:"فول", items:["ful"]}
@@ -346,7 +396,7 @@ const TASTES = [
   {id:"chicken",  name:"Chicken",          ar:"فراخ",     items:["chicken","chickbreast"]},
   {id:"beef",     name:"Beef & mince",     ar:"لحمة",     items:["beef"]},
   {id:"liver",    name:"Liver",            ar:"كبدة",     items:["liver"]},
-  {id:"fish",     name:"Fish & tuna",      ar:"سمك",      items:["tilapia","sardines","tuna"]},
+  {id:"fish",     name:"Fish & tuna",      ar:"سمك",      items:["tilapia","sardines","tuna","tunasolid"]},
   {id:"eggs",     name:"Eggs",             ar:"بيض",      items:["eggs"]},
   {id:"ful",      name:"Ful & ta'meya",    ar:"فول وطعمية", items:["ful"]},
   {id:"lentils",  name:"Lentils",          ar:"عدس",      items:["lentils"]},

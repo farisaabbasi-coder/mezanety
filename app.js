@@ -62,7 +62,7 @@ const App = (() => {
     b.addEventListener("click", () => {
       const next = isDark() ? "light" : "dark";
       const swap = () => { root.dataset.theme = next; paint(); };
-      try { localStorage.setItem("mezanety-theme", next); } catch (e) {}
+      if (window.MZTheme) MZTheme.set(next); else try { localStorage.setItem("mezanety-theme", next); } catch (e) {}
       // a soft cross-fade where the browser supports it; an instant switch otherwise
       if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(swap); else swap();
       b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin");
@@ -119,7 +119,7 @@ const App = (() => {
         dispatchEvent(new HashChangeEvent("hashchange"));
         setTimeout(() => nav.classList.remove("pressing"), 250);
       } else if (k === cur && onFor(k, location.hash)) { scrollTo({top: 0, behavior: calm ? "auto" : "smooth"}); }
-      else setTimeout(() => { location.href = href; }, calm ? 0 : 190);
+      else setTimeout(() => { window.MZGo ? MZGo.leave(href, a) : (location.href = href); }, calm ? 0 : 140);
     }
 
     // slide your thumb along the bar: the bubble follows, stretching with speed, and lands on the tab you let go over
@@ -224,10 +224,60 @@ const App = (() => {
       (inp.closest("div") || inp.parentNode).appendChild(box);
     }
   }
+  /* ---------- the family as little figures: tap one to remove that person, tap a faded one to add ---------- */
+  const fig = kid => `<svg viewBox="0 0 20 ${kid ? 34 : 44}" aria-hidden="true"><circle cx="10" cy="6" r="5.5"/><path d="M1.5 ${kid ? 34 : 44}V${kid ? 22 : 26}c0-5 3.8-9 8.5-9s8.5 4 8.5 9V${kid ? 34 : 44}z"/></svg>`;
+  function family(){
+    const a = document.getElementById("adults"), k = document.getElementById("kids"), q = document.getElementById("qp");
+    const make = (anchor, paintFn) => { const box = document.createElement("div"); box.className = "family"; box.setAttribute("role", "group"); box.setAttribute("aria-label", t("Your family")); anchor.before(box); return box; };
+    const MAX = 8;
+    if (a && k && !document.querySelector(".family")) {
+      const box = make(a.closest(".row2") || a.parentNode);
+      const paint = () => {
+        const na = +a.value || 0, nk = +k.value || 0;
+        let h = "";
+        for (let i = 0; i < Math.min(na, MAX); i++) h += `<button type="button" class="fg ad" data-d="a-" aria-label="${esc(t("Remove an adult"))}">${fig(false)}</button>`;
+        for (let i = 0; i < Math.min(nk, MAX); i++) h += `<button type="button" class="fg kid" data-d="k-" aria-label="${esc(t("Remove a child"))}">${fig(true)}</button>`;
+        if (na + nk > 2 * MAX) h += `<span class="fg-more">+${na + nk - Math.min(na, MAX) - Math.min(nk, MAX)}</span>`;
+        h += `<button type="button" class="fg ad add" data-d="a+" aria-label="${esc(t("Add an adult"))}">${fig(false)}</button><button type="button" class="fg kid add" data-d="k+" aria-label="${esc(t("Add a child"))}">${fig(true)}</button>`;
+        h += `<span class="fg-say">${esc(t(nk ? "{a} adults and {k} kids" : "{a} adults", {a: na, k: nk}))}</span>`;
+        box.innerHTML = h;
+      };
+      box.addEventListener("click", e => {
+        const b = e.target.closest("[data-d]"); if (!b) return;
+        const inp = b.dataset.d[0] === "a" ? a : k, up = b.dataset.d[1] === "+", min = inp === a ? 1 : 0;
+        const v = Math.max(min, Math.min(20, (+inp.value || 0) + (up ? 1 : -1))); if (v === +inp.value) return;
+        inp.value = v; fire(inp); paint();
+        const again = box.querySelector(`[data-d="${b.dataset.d}"]`) || box.querySelector(`[data-d="${b.dataset.d[0]}+"]`); if (again) again.focus();
+      });
+      for (const x of [a, k]) { x.addEventListener("input", paint); x.addEventListener("change", paint); }
+      paint(); segs.push(paint);
+    }
+    if (q && !document.querySelector(".family")) {
+      const box = make(q.closest("form") || q.parentNode); box.classList.add("small");
+      const paint = () => {
+        const n = +q.value || 0; let h = "";
+        for (let i = 0; i < Math.min(n, 12); i++) h += `<button type="button" class="fg ad" data-d="-" aria-label="${esc(t("Remove a person"))}">${fig(false)}</button>`;
+        h += `<button type="button" class="fg ad add" data-d="+" aria-label="${esc(t("Add a person"))}">${fig(false)}</button><span class="fg-say">${esc(t("Feeding {n}", {n}))}</span>`;
+        box.innerHTML = h;
+      };
+      box.addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (!b) return;
+        const v = Math.max(1, Math.min(20, (+q.value || 0) + (b.dataset.d === "+" ? 1 : -1))); if (v === +q.value) return; q.value = v; fire(q); paint();
+        (box.querySelector(`[data-d="${b.dataset.d}"]`) || box.querySelector('[data-d="+"]'))?.focus(); });
+      q.addEventListener("input", paint); q.addEventListener("change", paint); paint(); segs.push(paint);
+    }
+  }
   const sync = () => segs.forEach(f => f());
 
   document.addEventListener("DOMContentLoaded", () => {
-    themeButton(); tabBar(); langSheet(); openAccess(); enhanceForms();
+    themeButton(); tabBar(); langSheet(); openAccess(); enhanceForms(); family();
+    // on a static copy (GitHub Pages) say plainly what needs the Node.js server
+    if (typeof MZ !== "undefined") MZ.ready(() => {
+      if (MZ.online()) return;
+      const bar = document.querySelector(".foot-bar"); if (!bar || bar.querySelector(".staticnote")) return;
+      const n = document.createElement("p"); n.className = "staticnote";
+      n.textContent = t("This is the static demo: plans, lists and accounts stay in this browser, and prices come from the saved copy. Accounts in a database, saved plans on every device, price editing and the Claude AI helper need the Node.js server.");
+      bar.after(n);
+    });
     try { const m = sessionStorage.getItem("mz-owner-msg"); if (m) { sessionStorage.removeItem("mz-owner-msg"); setTimeout(() => toast(t(m === "on" ? "Owner mode on: every feature is unlocked in this browser" : "Owner mode off"), m === "on" ? "ok" : undefined), 600); } } catch (e) {}
   });
   return { page, svg, sync };

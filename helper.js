@@ -131,7 +131,7 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
     .replace(/\n{2,}/g, "</p><p>").replace(/\n/g, "<br>");
 
   async function answer(text, history) {
-    if (MZ.state.mode === "server" && MZ.state.ai) {
+    if (MZ.online() && MZ.state.ai) {
       try {
         const r = await MZ.raw2("api/helper", { message: text, history, lang: LANG });
         if (r && r.reply) return { html: `<p>${md(r.reply)}</p>`, source: "ai" };

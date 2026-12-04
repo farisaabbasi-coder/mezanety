@@ -39,7 +39,7 @@ const Account = (() => {
     btn.setAttribute("aria-label", u ? t("Your account") : t("Sign in"));
   }
 
-  const modeNote = () => MZ.state.mode === "server" ? "" :
+  const modeNote = () => MZ.online() ? "" :
     `<p class="demo-note">${esc(t("Demo mode: the server isn't running here, so your account is saved in this browser only."))}</p>`;
 
   function paint(msg) {
@@ -53,15 +53,27 @@ const Account = (() => {
           <button type="button" role="tab" aria-selected="${tab === "in"}" data-tab="in">${esc(t("Sign in"))}</button>
           <button type="button" role="tab" aria-selected="${tab === "up"}" data-tab="up">${esc(t("Create account"))}</button>
         </div>
+        ${MZ.canGoogle() ? `<button class="btn ghost gbtn" type="button" data-google style="width:100%"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>${esc(t("Continue with Google"))}</span></button>
+          <div class="ac-or"><span>${esc(t("or with your email"))}</span></div>` : ""}
         ${tab === "up" ? `<div class="field"><label for="acN">${esc(t("Your name"))}</label><input id="acN" autocomplete="name" required></div>` : ""}
         <div class="field"><label for="acE">${esc(t("Email"))}</label><input id="acE" type="email" autocomplete="email" required></div>
         <div class="field"><label for="acP">${esc(t("Password"))}</label><input id="acP" type="password" autocomplete="${tab === "up" ? "new-password" : "current-password"}" minlength="8" required>
-          ${tab === "up" ? `<div class="hint">${esc(t("At least 8 characters"))}</div>` : ""}</div>
+          ${tab === "up" ? `<div class="hint">${esc(t("At least 8 characters"))}</div>` : MZ.state.mode === "cloud" ? `<button type="button" class="linkbtn" data-forgot>${esc(t("Forgot your password?"))}</button>` : ""}</div>
         <div class="err" id="acErr" role="alert"></div>
         <button class="btn" type="submit" style="width:100%">${esc(t(tab === "in" ? "Sign in" : "Create account"))}</button>
         ${modeNote()}
       </form>`;
       dlg.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; paint(msg); }));
+      dlg.querySelector("[data-google]")?.addEventListener("click", async e => {
+        const b = e.currentTarget; b.classList.add("busy"); b.disabled = true;
+        try { try { sessionStorage.setItem("mz-after-google", "1"); } catch (er) {} await MZ.google(); }   // the page goes to Google now
+        catch (x) { dlg.querySelector("#acErr").textContent = x.message; b.classList.remove("busy"); b.disabled = false; }
+      });
+      dlg.querySelector("[data-forgot]")?.addEventListener("click", async e => {
+        const err = dlg.querySelector("#acErr"), em = dlg.querySelector("#acE").value;
+        try { await MZ.resetPassword(em); err.textContent = ""; toast(t("We sent a link to {e} to choose a new password.", { e: em.trim() }), "ok"); }
+        catch (x) { err.textContent = x.message; }
+      });
       dlg.querySelector("form").addEventListener("submit", async e => {
         e.preventDefault();
         const err = dlg.querySelector("#acErr"), sub = dlg.querySelector("[type=submit]");
@@ -91,14 +103,64 @@ const Account = (() => {
           ${u.role === "admin" ? `<li><a href="prices.html#admin">${esc(t("Edit prices (admin)"))}</a></li><li><a href="contact.html#inbox">${esc(t("Messages (admin)"))}</a></li>` : ""}
           <li><a href="subscribe.html">${esc(t("Compare plans"))}</a></li>
         </ul>
+        <button class="btn ghost" type="button" data-set style="width:100%;margin-bottom:8px">${esc(t("Account settings"))}</button>
         <button class="btn ghost" type="button" data-out style="width:100%">${esc(t("Sign out"))}</button>
         ${modeNote()}
       </div>`;
+      dlg.querySelector("[data-set]").addEventListener("click", () => settings());
       dlg.querySelector("[data-out]").addEventListener("click", async () => { await MZ.logout(); toast(t("You're signed out")); dlg.close(); });
       dlg.querySelector("[data-trial]")?.addEventListener("click", () => { dlg.close(); trial("plus"); });
       dlg.querySelector("[data-free]")?.addEventListener("click", async () => { await MZ.subscribe("free"); toast(t("You're back on the free plan")); paint(); });
     }
     dlg.querySelector("[data-x]").addEventListener("click", () => dlg.close());
+  }
+
+  /* ---------- account settings: name, password, your data, delete ---------- */
+  function settings() {
+    const u = MZ.state.user; if (!u) return paint();
+    const demoAcct = MZ.isDemo();
+    dlg.innerHTML = `<div class="ac-in ac-set">
+      <button class="sv-x" type="button" data-x aria-label="${esc(t("Close"))}">×</button>
+      <button class="ac-back" type="button" data-back>← ${esc(t("Your account"))}</button>
+      <h2 id="acTitle">${esc(t("Account settings"))}</h2>
+      <form class="ac-sec" data-f="name" novalidate><h3>${esc(t("Your name"))}</h3>
+        <div class="field"><label class="sr" for="stN">${esc(t("Your name"))}</label><input id="stN" autocomplete="name" maxlength="60" value="${esc(u.name)}" required></div>
+        <div class="err" role="alert"></div><button class="btn small" type="submit">${esc(t("Save name"))}</button></form>
+      ${demoAcct ? "" : `<form class="ac-sec" data-f="pw" novalidate><h3>${esc(t("Change password"))}</h3>
+        <input type="email" autocomplete="username" value="${esc(u.email)}" hidden>
+        <div class="field"><label for="stC">${esc(t("Current password"))}</label><input id="stC" type="password" autocomplete="current-password" required></div>
+        <div class="field"><label for="stP">${esc(t("New password"))}</label><input id="stP" type="password" autocomplete="new-password" minlength="8" required><div class="hint">${esc(t("At least 8 characters"))}${MZ.state.mode === "server" ? " · " + esc(t("Your other devices will be signed out.")) : ""}</div></div>
+        <div class="err" role="alert"></div><button class="btn small" type="submit">${esc(t("Change password"))}</button></form>`}
+      <section class="ac-sec"><h3>${esc(t("Your data"))}</h3>
+        <p class="small muted">${esc(t("Download everything Mezanety keeps about you: your account, saved plans, tastes and the list on this device."))}</p>
+        <button class="btn ghost small" type="button" data-export>${esc(t("Download my data"))}</button></section>
+      ${demoAcct ? "" : `<form class="ac-sec danger" data-f="del" novalidate><h3>${esc(t("Delete account"))}</h3>
+        <p class="small">${esc(t("This deletes your account and saved plans for good. It can't be undone."))}</p>
+        <div class="field"><label for="stD">${esc(t("Type your password to confirm"))}</label><input id="stD" type="password" autocomplete="current-password" required></div>
+        <label class="chk"><input type="checkbox" id="stOk" required> ${esc(t("I understand my account can't be brought back"))}</label>
+        <div class="err" role="alert"></div><button class="btn small del" type="submit">${esc(t("Delete my account"))}</button></form>`}
+    </div>`;
+    const run = (form, fn) => form && form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const err = form.querySelector(".err"), b = form.querySelector("[type=submit]");
+      err.textContent = ""; b.disabled = true; b.classList.add("busy");
+      try { await fn(); } catch (x) { err.textContent = x.message; }
+      finally { b.disabled = false; b.classList.remove("busy"); }
+    });
+    run(dlg.querySelector("[data-f=name]"), async () => { await MZ.rename(dlg.querySelector("#stN").value); toast(t("Name saved"), "ok"); });
+    run(dlg.querySelector("[data-f=pw]"), async () => {
+      await MZ.changePassword(dlg.querySelector("#stC").value, dlg.querySelector("#stP").value);
+      dlg.querySelector("#stC").value = dlg.querySelector("#stP").value = ""; toast(t("Password changed"), "ok");
+    });
+    run(dlg.querySelector("[data-f=del]"), async () => {
+      if (!dlg.querySelector("#stOk").checked) throw new Error(t("Tick the box to confirm"));
+      await MZ.deleteAccount(dlg.querySelector("#stD").value);
+      dlg.close(); toast(t("Your account was deleted"));
+    });
+    dlg.querySelector("[data-export]").addEventListener("click", async e => { try { await MZ.exportData(); } catch (x) { toast(x.message, "bad"); } });
+    dlg.querySelector("[data-back]").addEventListener("click", () => paint());
+    dlg.querySelector("[data-x]").addEventListener("click", () => dlg.close());
+    dlg.querySelector("#stN").focus();
   }
 
   function open(msg, startTab) {
@@ -125,5 +187,5 @@ const Account = (() => {
   }
 
   MZ.ready(build);
-  return { open, trial, planName };
+  return { open, trial, planName, settings };
 })();

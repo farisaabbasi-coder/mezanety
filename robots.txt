@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://farisaabbasi-coder.github.io/mezanety/sitemap.xml

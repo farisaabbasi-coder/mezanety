@@ -70,14 +70,24 @@ Object.assign(FR, {
 });
 
 
-Object.assign(AR, {"When the prices were last changed": "آخر مرة الأسعار اتغيّرت", "Where this copy came from": "النسخة دي جاية منين", "How many items": "عدد الأصناف", "The items, each:": "الأصناف، وكل صنف فيه:", "Item id, e.g. rice": "رقم الصنف، زي rice", "Item name": "اسم الصنف", "kg, l, pc…": "كيلو، لتر، حتة…", "Price in EGP": "السعر بالجنيه", "Where the price came from: p, r, w, o, e": "السعر جاي منين: p, r, w, o, e", "Date the price was checked": "تاريخ آخر مراجعة للسعر", "Every change: price, src, at": "كل تغيير: السعر، المصدر، التاريخ", "One row per change": "سطر لكل تغيير", "Source code": "رمز المصدر", "Date": "التاريخ", "Who changed it": "مين غيّره", "Each shop: name and link": "كل محل: الاسم واللينك", "Each item: its price in each shop": "كل صنف: سعره في كل محل", "Mezanety API": "Mezanety API", "Method and path of each endpoint": "الطريقة والمسار لكل endpoint", "true when the API answers": "true لما الـ API يرد", "API version": "نسخة الـ API", "Server time": "وقت السيرفر", "The new price in EGP (sent)": "السعر الجديد بالجنيه (بيتبعت)", "The source code (sent)": "رمز المصدر (بيتبعت)"});
-Object.assign(FR, {"When the prices were last changed": "Dernière modification des prix", "Where this copy came from": "Origine de cette copie", "How many items": "Nombre d'articles", "The items, each:": "Les articles, chacun :", "Item id, e.g. rice": "Id de l'article, ex. rice", "Item name": "Nom de l'article", "kg, l, pc…": "kg, l, pièce…", "Price in EGP": "Prix en EGP", "Where the price came from: p, r, w, o, e": "Origine du prix : p, r, w, o, e", "Date the price was checked": "Date de vérification du prix", "Every change: price, src, at": "Chaque changement : prix, source, date", "One row per change": "Une ligne par changement", "Source code": "Code de la source", "Date": "Date", "Who changed it": "Auteur du changement", "Each shop: name and link": "Chaque magasin : nom et lien", "Each item: its price in each shop": "Chaque article : son prix dans chaque magasin", "Mezanety API": "Mezanety API", "Method and path of each endpoint": "Méthode et chemin de chaque endpoint", "true when the API answers": "true quand l'API répond", "API version": "Version de l'API", "Server time": "Heure du serveur", "The new price in EGP (sent)": "Le nouveau prix en EGP (envoyé)", "The source code (sent)": "Le code de la source (envoyé)"});
+Object.assign(AR, {"When the prices were last changed": "آخر مرة الأسعار اتغيّرت", "Where this copy came from": "النسخة دي جاية منين", "How many items": "عدد الأصناف", "The items, each:": "الأصناف، وكل صنف فيه:", "Item id, e.g. rice": "رقم الصنف، زي rice", "Item name": "اسم الصنف", "kg, l, pc…": "كيلو، لتر، حتة…", "Price in EGP": "السعر بالجنيه", "Where the price came from: p, r, s, w, o, e": "السعر جاي منين: p, r, s, w, o, e", "Date the price was checked": "تاريخ آخر مراجعة للسعر", "Every change: price, src, at": "كل تغيير: السعر، المصدر، التاريخ", "One row per change": "سطر لكل تغيير", "Source code": "رمز المصدر", "Date": "التاريخ", "Who changed it": "مين غيّره", "Each shop: name and link": "كل محل: الاسم واللينك", "Each item: its price in each shop": "كل صنف: سعره في كل محل", "Mezanety API": "Mezanety API", "Method and path of each endpoint": "الطريقة والمسار لكل endpoint", "true when the API answers": "true لما الـ API يرد", "API version": "نسخة الـ API", "Server time": "وقت السيرفر", "The new price in EGP (sent)": "السعر الجديد بالجنيه (بيتبعت)", "The source code (sent)": "رمز المصدر (بيتبعت)"});
+Object.assign(FR, {"When the prices were last changed": "Dernière modification des prix", "Where this copy came from": "Origine de cette copie", "How many items": "Nombre d'articles", "The items, each:": "Les articles, chacun :", "Item id, e.g. rice": "Id de l'article, ex. rice", "Item name": "Nom de l'article", "kg, l, pc…": "kg, l, pièce…", "Price in EGP": "Prix en EGP", "Where the price came from: p, r, s, w, o, e": "Origine du prix : p, r, s, w, o, e", "Date the price was checked": "Date de vérification du prix", "Every change: price, src, at": "Chaque changement : prix, source, date", "One row per change": "Une ligne par changement", "Source code": "Code de la source", "Date": "Date", "Who changed it": "Auteur du changement", "Each shop: name and link": "Chaque magasin : nom et lien", "Each item: its price in each shop": "Chaque article : son prix dans chaque magasin", "Mezanety API": "Mezanety API", "Method and path of each endpoint": "Méthode et chemin de chaque endpoint", "true when the API answers": "true quand l'API répond", "API version": "Version de l'API", "Server time": "Heure du serveur", "The new price in EGP (sent)": "Le nouveau prix en EGP (envoyé)", "The source code (sent)": "Le code de la source (envoyé)"});
 const ApiStudio = (() => {
   const $ = id => document.getElementById(id);
-  const live = () => MZ.state.mode === "server";
-  const BASE = () => live() ? location.origin : "http://localhost:3000";
+  const cloud = () => MZ.state.mode === "cloud";
+  const live = () => MZ.state.mode === "server" || cloud();
+  const BASE = () => cloud() ? MZ.cloudInfo().url : live() ? location.origin : "http://localhost:3000";
+  /* cloud mode: the same requests, sent to the public Supabase API (the anon key is public; the database rules decide) */
+  function rest(r){
+    const u = new URL(r.path, "http://x"), p = u.pathname, q = u.searchParams, parts = p.split("/").filter(Boolean);
+    if (p === "/api/prices") { const o = new URLSearchParams({select: "id,name,ar,cat,unit,price,src,d,note,updated_at", order: "id"});
+      if (q.get("cat")) o.set("cat", "eq." + q.get("cat")); if (q.get("q")) o.set("name", "ilike.*" + q.get("q") + "*"); return {path: "/rest/v1/prices?" + o}; }
+    if (parts[1] === "prices" && parts[3] === "history") return {path: `/rest/v1/price_history?item_id=eq.${encodeURIComponent(parts[2])}&select=price,src,changed_at&order=changed_at`};
+    if (parts[1] === "prices" && parts.length === 3) return {path: `/rest/v1/prices?id=eq.${encodeURIComponent(parts[2])}&select=*`, one: true};
+    return null;
+  }
   const CATS = ["Protein", "Grains & legumes", "Dairy", "Vegetables", "Fruit", "Pantry"];
-  const SRCS = [["p", "Price portal"], ["r", "Shop average"], ["w", "Market + markup"], ["o", "Official price"], ["e", "Estimate"]];
+  const SRCS = [["p", "Price portal"], ["r", "Shop average"], ["s", "Shop website"], ["w", "Market + markup"], ["o", "Official price"], ["e", "Estimate"]];
   const EP = [
     {g: "Prices", m: "GET", path: "/api/prices", doc: "All prices, with optional filters", params: ["cat", "q"]},
     {g: "Prices", m: "GET", path: "/api/prices/:id", doc: "One item", params: ["id"]},
@@ -87,7 +97,7 @@ const ApiStudio = (() => {
     {g: "Info", m: "GET", path: "/api/health", doc: "Is the API up?", params: []},
     {g: "Admin", m: "PUT", path: "/api/prices/:id", doc: "Change a price (admin only)", params: ["id", "price", "src"]}
   ];
-  const ITEMF = [["id","string","Item id, e.g. rice"],["name","string","Item name"],["cat","string","Category"],["unit","string","kg, l, pc…"],["price","number","Price in EGP"],["src","string","Where the price came from: p, r, w, o, e"],["d","string","Date the price was checked"]];
+  const ITEMF = [["id","string","Item id, e.g. rice"],["name","string","Item name"],["cat","string","Category"],["unit","string","kg, l, pc…"],["price","number","Price in EGP"],["src","string","Where the price came from: p, r, s, w, o, e"],["d","string","Date the price was checked"]];
   const SCHEMA = [
     [["updated","string","When the prices were last changed"],["source","string","Where this copy came from"],["count","number","How many items"],["items[]","array","The items, each:"],...ITEMF.map(f => ["  " + f[0], f[1], f[2]])],
     [...ITEMF, ["history[]","array","Every change: price, src, at"]],
@@ -146,7 +156,16 @@ const ApiStudio = (() => {
     const r = request(), btn = $("asSend"), out = $("asOut"); btn.classList.add("busy"); btn.lastChild.textContent = t("Sending…"); out.classList.add("loading");
     const t0 = performance.now(); let status, body, text;
     try {
-      if (live()) {
+      const rr = cloud() && r.m === "GET" ? rest(r) : null;
+      if (cloud() && r.m === "PUT") {
+        try { body = await MZ.updatePrice(decodeURIComponent(r.path.split("/")[3]), r.body.price); status = 200; } catch (e) { status = 403; body = {error: e.message}; }
+        text = JSON.stringify(body);
+      } else if (rr) {
+        const c = MZ.cloudInfo(), res = await fetch(c.url + rr.path, {headers: {apikey: c.key, Authorization: "Bearer " + c.key, ...(rr.one ? {Accept: "application/vnd.pgrst.object+json"} : {})}, cache: "no-store"});
+        status = res.status; text = await res.text(); try { body = JSON.parse(text); } catch (e) { body = text; }
+      } else if (cloud()) {
+        [status, body] = await local(r); text = JSON.stringify(body);
+      } else if (live()) {
         const res = await fetch(r.path, {method: r.m, credentials: "same-origin", headers: r.body ? {"Content-Type": "application/json"} : {}, body: r.body ? JSON.stringify(r.body) : undefined, cache: "no-store"});
         status = res.status; text = await res.text(); try { body = JSON.parse(text); } catch (e) { body = text; }
       } else {
@@ -164,7 +183,11 @@ const ApiStudio = (() => {
 
   /* ---------- code snippets ---------- */
   function code(){
-    const r = request(), url = BASE() + r.path, b = r.body ? JSON.stringify(r.body) : "";
+    const r0 = request(), rr = cloud() && r0.m === "GET" ? rest(r0) : null, r = rr ? {...r0, path: rr.path} : r0, url = BASE() + r.path, b = r.body ? JSON.stringify(r.body) : "";
+    if (rr) { const k = MZ.cloudInfo().key;
+      if (st.lang === "curl") return `curl -s "${url}" \\\n  -H "apikey: ${k}"`;
+      if (st.lang === "js") return `const res = await fetch("${url}", {\n  headers: { apikey: "${k}" }\n});\nconsole.log(await res.json());`;
+      return `import requests\n\nr = requests.get("${url}",\n    headers={"apikey": "${k}"})\nprint(r.status_code)\nprint(r.json())`; }
     if (st.lang === "curl") return r.m === "GET" ? `curl -s "${url}"` :
       `curl -X ${r.m} "${url}" \\\n  -H "Content-Type: application/json" \\\n  -b "mz_session=YOUR_SESSION" \\\n  -d '${b}'`;
     if (st.lang === "js") return r.m === "GET" ? `const res = await fetch("${url}");\nconst data = await res.json();\nconsole.log(data);` :

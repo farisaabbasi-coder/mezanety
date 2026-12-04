@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T13:07:41.647Z",
+ "updated": "2026-12-04T15:13:57.344Z",
  "source": "saved copy",
  "items": [
   {
@@ -11,7 +11,7 @@
    "src": "p",
    "d": "19 Nov",
    "note": "Carton of 30 ≈ 115 EGP",
-   "updatedAt": "2026-12-04T13:07:41.617Z"
+   "updatedAt": "2026-12-04T15:13:57.319Z"
   },
   {
    "id": "chicken",
@@ -22,7 +22,7 @@
    "src": "r",
    "d": "4 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.624Z"
+   "updatedAt": "2026-12-04T15:13:57.322Z"
   },
   {
    "id": "beef",
@@ -33,7 +33,7 @@
    "src": "r",
    "d": "2 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.625Z"
+   "updatedAt": "2026-12-04T15:13:57.322Z"
   },
   {
    "id": "chickbreast",
@@ -44,7 +44,7 @@
    "src": "r",
    "d": "3 Dec",
    "note": "Boneless fillet; 158–220 EGP depending on the shop",
-   "updatedAt": "2026-12-04T13:07:41.625Z"
+   "updatedAt": "2026-12-04T15:13:57.322Z"
   },
   {
    "id": "tilapia",
@@ -55,7 +55,7 @@
    "src": "r",
    "d": "29 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.626Z"
+   "updatedAt": "2026-12-04T15:13:57.323Z"
   },
   {
    "id": "liver",
@@ -66,7 +66,7 @@
    "src": "r",
    "d": "4 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.627Z"
+   "updatedAt": "2026-12-04T15:13:57.323Z"
   },
   {
    "id": "sardines",
@@ -77,18 +77,29 @@
    "src": "w",
    "d": "8 Nov",
    "note": "Fresh; frozen is 25–45 EGP wholesale",
-   "updatedAt": "2026-12-04T13:07:41.627Z"
+   "updatedAt": "2026-12-04T15:13:57.324Z"
   },
   {
    "id": "tuna",
-   "name": "Canned tuna",
+   "name": "Tuna, shredded (140 g can)",
    "cat": "Protein",
    "unit": "pc",
-   "price": 45,
-   "src": "e",
-   "d": "Nov 2026",
-   "note": "",
-   "updatedAt": "2026-12-04T13:07:41.628Z"
+   "price": 35,
+   "src": "s",
+   "d": "4 Dec",
+   "note": "Dolphin or Mario shredded; 32–37 EGP at Carrefour. Used when you choose “Save”",
+   "updatedAt": "2026-12-04T15:13:57.324Z"
+  },
+  {
+   "id": "tunasolid",
+   "name": "Tuna, solid piece (185 g can)",
+   "cat": "Protein",
+   "unit": "pc",
+   "price": 72.5,
+   "src": "s",
+   "d": "4 Dec",
+   "note": "Sunshine solid tuna 72.50 EGP at Carrefour (Tunato and Dolphin solid 71–94). Used when you choose “Best food”",
+   "updatedAt": "2026-12-04T15:13:57.324Z"
   },
   {
    "id": "ful",
@@ -99,7 +110,7 @@
    "src": "p",
    "d": "9 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.628Z"
+   "updatedAt": "2026-12-04T15:13:57.325Z"
   },
   {
    "id": "lentils",
@@ -110,18 +121,18 @@
    "src": "p",
    "d": "9 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.629Z"
+   "updatedAt": "2026-12-04T15:13:57.325Z"
   },
   {
    "id": "chickpeas",
    "name": "Chickpeas",
    "cat": "Grains & legumes",
    "unit": "kg",
-   "price": 70,
-   "src": "e",
-   "d": "Nov 2026",
-   "note": "",
-   "updatedAt": "2026-12-04T13:07:41.629Z"
+   "price": 60,
+   "src": "r",
+   "d": "6 Nov",
+   "note": "50–70 EGP a kilo (Kafr El Sheikh supply directorate)",
+   "updatedAt": "2026-12-04T15:13:57.326Z"
   },
   {
    "id": "rice",
@@ -132,7 +143,7 @@
    "src": "p",
    "d": "14 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.630Z"
+   "updatedAt": "2026-12-04T15:13:57.326Z"
   },
   {
    "id": "pasta",
@@ -143,7 +154,7 @@
    "src": "p",
    "d": "9 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.630Z"
+   "updatedAt": "2026-12-04T15:13:57.326Z"
   },
   {
    "id": "flour",
@@ -154,18 +165,18 @@
    "src": "p",
    "d": "13 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.631Z"
+   "updatedAt": "2026-12-04T15:13:57.327Z"
   },
   {
    "id": "semolina",
    "name": "Semolina",
    "cat": "Grains & legumes",
    "unit": "kg",
-   "price": 35,
-   "src": "e",
-   "d": "Nov 2026",
-   "note": "",
-   "updatedAt": "2026-12-04T13:07:41.631Z"
+   "price": 37,
+   "src": "s",
+   "d": "4 Dec",
+   "note": "Lamatna, 1 kg bag at Carrefour",
+   "updatedAt": "2026-12-04T15:13:57.327Z"
   },
   {
    "id": "bread",
@@ -176,7 +187,7 @@
    "src": "o",
    "d": "Aug 2026",
    "note": "Official max for an 80 g loaf",
-   "updatedAt": "2026-12-04T13:07:41.632Z"
+   "updatedAt": "2026-12-04T15:13:57.328Z"
   },
   {
    "id": "milk",
@@ -187,7 +198,7 @@
    "src": "p",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.632Z"
+   "updatedAt": "2026-12-04T15:13:57.328Z"
   },
   {
    "id": "cheese",
@@ -198,18 +209,18 @@
    "src": "p",
    "d": "Sep 2026",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.633Z"
+   "updatedAt": "2026-12-04T15:13:57.328Z"
   },
   {
    "id": "yogurt",
    "name": "Yogurt cup",
    "cat": "Dairy",
    "unit": "pc",
-   "price": 12,
-   "src": "e",
-   "d": "Nov 2026",
-   "note": "",
-   "updatedAt": "2026-12-04T13:07:41.634Z"
+   "price": 8.5,
+   "src": "s",
+   "d": "4 Dec",
+   "note": "Juhayna 105 g; 12 cups for 102 EGP at Carrefour",
+   "updatedAt": "2026-12-04T15:13:57.329Z"
   },
   {
    "id": "tomatoes",
@@ -220,7 +231,7 @@
    "src": "r",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.634Z"
+   "updatedAt": "2026-12-04T15:13:57.329Z"
   },
   {
    "id": "potatoes",
@@ -231,7 +242,7 @@
    "src": "r",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.635Z"
+   "updatedAt": "2026-12-04T15:13:57.330Z"
   },
   {
    "id": "onions",
@@ -242,7 +253,7 @@
    "src": "r",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.635Z"
+   "updatedAt": "2026-12-04T15:13:57.330Z"
   },
   {
    "id": "garlic",
@@ -253,7 +264,7 @@
    "src": "w",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.636Z"
+   "updatedAt": "2026-12-04T15:13:57.330Z"
   },
   {
    "id": "zucchini",
@@ -264,7 +275,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.636Z"
+   "updatedAt": "2026-12-04T15:13:57.331Z"
   },
   {
    "id": "cucumber",
@@ -275,7 +286,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.637Z"
+   "updatedAt": "2026-12-04T15:13:57.331Z"
   },
   {
    "id": "peppers",
@@ -286,7 +297,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.637Z"
+   "updatedAt": "2026-12-04T15:13:57.332Z"
   },
   {
    "id": "eggplant",
@@ -297,7 +308,7 @@
    "src": "w",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.638Z"
+   "updatedAt": "2026-12-04T15:13:57.332Z"
   },
   {
    "id": "molokhia",
@@ -308,7 +319,7 @@
    "src": "w",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.638Z"
+   "updatedAt": "2026-12-04T15:13:57.333Z"
   },
   {
    "id": "carrots",
@@ -319,7 +330,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.638Z"
+   "updatedAt": "2026-12-04T15:13:57.333Z"
   },
   {
    "id": "peas",
@@ -330,7 +341,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.639Z"
+   "updatedAt": "2026-12-04T15:13:57.333Z"
   },
   {
    "id": "okra",
@@ -341,7 +352,7 @@
    "src": "w",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.639Z"
+   "updatedAt": "2026-12-04T15:13:57.334Z"
   },
   {
    "id": "greenbeans",
@@ -352,7 +363,7 @@
    "src": "w",
    "d": "19 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.640Z"
+   "updatedAt": "2026-12-04T15:13:57.334Z"
   },
   {
    "id": "spinach",
@@ -363,18 +374,18 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.640Z"
+   "updatedAt": "2026-12-04T15:13:57.335Z"
   },
   {
    "id": "cabbage",
    "name": "Cabbage",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 15,
-   "src": "e",
-   "d": "11 Nov",
-   "note": "Based on Obour: about 20 EGP a head",
-   "updatedAt": "2026-12-04T13:07:41.641Z"
+   "price": 7,
+   "src": "w",
+   "d": "3 Dec",
+   "note": "Obour: 4–6 EGP for a 3 kg head, plus the shop's markup",
+   "updatedAt": "2026-12-04T15:13:57.335Z"
   },
   {
    "id": "cauliflower",
@@ -385,7 +396,7 @@
    "src": "w",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.641Z"
+   "updatedAt": "2026-12-04T15:13:57.336Z"
   },
   {
    "id": "taro",
@@ -396,7 +407,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.642Z"
+   "updatedAt": "2026-12-04T15:13:57.336Z"
   },
   {
    "id": "sweetpot",
@@ -407,7 +418,7 @@
    "src": "r",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.642Z"
+   "updatedAt": "2026-12-04T15:13:57.337Z"
   },
   {
    "id": "lemons",
@@ -418,7 +429,7 @@
    "src": "w",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.643Z"
+   "updatedAt": "2026-12-04T15:13:57.337Z"
   },
   {
    "id": "bananas",
@@ -429,7 +440,7 @@
    "src": "w",
    "d": "11 Nov",
    "note": "Local bananas",
-   "updatedAt": "2026-12-04T13:07:41.643Z"
+   "updatedAt": "2026-12-04T15:13:57.338Z"
   },
   {
    "id": "oranges",
@@ -440,7 +451,7 @@
    "src": "w",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.643Z"
+   "updatedAt": "2026-12-04T15:13:57.338Z"
   },
   {
    "id": "guava",
@@ -451,7 +462,7 @@
    "src": "w",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.644Z"
+   "updatedAt": "2026-12-04T15:13:57.339Z"
   },
   {
    "id": "dates",
@@ -462,7 +473,7 @@
    "src": "w",
    "d": "11 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.644Z"
+   "updatedAt": "2026-12-04T15:13:57.339Z"
   },
   {
    "id": "oil",
@@ -473,7 +484,7 @@
    "src": "p",
    "d": "9 Nov",
    "note": "Sunflower oil",
-   "updatedAt": "2026-12-04T13:07:41.644Z"
+   "updatedAt": "2026-12-04T15:13:57.340Z"
   },
   {
    "id": "sugar",
@@ -484,7 +495,7 @@
    "src": "p",
    "d": "16 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.645Z"
+   "updatedAt": "2026-12-04T15:13:57.341Z"
   },
   {
    "id": "tea",
@@ -495,40 +506,40 @@
    "src": "p",
    "d": "16 Nov",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.645Z"
+   "updatedAt": "2026-12-04T15:13:57.342Z"
   },
   {
    "id": "tahini",
    "name": "Tahini",
    "cat": "Pantry",
    "unit": "kg",
-   "price": 150,
-   "src": "e",
-   "d": "Nov 2026",
-   "note": "",
-   "updatedAt": "2026-12-04T13:07:41.646Z"
+   "price": 250,
+   "src": "s",
+   "d": "4 Dec",
+   "note": "El Bawadi 480 g ≈ 120 EGP at Carrefour",
+   "updatedAt": "2026-12-04T15:13:57.342Z"
   },
   {
    "id": "halawa",
    "name": "Halawa",
    "cat": "Pantry",
    "unit": "kg",
-   "price": 120,
-   "src": "e",
-   "d": "Nov 2026",
-   "note": "",
-   "updatedAt": "2026-12-04T13:07:41.646Z"
+   "price": 185,
+   "src": "s",
+   "d": "4 Dec",
+   "note": "El Bawadi 760 g family pack = 140 EGP (Osman Market)",
+   "updatedAt": "2026-12-04T15:13:57.343Z"
   },
   {
    "id": "molasses",
    "name": "Black molasses",
    "cat": "Pantry",
    "unit": "kg",
-   "price": 60,
-   "src": "e",
-   "d": "Nov 2026",
-   "note": "",
-   "updatedAt": "2026-12-04T13:07:41.647Z"
+   "price": 73.5,
+   "src": "s",
+   "d": "4 Dec",
+   "note": "El Bawadi 680 g = 50 EGP at Carrefour",
+   "updatedAt": "2026-12-04T15:13:57.344Z"
   },
   {
    "id": "nuts",
@@ -539,7 +550,7 @@
    "src": "e",
    "d": "Nov 2026",
    "note": "",
-   "updatedAt": "2026-12-04T13:07:41.647Z"
+   "updatedAt": "2026-12-04T15:13:57.344Z"
   }
  ],
  "stores": [
@@ -841,6 +852,7 @@
  "sources": {
   "p": "Average from the Cabinet's IDSC price portal",
   "r": "Average shop price reported in the news",
+  "s": "Price on a supermarket's own website (Carrefour Egypt or Osman Market) on the date shown",
   "w": "Obour wholesale market mid-price plus a typical 3–7 EGP shop markup",
   "o": "Official maximum price set by the Ministry of Supply",
   "e": "Our estimate, not checked against a report"

@@ -3,7 +3,13 @@
    - Text on the page is matched against AR or FR (English text -> that language) and swapped.
    - Elements marked data-tr are matched as a whole (text with links or bold inside).
    - t("English {x}", {x}) translates sentences that are built in code. */
-const LANG = (() => { try { const l = localStorage.getItem("mezanety-lang"); return l === "ar" || l === "fr" ? l : "en"; } catch (e) { return "en"; } })();
+// the language: from the address (?mzl=ar, carried between pages for previews that keep nothing), else what was saved
+const LANG = (() => { let l = null;
+  try { l = new URLSearchParams(location.search).get("mzl"); } catch (e) {}
+  if (!l) try { l = localStorage.getItem("mezanety-lang"); } catch (e) {}
+  if (!l) try { l = sessionStorage.getItem("mezanety-lang"); } catch (e) {}
+  if (!l) { const m = /(?:^|;)mz-lang=(en|ar|fr)/.exec(window.name || ""); if (m) l = m[1]; }
+  return l === "ar" || l === "fr" ? l : "en"; })();
 document.documentElement.lang = LANG === "ar" ? "ar-EG" : LANG;
 document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
 
@@ -85,10 +91,12 @@ document.addEventListener("DOMContentLoaded", () => {
   btn.addEventListener("click", () => menu.hidden ? open() : close());
   items.forEach(b => b.addEventListener("click", () => {
     if (b.dataset.lang === LANG) return close(true);
-    try { localStorage.setItem("mezanety-lang", b.dataset.lang); } catch (e) {}
+    if (window.MZLang) MZLang.set(b.dataset.lang); else try { localStorage.setItem("mezanety-lang", b.dataset.lang); } catch (e) {}
     close();
-    // the logo covers the page, then the page comes back in the new language
-    (typeof Splash !== "undefined" ? Splash.cover() : Promise.resolve()).then(() => location.reload());
+    // the logo covers the page, then the page comes back in the new language (the address carries it too, see splash.js)
+    const u = new URL(location.href); u.searchParams.set("mzl", b.dataset.lang);
+    const th = document.documentElement.dataset.theme; if (th) u.searchParams.set("mzt", th);
+    (typeof Splash !== "undefined" ? Splash.cover() : Promise.resolve()).then(() => location.replace(u.href));
   }));
   menu.addEventListener("keydown", e => {
     const k = items.indexOf(document.activeElement);

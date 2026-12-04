@@ -1,125 +1,146 @@
 # Mezanety (ميزانيتي)
 
-Plan a week of Egyptian family meals and a shopping list that fits your budget, using real market prices.
-English, Egyptian Arabic and French.
+Plan a week of Egyptian family meals and a shopping list that fits your budget, using real, sourced market prices.
+English, Egyptian Arabic and French. Works on phones first.
 
-**Live site (no server, demo mode):** https://farisaabbasi-coder.github.io/mezanety/
+- **Static demo (GitHub Pages):** https://farisaabbasi-coder.github.io/mezanety/
+  The planner, recipes, prices and shopping list all work. Accounts and saved plans are kept **in that browser only**,
+  prices come from the saved copy (`data/prices.json`), and the AI helper is the built-in one. GitHub Pages cannot run the
+  Node.js server.
+- **Full version (Node.js server):** accounts in a SQLite database, saved plans on every device, the Prices API with
+  admin price editing, server-side plan limits, and (optionally) the Claude-powered AI helper.
 
-## What's new in v5 (app-style design)
-- Phones get a bottom tab bar: Home, Plan, + (new plan), List (shopping list) and Recipes. The page menu, language menu, sign-in and food survey open as sheets from the bottom.
-- Home shows **Your plan** once you've made one: money left (ring), tonight's dinner, the staple whose price moved most this month, today's meals and shopping-list progress.
-- Shopping list: tick items as you shop; the ticks are saved in the browser and show on the home page.
-- Light / dark switch in the top bar (remembered in the browser).
-- Rounder, card-based (bento) layout. New file: `app.js`.
+## What's in V6
 
-- **Subscription switched off for now:** `FREE_FOR_ALL = true` at the top of `api.js` gives everyone every feature and hides the plans (the server does the same unless started with `OPEN_ACCESS=0`). Set it to `false` to bring Free / Plus / Family back.
-- **Owner mode** (when the subscription is on): open the site once with `?me=faris` (e.g. `https://farisaabbasi-coder.github.io/mezanety/?me=faris`) and that browser gets every feature, with no subscription badges or locks. `?me=off` turns it off. Everyone else still sees Free / Plus / Family.
+- **Budget you can trust.** The planner never hands over an over-budget plan without trying first: it drops snacks, then
+  swaps the meal that saves the most for a cheaper dish, until the *shop total* fits. If even the cheapest plan can't fit,
+  it says so and offers the lowest working budget, fewer days, or undoing your own swaps.
+- **Shopping list for the shop:** grouped by category, tick boxes, progress, still-to-buy, list total and budget left;
+  change amounts (+/−), mark "I have it", add your own items, share (phone share sheet or WhatsApp), copy, print, and a
+  big-text **shopping mode**. Recipes can add their ingredients to the list; the same ingredient is merged, never listed twice.
+- **Recipes:** favourites, difficulty (from cooking time and steps), servings, cost per serving, allergens, vegetarian label,
+  "Add to shopping list".
+- **Security:** no default admin password, hashed sessions, CSRF checks, rate limits, safe file serving, security headers
+  (see "Security" below).
+- **Tests:** `npm test` (25 tests: calculations and server security).
+- **Design:** brand palette (orange `#D93D22`, deep green `#14231B`, green `#1F6E45`, white), flat buttons, lighter
+  shadows, one set of tokens. Quick search (Ctrl+K), dark mode, page transitions.
+- **SEO:** canonical links, Open Graph and Twitter cards, `sitemap.xml`, `robots.txt`.
 
-## What makes it dynamic
+## Run it (VS Code or any terminal)
 
-- **Node.js server + database** (`server.js`): accounts, saved meal plans, subscriptions, contact messages and the waiting list are stored in a SQLite database (`mezanety.db`).
-- **Prices API**: every price on the site comes from `/api/prices`. An admin can change a price on the Prices page, and every open page updates within 20 seconds.
-- **Pages build themselves from data**: the planner, recipes, prices, charts and shop comparison are all drawn by JavaScript from the API.
-- **Interactive**: sign-in window, saved plans, free trial that unlocks Plus features straight away, live price checks, an API explorer, toasts and animated numbers.
-
-## Run it in VS Code
-
-1. Install **Node.js 22.13 or newer** (Node 24 LTS is best) from https://nodejs.org
-2. Open this folder in VS Code.
-3. Open the terminal (**Terminal → New Terminal**) and run:
+1. Install **Node.js 22.13 or newer** (Node 24 LTS recommended) from https://nodejs.org
+2. In this folder run:
 
    ```
    node server.js
    ```
 
-   (or `npm start`). Nothing needs to be installed: the server uses only what comes with Node.
-4. Open **http://localhost:3000**
+   Nothing to install: the server only uses what comes with Node (built-in SQLite).
+3. Open http://localhost:3000
 
-**Admin account** (to edit prices and read messages):
-`admin@mezanety.example` / `mezanety-admin`.
-To use a different password, start the server with `ADMIN_PASSWORD=yourpassword node server.js`.
+**Admin account.** There is no built-in password. On the first run the server creates `admin@mezanety.example` with a
+random password and writes it to `admin-password.txt` (never served to the browser, ignored by git). Note it, then delete
+the file. To choose your own, or to reset a lost one, start with `ADMIN_PASSWORD`:
 
-To start again with an empty database, stop the server and delete `mezanety.db`.
+```
+# Windows PowerShell
+$env:ADMIN_PASSWORD="a-long-password-here"; node server.js
+# Mac / Linux
+ADMIN_PASSWORD=a-long-password-here node server.js
+```
 
-## AI kitchen helper (Family plan)
+To start with an empty database, stop the server and delete `mezanety.db`.
 
-A chat button on every page. Family members can ask things like *"What can I cook with 3 eggs, rice and 100 EGP?"*,
-*"How do I make koshary?"*, *"What's the price of chicken?"* or *"What can I use instead of beef?"*, in English, Arabic or French.
+## Settings (environment variables)
 
-- **Built-in helper (default):** answers from Mezanety's own 43 recipes and live prices (`helper.js`). Works everywhere, even on GitHub Pages.
-- **Real AI (optional):** start the server with an Anthropic API key and the same chat uses Claude, which is given Mezanety's recipes and prices:
+| Variable | What it does | Default |
+|---|---|---|
+| `PORT` | Port to listen on | `3000` |
+| `NODE_ENV` | `production` turns on Secure cookies, turns off demo links, and requires `ADMIN_PASSWORD` | development |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | The admin account. Password 12+ characters in production | random in development |
+| `SITE_ORIGIN` | Public address, e.g. `https://mezanety.com` (accepted as the origin of form posts) | none |
+| `TRUST_PROXY` | `1` behind a proxy that sets `X-Forwarded-For/-Proto` (Render, Railway, nginx) | off |
+| `DB_FILE` | Where the database lives | `mezanety.db` |
+| `OPEN_ACCESS` | `0` brings back the Free / Plus / Family limits (enforced on the server) | open (everything free) |
+| `DEMO_LINKS` | `1` allows `?demo=plus` / `?demo=family` sign-ins | on in development, off in production |
+| `ANTHROPIC_API_KEY` | Turns on the Claude-powered helper. The key stays on the server | built-in helper |
+| `ANTHROPIC_MODEL` | Model for the helper | `claude-haiku-5-5` |
+| `AI_MAX_PER_HOUR` | Cap on AI questions per hour for everyone together | `300` |
 
-  ```
-  # Windows PowerShell (VS Code terminal)
-  $env:ANTHROPIC_API_KEY="your-key-here"; node server.js
-  # Mac / Linux
-  ANTHROPIC_API_KEY=your-key-here node server.js
-  ```
+See **DEPLOY.md** for putting it online.
 
-  The key stays on the server and is never sent to the browser. If the AI can't answer, the built-in helper answers instead.
+## Security
+
+- Passwords: scrypt with a random salt per user; 8–200 characters.
+- Sessions: random 256-bit token in an HttpOnly, SameSite=Lax cookie (Secure in production); only a SHA-256 hash is stored.
+- CSRF: every write must be JSON and, when the browser sends an Origin, from this site.
+- Permissions are checked on the server for every request: plans belong to their owner (others get 404), only the admin can
+  change prices or read messages, plan limits and the AI helper are enforced on the server.
+- Rate limits: sign-in (10 per 15 min per email, 30 per address), sign-up, contact/waitlist forms, AI helper (per person
+  and a global hourly cap).
+- SQL: every query uses bound parameters.
+- Output: everything user-written is escaped before it is shown; the AI's answer is escaped and only recipe/planner links
+  are turned back into links.
+- Files: only the website's own files are served (allow list of file types; no dotfiles, server code, database, docs or tests).
+  Security headers on every page: CSP, nosniff, frame-ancestors, referrer policy.
+- CORS: only the public price endpoints can be read by other websites, and never with cookies.
+- Errors: answers are generic; details stay in the server log.
+
+Limits that come from being a static site: the recipes and the planner's maths run in the browser, so on GitHub Pages the
+Free/Plus differences can't be enforced (everything is free there for now anyway). With the server, saving, plan length,
+the AI helper and price editing are enforced on the server.
+
+## Prices: where they come from
+
+Every price says where it came from: the Cabinet's IDSC price portal, shop averages reported in the news, prices on a supermarket's own website (Carrefour Egypt, Osman Market), the Obour
+wholesale market plus a typical markup, official prices, or our **estimate** (clearly labelled). Shop comparisons only use
+prices seen on Talabat Mart and Carrefour's own websites. Nothing is made up; when we don't have a price, it isn't shown.
+The Prices page lists every source with its date.
 
 ## Prices API
 
-| Request | What it gives |
-|---|---|
-| `GET /api/prices` | All 49 prices. Filter with `?cat=Vegetables` or `?q=tomato` |
-| `GET /api/prices/:id` | One item with its price history, e.g. `/api/prices/rice` |
-| `GET /api/prices/:id/history` | How one price changed over time |
-| `PUT /api/prices/:id` | Change a price (admin only), body `{"price": 36.5}` |
-| `GET /api/stores` | Talabat Mart and Carrefour prices |
-| `GET /api` | The list of all endpoints |
+```
+GET  /api/prices                 all prices (?cat=Vegetables, ?q=tomato)
+GET  /api/prices/:id             one item with its change history
+GET  /api/prices/:id/history     how one price changed
+PUT  /api/prices/:id             change a price (admin) {price, src}
+GET  /api/stores                 Talabat Mart and Carrefour prices
+```
 
-Other endpoints: `POST /api/helper` (AI kitchen helper, Family), `POST /api/signup`, `/api/login`, `/api/logout`, `GET /api/me`,
-`GET/POST /api/plans`, `DELETE /api/plans/:id`, `POST /api/subscribe`, `/api/waitlist`, `/api/contact`.
+The private **API Studio** on the Prices page (a request builder with code samples, JSON/table/chart views) only appears
+for the owner (open the site once with `?me=faris`; `?me=off` hides it) or a signed-in admin. The prices themselves are
+public on purpose: the site needs them.
 
-## Plans
+## Tests
 
-| | Free | Plus (199 EGP/month) | Family (499 EGP/month) |
-|---|---|---|---|
-| New meal plans | 1 a week | Unlimited | Unlimited |
-| Longest meal plan | 3 days | 30 days | 30 days |
-| Recipes | 10 | All 43 | All 43 |
-| Saved plans | 1 | Unlimited | Unlimited |
-| Price history and shop comparison | – | ✓ | ✓ |
-| Diet section | – | ✓ | ✓ |
-| Talabat Mart one-tap order, AI kitchen helper | – | – | ✓ |
+```
+npm test
+```
 
-Payments are not open. Every paid plan starts as a 14-day free trial; the server enforces the limits.
-
-## Demo links (to show each plan)
-
-| Link | Opens the site as |
-|---|---|
-| `…/mezanety/` | Free (what everyone sees) |
-| `…/mezanety/?demo=family` | **Family demo**: everything unlocked, including the AI kitchen helper |
-| `…/mezanety/?demo=plus` | Plus demo |
-| `…/mezanety/?demo=free` | Leaves the demo |
-
-A gold bar shows while you're in a demo, with a "Leave demo" button. On the server, demo links sign in to ready-made demo accounts; turn them off with `DEMO_LINKS=0 node server.js`.
-
-## Without the server
-
-GitHub Pages can't run Node.js, so the live link runs in **demo mode**: prices come from `data/prices.json`
-(the server writes this file whenever a price changes), and accounts are saved in the browser only.
+- `tests/calc.test.js`: recipe data, recipe cost, portions (250 g chicken / 300 g meat / 1–2 fish per adult at lunch),
+  children = 60%, weekly ÷ 7, shopping-list rounding and merging, staying within budget over 160 random families and
+  budgets, allergies, diets, cooking time.
+- `tests/api.test.js`: private files, headers, CORS, sign-up/in/out, hashed sessions, other users' plans, server-side plan
+  limits, one free trial, admin-only price changes, CSRF, oversized bodies, password-guessing limit, SQL.
 
 ## Files
 
-| File | What it does |
+| File | What it is |
 |---|---|
-| `index.html`, `planner.html`, `prices.html`, `recipes.html`, `about.html`, `contact.html`, `subscribe.html` | The 7 pages |
-| `server.js` | The server, the API and the database |
-| `api.js` | Talks to the server from the browser (or demo mode) |
-| `helper.js` | The AI kitchen helper chat |
-| `account.js` | Sign-in window and account button |
-| `data.js` | Recipes, starting prices and shared helpers |
-| `i18n.js`, `i18n-ar.js`, `i18n-fr.js` | English, Egyptian Arabic and French |
-| `style.css`, `common.js` | Design and shared page code |
-| `data/prices.json` | Saved copy of the prices for GitHub Pages |
+| `index.html` … `subscribe.html` | The 7 pages |
+| `style.css` | All styles (V6 design layer at the end) |
+| `data.js` | 49 priced items, 59 recipes, sources, allergens |
+| `planner-core.js` | Planner maths (shared by the page and the tests) |
+| `api.js`, `account.js` | Talking to the server, accounts, plan limits |
+| `app.js`, `search.js`, `motion.js`, `common.js`, `splash.js` | App shell, quick search, motion |
+| `helper.js` | AI kitchen helper (built-in, or Claude through the server) |
+| `api-studio.js` | Private API Studio on the Prices page |
+| `i18n*.js` | Arabic and French |
+| `server.js` | Node.js server, database and API |
+| `data/prices.json` | Saved copy of the prices for the static site |
+| `tests/` | Automated tests |
+| `PROGRESS.md` | V6 audit checklist and work log |
 
-Prices were collected from the Cabinet's IDSC price portal, the Obour wholesale market, the Ministry of Supply,
-news reports and the Talabat Mart and Carrefour websites in November 2026. Every price on the site shows its source and date.
-
-## API Studio (private)
-The Prices page has an API Studio for testing the Prices API. Visitors never see it: it only appears in a browser
-that opened the site once with `?me=faris` (owner mode), or for a signed-in admin when the server is running.
-`?me=off` hides it again.
+The subscription is switched off for now (`FREE_FOR_ALL = true` in `api.js`; the server's `OPEN_ACCESS`). Payments are not
+taken anywhere: paid plans can only start as a 14-day trial, once per account.

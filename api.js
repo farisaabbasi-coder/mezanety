@@ -60,11 +60,17 @@ const MZ = (() => {
     }
     state.updated = d.updated || "";
   }
+  // the last prices and account seen in this browser, so the next page can draw at once (Supabase is checked right after)
+  const snap = {
+    get(k){ try { const v = JSON.parse(localStorage.getItem("mz-snap-" + k)); return v && v.at > Date.now() - 7 * 864e5 ? v : null; } catch (e) { return null; } },
+    set(k, data){ try { localStorage.setItem("mz-snap-" + k, JSON.stringify({at: Date.now(), data})); } catch (e) {} },
+    clear(k){ try { localStorage.removeItem("mz-snap-" + k); } catch (e) {} }
+  };
   async function loadPrices() {
     if (typeof ITEM === "undefined") return;
     try {
       if (state.mode === "server") { applyPrices(await call("GET", "api/prices")); state.source = "api"; return; }
-      if (state.mode === "cloud") { applyPrices(await cloud.prices()); state.source = "api"; return; }
+      if (state.mode === "cloud") { const pr = await cloud.prices(); applyPrices(pr); state.source = "api"; snap.set("prices", pr); return; }
       applyPrices(await call("GET", "data/prices.json")); state.source = "copy";
     } catch (e) { state.source = "built-in"; }
   }
@@ -113,7 +119,7 @@ const MZ = (() => {
   }
   async function loadMe() {
     if (state.mode === "server") { try { state.user = await call("GET", "api/me"); } catch (e) { state.user = null; } }
-    else if (state.mode === "cloud") { try { state.user = await cloud.me(); } catch (e) { state.user = null; } }
+    else if (state.mode === "cloud") { try { state.user = await cloud.me(); snap.set("me", state.user); } catch (e) { state.user = null; } }
     else state.user = demo.user(demo.get());
     // keep the food survey answers with the account, so they follow you
     if (state.user && state.user.prefs && typeof store === "function" && !store("prefs")) store("prefs", state.user.prefs);
@@ -173,7 +179,22 @@ const MZ = (() => {
     back() { const u = new URL(location.href); u.hash = ""; ["mzt", "mzl", "mzg", "mzgl", "code"].forEach(k => u.searchParams.delete(k)); return u.href; },
   };
 
-  const ready = (async () => { await detect(); await demoLink(); await Promise.all([loadPrices(), loadMe()]); })();
+  const ready = (async () => {
+    await detect(); await demoLink();
+    if (state.mode === "cloud") {
+      const sp = snap.get("prices"), su = snap.get("me");
+      const fromLink = /[?&](code|error)=/.test(location.search) || /access_token=/.test(location.hash);   // just back from Google: ask Supabase first
+      if (sp && su && !fromLink) {
+        if (typeof ITEM !== "undefined") { applyPrices(sp.data); state.source = "api"; }
+        state.user = su.data;
+        // draw now; Supabase is asked right after, and anything that changed is drawn again
+        const was = JSON.stringify(state.user);
+        Promise.all([loadPrices(), loadMe()]).then(() => { if (JSON.stringify(state.user) !== was) changed(); });
+        return;
+      }
+    }
+    await Promise.all([loadPrices(), loadMe()]);
+  })();
 
   return {
     ready: fn => ready.then(fn).catch(e => { console.error(e); }),
@@ -235,7 +256,7 @@ const MZ = (() => {
       if (state.mode === "server") await call("POST", "api/logout");
       else if (state.mode === "cloud") await sb.auth.signOut();
       else { const d = demo.get(); d.me = null; demo.put(d); }
-      state.user = null; changed();
+      snap.set("me", null); state.user = null; changed();
     },
     /* ---------- account settings (server: checked there; static demo: this browser's copy) ---------- */
     async rename(name) {

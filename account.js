@@ -29,10 +29,14 @@ const Account = (() => {
     bar.innerHTML = `<span><b>${esc(t(plan === "family" ? "Family demo" : "Plus demo"))}</b><span class="long"> · ${esc(t("everything in this plan is unlocked"))}</span></span><button type="button">${esc(t("Leave demo"))}</button>`;
     bar.querySelector("button").addEventListener("click", async () => { await MZ.logout(); toast(t("You're back on the free version")); });
   }
+  // before Supabase answers, the button shows the account saved from the last visit, so the menu bar
+  // has its final size from the very first frame (page changes then glide instead of jumping)
+  let settled = false;
+  const savedUser = () => { try { const v = JSON.parse(localStorage.getItem("mz-snap-me")); return v && v.data && v.data.name ? v.data : null; } catch (e) { return null; } };
   function paintBtn() {
-    demoBar();
+    if (settled) demoBar();
     if (!btn) return;
-    const u = MZ.state.user;
+    const u = settled ? MZ.state.user : (MZ.state.user || savedUser());
     btn.innerHTML = u
       ? `<span class="av" aria-hidden="true">${esc(u.name.trim()[0] || "?").toUpperCase()}</span><span class="nm">${esc(u.name.split(" ")[0])}</span>${u.plan !== "free" ? `<span class="pb">${esc(planName(u.plan))}</span>` : ""}`
       : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="nm">${esc(t("Sign in"))}</span>`;
@@ -186,6 +190,7 @@ const Account = (() => {
     } catch (e) { toast(e.message, "bad"); }
   }
 
-  MZ.ready(build);
+  build();                                         // right away: the menu bar is complete before the page first shows
+  MZ.ready(() => { settled = true; paintBtn(); });
   return { open, trial, planName, settings };
 })();

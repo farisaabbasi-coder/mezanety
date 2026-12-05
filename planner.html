@@ -24,6 +24,7 @@
 <meta name="twitter:card" content="summary">
 <meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/logo-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="expect" href="#mz-end" blocking="render">
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/mezanety/*"},{"not":{"selector_matches":"[data-nogo],[target=_blank],[download]"}},{"not":{"href_matches":"/mezanety/*\\?*"}}]},"eagerness":"moderate"}]}</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -213,7 +214,7 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
 <script src="data.js?v=121"></script>
 <script src="planner-core.js?v=121"></script>
 <script src="api.js?v=123"></script>
-<script src="account.js?v=121"></script>
+<script src="account.js?v=122"></script>
 <script src="helper.js?v=121"></script>
 <script src="motion.js?v=121"></script>
 <script src="common.js?v=124"></script>
@@ -823,5 +824,6 @@ MZ.ready(() => {
   if (location.hash === "#saved") setTimeout(() => $("saved").scrollIntoView({behavior:"smooth"}), 200);
 });
 </script>
+<i id="mz-end" hidden></i>
 </body>
 </html>

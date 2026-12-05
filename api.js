@@ -160,7 +160,7 @@ const MZ = (() => {
     async prices() {
       const rows = ok(await sb.from("prices").select("id,name,cat,unit,price,src,d,note,updated_at").order("id"));
       const updated = rows.reduce((m, r) => r.updated_at > m ? r.updated_at : m, "");
-      return { items: rows.map(r => ({ ...r, price: +r.price, updatedAt: r.updated_at })), updated: updated ? updated.slice(0, 10) : "" };
+      return { items: rows.map(r => ({ ...r, price: +r.price, updatedAt: r.updated_at })), updated: updated || "" };   // full date and time
     },
     async me() {
       // an old sign-in saved in this browser that Supabase no longer knows: forget it quietly and carry on signed out

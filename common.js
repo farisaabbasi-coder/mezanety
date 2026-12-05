@@ -104,3 +104,23 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   };
   paint(); new MutationObserver(paint).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
 })();
+
+// "Prices checked …": the date written into the pages (30 Nov 2026) is replaced by the day prices were really last updated
+(() => {
+  if (typeof MZ === "undefined") return;
+  const OLD = /30 Nov 2026|30 نوفمبر 2026|30 nov\. 2026/g;
+  MZ.ready(() => {
+    const iso = MZ.state && MZ.state.updated; if (!iso || iso.length < 10 || MZ.state.source !== "api") return;
+    const d = new Date(iso.length === 10 ? iso + "T12:00:00" : iso); if (isNaN(d)) return;
+    const m = d.getMonth(), lang = typeof LANG !== "undefined" ? LANG : "en";
+    const MON = { en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+      ar: ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+      fr: ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."] };
+    const label = `${d.getDate()} ${(MON[lang] || MON.en)[m]} ${d.getFullYear()}`;
+    const fix = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) if (OLD.test(n.nodeValue)) { OLD.lastIndex = 0; n.nodeValue = n.nodeValue.replace(OLD, label); } OLD.lastIndex = 0; };
+    fix(document.body);
+    new MutationObserver(list => { for (const r of list) for (const n of r.addedNodes) if (n.nodeType === 1 || n.nodeType === 3) fix(n.nodeType === 3 ? n.parentNode || document.body : n); })
+      .observe(document.body, { childList: true, subtree: true, characterData: false });
+  });
+})();

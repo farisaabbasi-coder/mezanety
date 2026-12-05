@@ -193,11 +193,11 @@ td .nt{display:block;color:var(--muted);font-size:12px}
 </main>
 <footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
 <script src="data.js?v=121"></script>
-<script src="api.js?v=123"></script>
+<script src="api.js?v=124"></script>
 <script src="account.js?v=122"></script>
 <script src="helper.js?v=121"></script>
 <script src="motion.js?v=128"></script>
-<script src="common.js?v=124"></script>
+<script src="common.js?v=125"></script>
 <script src="app.js?v=122"></script>
 <script src="story.js?v=121"></script>
 <script src="search.js?v=122"></script>
@@ -354,7 +354,10 @@ MZ.ready(() => {
   table();
 
   /* ---------- where the prices came from right now ---------- */
-  const when = iso => new Date(iso).toLocaleString(LANG === "ar" ? "ar-EG" : LANG === "fr" ? "fr-FR" : "en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
+  // a date alone ("2026-12-04") is shown as a date: no made-up time (it used to show 02:00, midnight in UTC)
+  const when = iso => { if (!iso) return ""; const loc = LANG === "ar" ? "ar-EG" : LANG === "fr" ? "fr-FR" : "en-GB";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return new Date(iso + "T12:00:00").toLocaleDateString(loc, {day: "numeric", month: "short"});
+    return new Date(iso).toLocaleString(loc, {day: "numeric", month: "short", hour: "numeric", minute: "2-digit"}); };
   function liveChip(){
     const c = $("live"), st = MZ.state;
     const was = c.textContent;

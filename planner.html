@@ -9,10 +9,10 @@
 <title>Mezanety – Meal Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=126">
+<link rel="stylesheet" href="style.css?v=128">
 <script src="i18n.js?v=121"></script>
-<script src="i18n-ar.js?v=125"></script>
-<script src="i18n-fr.js?v=125"></script>
+<script src="i18n-ar.js?v=127"></script>
+<script src="i18n-fr.js?v=127"></script>
 <script src="i18n-v6.js?v=121"></script>
 <script src="splash.js?v=122"></script>
 <meta property="og:title" content="Mezanety – Meal Planner">
@@ -362,7 +362,7 @@ MZ.ready(() => {
       <div class="days" id="days">${days}</div>${o.days > 1 ? `<div class="daydots" aria-hidden="true">${plan.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : ""}
       <section class="shop" id="list" aria-labelledby="listT">
         <div class="listhead"><h2 id="listT" style="margin:0">${t("Shopping list")}</h2>
-          <div class="resbtns"><button class="btn ghost small" type="button" id="shopMode" aria-pressed="false">${t("Shopping mode")}</button><button class="btn ghost small" type="button" id="share">${t("Share")}</button><button class="btn ghost small wa" type="button" id="wa">${t("WhatsApp")}</button><button class="btn ghost small" type="button" id="copy">${t("Copy")}</button><button class="btn ghost small" type="button" id="printList">${t("Print")}</button></div></div>
+          <div class="resbtns"><button class="btn ghost small" type="button" id="shopMode" aria-pressed="false">${t("Shopping mode")}</button><button class="btn ghost small" type="button" id="share">${t("Share")}</button><button class="btn ghost small wa" type="button" id="wa">${t("WhatsApp")}</button><button class="btn ghost small tbBtn" type="button" id="talabat">${t("Shop on Talabat")}</button><button class="btn ghost small" type="button" id="copy">${t("Copy")}</button><button class="btn ghost small" type="button" id="printList">${t("Print")}</button></div></div>
         <p class="muted small">${t("Amounts are rounded up to what you can buy. Prices were checked on 30 Nov 2026; your shop may differ a little.")} ${t("Tick items as you shop. Your list stays on this phone.")}</p>
         ${extras.recipes.length ? `<div class="sl-extra"><span>${t("Also on this list: ingredients for {x}.", {x: extras.recipes.map(r => { const x = recipes.find(y => y.id === r.id) || RECIPES.find(y => y.id === r.id); return x ? esc(x.name.replace(/ (with|&) bread$/, "")) + " (" + t("{n} servings", {n: r.n}) + ")" : ""; }).filter(Boolean).join(t(", "))})}</span><button class="btn ghost small" type="button" id="clearExtras">${t("Take them off")}</button></div>` : ""}
         <div class="shopbar" id="shopbar" aria-live="polite"></div>
@@ -484,6 +484,104 @@ MZ.ready(() => {
     });
     // one tap: open WhatsApp with what is still to buy (ticked items are left out)
     $("wa").addEventListener("click", () => { location.href = "https://wa.me/?text=" + encodeURIComponent(listText(true)); });
+    /* ---------- Shop on Talabat: one item at a time. Talabat has no way for other sites to fill its basket,
+       so each item's Arabic name is copied and Talabat opens; you paste it into Talabat's search and add it. ---------- */
+    const TALABAT = "https://www.talabat.com/egypt";
+    // each Mezanety item -> its talabat mart shelf (category paths read from talabat.com, Dec 2026)
+    const TB_SHELF = {eggs:"dairy-eggs/eggs", chicken:"poultry-meat-seafood/chicken-poultry", chickbreast:"poultry-meat-seafood/chicken-poultry",
+      beef:"poultry-meat-seafood/beef-veal", liver:"poultry-meat-seafood/beef-veal", tilapia:"poultry-meat-seafood/fish-seafood", sardines:"poultry-meat-seafood/fish-seafood",
+      tuna:"canned-jarred/canned-seafood", tunasolid:"canned-jarred/canned-seafood", ful:"canned-jarred/fava-bean",
+      lentils:"cooking-baking/pulses-grains", chickpeas:"cooking-baking/pulses-grains", rice:"cooking-baking/rice", pasta:"cooking-baking/pastas",
+      flour:"cooking-baking/baking-ingredients", semolina:"cooking-baking/baking-ingredients", bread:"bakery/flatbread",
+      milk:"milk/fresh-milk", cheese:"dairy-eggs/cheese", yogurt:"dairy-eggs/yoghurts-labneh",
+      molokhia:"fruit-veg/herbs-leafy-greens", spinach:"fruit-veg/herbs-leafy-greens", peas:"frozen-food/fruit-and-veg",
+      lemons:"fruit-veg/fresh-fruit", bananas:"fruit-veg/fresh-fruit", oranges:"fruit-veg/fresh-fruit", guava:"fruit-veg/fresh-fruit", dates:"fruit-veg/dates-dried-fruit",
+      oil:"cooking-baking/frying-oil", sugar:"cooking-baking/sugar-sweeteners", tea:"coffee-tea/black-tea", tahini:"breakfast-food/spreads",
+      halawa:"breakfast-food/halawa", molasses:"breakfast-food/honey", nuts:"snacks-chocolate/seeds-nuts"};
+    ["tomatoes","potatoes","onions","garlic","zucchini","cucumber","peppers","eggplant","carrots","okra","greenbeans","cabbage","cauliflower","taro","sweetpot"].forEach(k => TB_SHELF[k] = "fruit-veg/fresh-vegetables");
+    // the family's own talabat mart branch, from any talabat mart link they paste once
+    const tbBranch = {
+      get(){ try { return JSON.parse(localStorage.getItem("mz-tb-branch") || "null"); } catch (e) { return null; } },
+      parse(txt){ const m = /talabat\.com\/egypt\/grocery\/(\d+)\/([a-z0-9-]+)/i.exec(txt || ""); if (!m) return null;
+        const aid = (/[?&]aid=(\d+)/.exec(txt) || [])[1] || ""; return {id: m[1], slug: m[2].toLowerCase(), aid}; },
+      set(b){ try { b ? localStorage.setItem("mz-tb-branch", JSON.stringify(b)) : localStorage.removeItem("mz-tb-branch"); } catch (e) {} },
+      url(b, shelf){ return `${TALABAT}/grocery/${b.id}/${b.slug}${shelf ? "/" + shelf : ""}${b.aid ? "?aid=" + b.aid : ""}`; },
+      name(b){ return b.slug.replace(/^talabat-?mart-?/, "").replace(/-\d+$/, "").split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" "); }
+    };
+    let tbSkip = []; try { tbSkip = JSON.parse(sessionStorage.getItem("mz-tb-skip") || "[]"); } catch (e) {}
+    const isAr = s => /[\u0600-\u06FF]/.test(s || "");
+    const both = (a, b) => { const ar = [a, b].find(isAr) || a, en = [a, b].find(s => s && !isAr(s)) || a; return {ar, en}; };
+    const tbItems = () => [
+      ...rowsOf().filter(x => !x.have).map(x => ({id: x.id, ...both(x.it.name, x.it.ar), amt: x.label, cost: x.cost})),
+      ...sh.custom.map(c => ({id: c.id, ...both(c.name, c.name), amt: "", cost: +c.price || 0}))];
+    const tbWord = x => LANG === "ar" ? x.ar : x.en;   // what to paste into Talabat's search
+    function tbOpen(){
+      let dlg = document.getElementById("tbDlg");
+      if (!dlg) {
+        dlg = document.createElement("dialog"); dlg.id = "tbDlg"; dlg.className = "acct tb"; dlg.setAttribute("aria-labelledby", "tbT");
+        document.body.appendChild(dlg);
+        dlg.addEventListener("click", async e => {
+          const b = e.target.closest("button[data-tb]"); if (!b) { if (e.target === dlg) dlg.close(); return; }
+          const all = tbItems(), cur = all.find(x => x.id === b.dataset.id);
+          if (b.dataset.tb === "go" && cur) {
+            let copied = false; try { await navigator.clipboard.writeText(tbWord(cur)); copied = true; } catch (er) {}
+            const br = tbBranch.get(), shelf = TB_SHELF[cur.id];
+            window.open(br ? tbBranch.url(br, shelf) : TALABAT, "_blank", "noopener");
+            const hint = dlg.querySelector(".tb-hint");
+            if (hint) hint.textContent = br && shelf ? t("Opened the right shelf. Tap + on the one you want.") : copied ? t("Copied. In Talabat, tap search and paste.") : t("In Talabat, search for: {x}", {x: tbWord(cur)});
+            return;
+          }
+          if (b.dataset.tb === "added" && cur) { const g = new Set(sh.got); g.add(cur.id); sh.got = [...g]; saveSh(); paintList(); if (navigator.vibrate) try { navigator.vibrate(8); } catch (er) {} }
+          if (b.dataset.tb === "skip" && cur) { tbSkip.push(cur.id); try { sessionStorage.setItem("mz-tb-skip", JSON.stringify(tbSkip)); } catch (er) {} }
+          if (b.dataset.tb === "again") { tbSkip = []; try { sessionStorage.removeItem("mz-tb-skip"); } catch (er) {} }
+          if (b.dataset.tb === "close") { dlg.close(); return; }
+          if (b.dataset.tb === "branch") { dlg.querySelector(".tb-set").hidden = false; dlg.querySelector("#tbLink").focus(); return; }
+          if (b.dataset.tb === "save") {
+            const br = tbBranch.parse(dlg.querySelector("#tbLink").value);
+            if (!br) { dlg.querySelector(".tb-err").textContent = t("That doesn't look like a talabat mart link. It should contain talabat.com/egypt/grocery/"); return; }
+            tbBranch.set(br); toast(t("Branch saved: {x}", {x: tbBranch.name(br)}), "ok");
+          }
+          if (b.dataset.tb === "forget") tbBranch.set(null);
+          tbPaint();
+        });
+      }
+      tbPaint(); if (!dlg.open) dlg.showModal();
+    }
+    function tbBranchBox(){
+      const br = tbBranch.get();
+      return `<div class="tb-branch">${br
+          ? `<span>${esc(t("Your talabat mart"))}: <b data-notr>${esc(tbBranch.name(br))}</b></span><button type="button" class="tb-link" data-tb="branch">${esc(t("Change"))}</button><button type="button" class="tb-link" data-tb="forget">${esc(t("Remove"))}</button>`
+          : `<span>${esc(t("Set your talabat mart branch to jump straight to each shelf."))}</span><button type="button" class="tb-link" data-tb="branch">${esc(t("Set branch"))}</button>`}</div>
+        <div class="tb-set" hidden>
+          <ol class="small"><li>${esc(t("Open talabat mart on talabat.com in your browser, with your address set."))}</li><li>${esc(t("Copy the page link from the address bar and paste it here."))}</li></ol>
+          <label class="sr" for="tbLink">${esc(t("talabat mart link"))}</label>
+          <input id="tbLink" type="url" inputmode="url" autocomplete="off" placeholder="https://www.talabat.com/egypt/grocery/…">
+          <p class="tb-err small" aria-live="polite"></p>
+          <button type="button" class="btn small" data-tb="save">${esc(t("Save branch"))}</button>
+        </div>`;
+    }
+    function tbPaint(){
+      const dlg = document.getElementById("tbDlg"), all = tbItems(), got = new Set(sh.got);
+      const left = all.filter(x => !got.has(x.id)), cur = left.find(x => !tbSkip.includes(x.id));
+      const done = all.length - left.length;
+      const head = `<div class="tb-top"><h2 id="tbT">${esc(t("Shop on Talabat"))}</h2><button type="button" class="tb-x" data-tb="close" aria-label="${esc(t("Close"))}">×</button></div>
+        <div class="tb-prog"><span>${esc(t("{d} of {n} added", {d: done, n: all.length}))}</span><div class="bar"><i style="width:${all.length ? done / all.length * 100 : 0}%"></i></div></div>`;
+      if (!cur) {
+        dlg.innerHTML = head + `<div class="tb-card tb-end"><b>${esc(left.length ? t("Only skipped items are left") : t("All added. Check out in Talabat!"))}</b>
+          <p class="muted small">${esc(t("Total on your list"))} <b class="num">${esc(egp(all.reduce((s, x) => s + x.cost, 0)))}</b></p></div>
+          <div class="tb-btns">${left.length ? `<button type="button" class="btn ghost" data-tb="again">${esc(t("Show skipped items"))}</button>` : ""}<button type="button" class="btn" data-tb="close">${esc(t("Done"))}</button></div>` + tbBranchBox();
+        return;
+      }
+      dlg.innerHTML = head + `<div class="tb-card">
+          <div class="tb-ar" lang="ar" dir="rtl" data-notr>${esc(cur.ar)}</div>
+          ${cur.en !== cur.ar ? `<div class="tb-en" lang="en" dir="ltr" data-notr>${esc(cur.en)}</div>` : ""}
+          <div class="tb-meta">${cur.amt ? `<span>${esc(t("Buy"))} <b>${esc(cur.amt)}</b></span>` : ""}${cur.cost ? `<span>≈ <b class="num">${esc(egp(cur.cost))}</b></span>` : ""}</div>
+        </div>
+        <button type="button" class="btn tb-go" data-tb="go" data-id="${esc(cur.id)}">${esc(tbBranch.get() && TB_SHELF[cur.id] ? t("Open this shelf on Talabat") : t("Copy name & open Talabat"))}</button>
+        <p class="tb-hint muted small" aria-live="polite">${esc(t("Then come back here and tap Added."))}</p>
+        <div class="tb-btns"><button type="button" class="btn ghost" data-tb="skip" data-id="${esc(cur.id)}">${esc(t("Skip"))}</button><button type="button" class="btn tb-ok" data-tb="added" data-id="${esc(cur.id)}">${esc(t("Added ✓"))}</button></div>` + tbBranchBox();
+    }
+    $("talabat").addEventListener("click", tbOpen);
     $("copy").addEventListener("click", async e => {
       const b = e.currentTarget;
       try { await navigator.clipboard.writeText(listText()); b.textContent = t("Copied!"); }

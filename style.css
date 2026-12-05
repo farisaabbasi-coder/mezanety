@@ -1992,3 +1992,31 @@ dialog.tb{padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}
 .tb-link{border:0;background:none;color:var(--redtext);font:600 13.5px inherit;font-family:inherit;padding:10px 4px;min-height:44px;cursor:pointer}
 .tb-set{margin-top:8px}.tb-set ol{margin:0 0 10px;padding-inline-start:20px;color:var(--muted)}
 .tb-set input{margin-bottom:6px}.tb-err{color:var(--redtext);margin:0 0 8px;min-height:1.2em}
+
+/* No sideways sliding on phones. body{overflow-x:clip} alone isn't applied to the whole screen by iPhone Safari,
+   so anything slightly too wide let the page be dragged sideways. Clipping on <html> is what Safari uses for the screen
+   (sticky menu bar keeps working, the day cards still swipe inside their own row). */
+html{overflow-x:hidden}
+.splash{overflow:hidden}
+
+/* Making a plan: the cooking pot */
+.cook{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 72%,transparent);opacity:0;transition:opacity .25s var(--ease-out)}
+.cook.on{opacity:1}.cook.off{opacity:0;transition-duration:.3s}
+.cook-card{display:grid;justify-items:center;gap:6px;padding:22px 26px 18px;border-radius:26px;background:var(--card);box-shadow:var(--sh-box-up,0 20px 40px -14px rgba(0,0,0,.35));transform:scale(.94);transition:transform .45s var(--spring-soft)}
+.cook.on .cook-card{transform:none}
+.cook-pot{width:170px;height:153px;overflow:visible}
+.cook-line{margin:0;font:600 15.5px/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);text-align:center;min-height:1.4em;max-width:250px}
+.cook-line.swap{animation:cookLine .35s var(--ease-out)}
+@keyframes cookLine{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cook .lid{transform-box:fill-box;transform-origin:50% 100%;animation:cookLid .5s ease-in-out infinite alternate}
+@keyframes cookLid{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(3deg)}}
+.cook .steam path{fill:none;stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:5;stroke-linecap:round;opacity:0;animation:cookSteam 1.3s ease-out infinite}
+.cook .steam path:nth-child(2){animation-delay:.35s}.cook .steam path:nth-child(3){animation-delay:.7s}
+@keyframes cookSteam{0%{opacity:0;transform:translateY(12px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-14px)}}
+.cook .drops>*{opacity:0;animation:cookDrop 1.2s cubic-bezier(.5,0,.75,.4) infinite}
+.cook .d2{animation-delay:.3s!important}.cook .d3{animation-delay:.6s!important}.cook .d4{animation-delay:.9s!important}
+@keyframes cookDrop{0%{opacity:0;transform:translateY(-10px) rotate(0)}15%{opacity:1}70%{opacity:1;transform:translateY(70px) rotate(160deg)}80%,100%{opacity:0;transform:translateY(78px) rotate(200deg)}}
+.cook .flame path{transform-box:fill-box;transform-origin:50% 100%;animation:cookFlame .32s ease-in-out infinite alternate}
+.cook .flame path:nth-child(2){animation-delay:.12s}.cook .flame path:nth-child(3){animation-delay:.22s}
+@keyframes cookFlame{from{transform:scale(1,1)}to{transform:scale(.88,1.14)}}
+@media (prefers-reduced-motion:reduce){.cook{display:none}}

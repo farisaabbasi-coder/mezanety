@@ -9,10 +9,10 @@
 <title>Mezanety – Meal Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=128">
+<link rel="stylesheet" href="style.css?v=130">
 <script src="i18n.js?v=121"></script>
-<script src="i18n-ar.js?v=127"></script>
-<script src="i18n-fr.js?v=127"></script>
+<script src="i18n-ar.js?v=128"></script>
+<script src="i18n-fr.js?v=128"></script>
 <script src="i18n-v6.js?v=121"></script>
 <script src="splash.js?v=122"></script>
 <meta property="og:title" content="Mezanety – Meal Planner">
@@ -667,6 +667,26 @@ MZ.ready(() => {
   $("out").addEventListener("click", e => { if (e.target.id !== "tryEx") return;
     fill({budget:1000, per:"day", adults:2, kids:3, days:MZ.isPaid() ? 7 : 3}); $("f").requestSubmit(); });
   $("out").addEventListener("click", e => { if (e.target.closest("[data-trial]")) Account.trial("plus"); });
+  /* ---------- making a plan: a little pot cooks it (under 2 seconds; skipped with reduced motion) ---------- */
+  function cookShow(){
+    if (Motion.calm) return () => {};
+    const el = document.createElement("div"); el.className = "cook"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
+    const lines = [t("Picking dishes your family will like…"), t("Checking this month's prices…"), t("Writing your shopping list…")];
+    el.innerHTML = `<div class="cook-card">
+      <svg class="cook-pot" viewBox="0 0 200 180" aria-hidden="true">
+        <g class="steam"><path d="M78 52c-8-10 8-16 0-28"/><path d="M100 46c-8-10 8-16 0-28"/><path d="M122 52c-8-10 8-16 0-28"/></g>
+        <g class="drops"><circle class="d1" cx="84" cy="0" r="8" fill="#e8402a"/><path class="d2" d="M110 -6l8 18-16 0z" fill="#f08a24"/><ellipse class="d3" cx="96" cy="0" rx="9" ry="5" fill="#3f9b5a"/><circle class="d4" cx="120" cy="0" r="6" fill="#f2d16b"/></g>
+        <g class="lid"><ellipse cx="100" cy="74" rx="62" ry="9" fill="#b3301a"/><rect x="92" y="60" width="16" height="9" rx="4" fill="#14231b"/></g>
+        <path d="M44 80h112l-8 58a12 12 0 0 1-12 10H64a12 12 0 0 1-12-10z" fill="#d93d22"/>
+        <path d="M52 92h96" stroke="#f6d27a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <rect x="26" y="86" width="22" height="9" rx="4.5" fill="#14231b"/><rect x="152" y="86" width="22" height="9" rx="4.5" fill="#14231b"/>
+        <g class="flame"><path d="M80 170c-7-8-2-16 4-20 0 6 6 8 6 14 0 4-4 7-10 6z" fill="#f08a24"/><path d="M100 172c-9-10-3-20 5-25 0 8 8 10 8 17 0 6-6 9-13 8z" fill="#e8402a"/><path d="M120 170c-7-8-2-16 4-20 0 6 6 8 6 14 0 4-4 7-10 6z" fill="#f08a24"/></g>
+      </svg>
+      <p class="cook-line">${esc(lines[0])}</p></div>`;
+    document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("on"));
+    let i = 0; const tick = setInterval(() => { i = (i + 1) % lines.length; const p = el.querySelector(".cook-line"); if (p) { p.classList.remove("swap"); void p.offsetWidth; p.classList.add("swap"); p.textContent = lines[i]; } }, 620);
+    return () => { clearInterval(tick); el.classList.remove("on"); el.classList.add("off"); setTimeout(() => el.remove(), 320); };
+  }
   $("f").addEventListener("submit", e => {
     e.preventDefault();
     const o = read();
@@ -681,9 +701,10 @@ MZ.ready(() => {
     out.classList.add("cooking-out");
     const travel = Math.abs(top - scrollY);
     if (travel > 40) scrollTo({top, behavior: Motion.calm ? "auto" : "smooth"});
-    const wait = Motion.calm ? 0 : Math.min(900, Math.max(480, travel * .9));
+    const wait = Motion.calm ? 0 : 1800;   // long enough for the pot to cook, short enough not to keep anyone waiting
+    const done = cookShow();
     new Promise(r => setTimeout(r, wait)).then(() => { out.classList.remove("cooking-out"); return newPlan(o); }).then(() => {
-      go.classList.remove("busy", "cooking"); go.textContent = label; });
+      done(); go.classList.remove("busy", "cooking"); go.textContent = label; }, () => { done(); go.classList.remove("busy", "cooking"); go.textContent = label; });
   });
 
 

@@ -58,9 +58,9 @@ const Account = (() => {
           <button type="button" role="tab" aria-selected="${tab === "up"}" data-tab="up">${esc(t("Create account"))}</button>
         </div>
         ${MZ.canGoogle() ? `<button class="btn ghost gbtn" type="button" data-google style="width:100%"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>${esc(t("Continue with Google"))}</span></button>
-          <div class="ac-or"><span>${esc(t("or with your email"))}</span></div>` : ""}
-        ${tab === "up" ? `<div class="field"><label for="acN">${esc(t("Your name"))}</label><input id="acN" autocomplete="name" required></div>` : ""}
-        <div class="field"><label for="acE">${esc(t("Email"))}</label><input id="acE" type="email" autocomplete="email" required></div>
+          <div class="ac-or"><span>${esc(t("or with a username"))}</span></div>` : ""}
+        <div class="field"><label for="acE">${esc(t(tab === "up" ? "Username" : "Username or email"))}</label><input id="acE" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" dir="ltr" required>
+          ${tab === "up" ? `<div class="hint">${esc(t("English letters and numbers, like ahmed22"))}</div>` : ""}</div>
         <div class="field"><label for="acP">${esc(t("Password"))}</label><input id="acP" type="password" autocomplete="${tab === "up" ? "new-password" : "current-password"}" minlength="8" required>
           ${tab === "up" ? `<div class="hint">${esc(t("At least 8 characters"))}</div>` : MZ.state.mode === "cloud" ? `<button type="button" class="linkbtn" data-forgot>${esc(t("Forgot your password?"))}</button>` : ""}</div>
         <div class="err" id="acErr" role="alert"></div>
@@ -75,6 +75,7 @@ const Account = (() => {
       });
       dlg.querySelector("[data-forgot]")?.addEventListener("click", async e => {
         const err = dlg.querySelector("#acErr"), em = dlg.querySelector("#acE").value;
+        if (!em.includes("@")) { err.textContent = t("Accounts made with a username can't reset by email. Message us from the Contact page and we'll help."); return; }
         try { await MZ.resetPassword(em); err.textContent = ""; toast(t("We sent a link to {e} to choose a new password.", { e: em.trim() }), "ok"); }
         catch (x) { err.textContent = x.message; }
       });
@@ -83,8 +84,8 @@ const Account = (() => {
         const err = dlg.querySelector("#acErr"), sub = dlg.querySelector("[type=submit]");
         err.textContent = ""; sub.disabled = true; sub.classList.add("busy");
         try {
-          const em = dlg.querySelector("#acE").value, pw = dlg.querySelector("#acP").value;
-          const user = tab === "up" ? await MZ.signup(dlg.querySelector("#acN").value, em, pw) : await MZ.login(em, pw);
+          const raw = dlg.querySelector("#acE").value.trim(), em = MZ.toLogin(raw), pw = dlg.querySelector("#acP").value;
+          const user = tab === "up" ? await MZ.signup(raw, em, pw) : await MZ.login(em, pw);
           toast(t("Hi {n}, you're signed in", { n: user.name.split(" ")[0] }), "ok");
           const next = afterLogin; afterLogin = null;
           if (next) { dlg.close(); next(); } else paint();
@@ -96,7 +97,7 @@ const Account = (() => {
       dlg.innerHTML = `<div class="ac-in">
         <button class="sv-x" type="button" data-x aria-label="${esc(t("Close"))}">×</button>
         <div class="ac-head"><span class="av big" aria-hidden="true">${esc(u.name.trim()[0] || "?").toUpperCase()}</span>
-          <div><h2 id="acTitle">${esc(u.name)}</h2><p class="muted" style="margin:0">${esc(u.email)}</p></div></div>
+          <div><h2 id="acTitle">${esc(u.name)}</h2><p class="muted" style="margin:0" dir="ltr">${esc(MZ.shown(u.email))}</p></div></div>
         <div class="ac-plan ${paid ? "paid" : ""}">
           <div><span class="muted small">${esc(t("Your plan"))}</span><b>${esc(planName(u.plan))}</b>
           ${paid && u.planUntil ? `<span class="small">${esc(t("Free trial until {d}", { d: fmtDate(u.planUntil) }))}</span>` : `<span class="small">${esc(u.plan === "free" ? t("1 plan a week · up to 3 days · 10 recipes") : t("Unlimited plans · all 59 recipes"))}</span>`}</div>

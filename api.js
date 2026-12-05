@@ -90,6 +90,12 @@ const MZ = (() => {
     },
   };
   const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  // username accounts: Supabase needs an email, so a username becomes a hidden address that never gets mail
+  const UDOM = "@users.mezanety.app";
+  const toLogin = x => { x = String(x || "").trim().toLowerCase(); if (x.includes("@")) return x;
+    if (!/^[a-z0-9._-]{3,20}$/.test(x)) throw new Error(t("Usernames need 3 to 20 English letters or numbers (you can also use . _ -)"));
+    return x + UDOM; };
+  const shown = e => String(e || "").endsWith(UDOM) ? "@" + e.slice(0, -UDOM.length) : e;
 
   let sb = null;   // the Supabase client, in cloud mode
   const loadScript = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
@@ -146,8 +152,8 @@ const MZ = (() => {
   /* ---------- Supabase (cloud mode) ---------- */
   const say = e => {   // Supabase's English errors, in the site's words
     const m = String(e && (e.message || e.error_description || e) || "");
-    if (/invalid login credentials/i.test(m)) return t("Wrong email or password");
-    if (/already registered|already exists/i.test(m)) return t("This email already has an account. Sign in instead.");
+    if (/invalid login credentials/i.test(m)) return t("Wrong username or password");
+    if (/already registered|already exists/i.test(m)) return t("This username is taken. Pick another one, or sign in.");
     if (/email not confirmed/i.test(m)) return t("Please confirm your email first: we sent you a link.");
     if (/password should be at least|weak password/i.test(m)) return t("Password needs at least 8 characters");
     if (/rate limit|too many/i.test(m)) return t("Too many tries. Please wait a few minutes and try again.");
@@ -203,6 +209,7 @@ const MZ = (() => {
     plan: () => (OPEN_ACCESS ? "family" : state.user ? state.user.plan : "free"),
     limits: () => LIMITS[OPEN_ACCESS ? "family" : state.user ? state.user.plan : "free"],
     isPaid: () => OPEN_ACCESS || (!!state.user && state.user.plan !== "free"),
+    toLogin, shown,
     isDemo: () => !!state.user && /-demo@mezanety\.example$/.test(state.user.email || ""),
 
     async signup(name, email, password) {
@@ -234,7 +241,7 @@ const MZ = (() => {
       else if (state.mode === "cloud") { ok(await sb.auth.signInWithPassword({ email, password })); state.user = await cloud.me(); }
       else {
         const d = demo.get(), u = d.users[email];
-        if (!u || u.pw !== await demo.hash(password)) throw new Error(t("Wrong email or password"));
+        if (!u || u.pw !== await demo.hash(password)) throw new Error(t("Wrong username or password"));
         d.me = email; demo.put(d); state.user = demo.user(d);
       }
       changed(); return state.user;

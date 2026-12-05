@@ -28,7 +28,7 @@ const WEEK = 7 * 864e5;
 /* CLOUD: the online part on Supabase (accounts, Google sign-in, saved plans, messages, the public Prices API).
    The anon key is public by design: what it may do is limited by the database rules in supabase/schema.sql.
    Leave url empty to run without it (then the site works as before: server.js, or the demo in this browser). */
-const CLOUD = { url: "https://ogtmztwoxequcncpfcxm.supabase.co", key: "sb_publishable_IcWT3IfwFMJYs4FcXwKQ6w_D_lcONEu", ai: false };
+const CLOUD = { url: "https://ogtmztwoxequcncpfcxm.supabase.co", key: "sb_publishable_IcWT3IfwFMJYs4FcXwKQ6w_D_lcONEu", ai: true };
 const TRIAL_DAYS = 14;
 
 const MZ = (() => {

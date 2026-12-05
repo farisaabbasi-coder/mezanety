@@ -396,6 +396,7 @@ Object.assign(FR, {
 "Picking dishes your family will like…": "On choisit des plats que votre famille aimera…",
 "Checking this month's prices…": "On vérifie les prix du mois…",
 "Writing your shopping list…": "On écrit votre liste de courses…",
+"Powered by AI · knows Mezanety's recipes and prices": "Propulsé par l'IA · connaît les recettes et les prix de Mezanety",
 "Privacy": "Confidentialité",
 "Subscribe": "S'abonner",
 "Mezanety – Subscribe": "Mezanety – S'abonner",

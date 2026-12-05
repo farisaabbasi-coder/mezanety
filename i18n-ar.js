@@ -397,6 +397,7 @@ Object.assign(AR, {
 "Picking dishes your family will like…": "بنختار أكلات عيلتك هتحبها…",
 "Checking this month's prices…": "بنراجع أسعار الشهر ده…",
 "Writing your shopping list…": "بنكتب ليستة المشتريات…",
+"Powered by AI · knows Mezanety's recipes and prices": "بالذكاء الاصطناعي · عارف وصفات وأسعار ميزانيتي",
 "Privacy": "الخصوصية",
 "Subscribe": "اشترك",
 "Mezanety – Subscribe": "ميزانيتي – اشترك",

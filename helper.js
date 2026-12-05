@@ -177,7 +177,7 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
   function paint() {
     const fam = isFamily();
     panel.innerHTML = `<header class="aiHead"><span class="aiIcon">${sparkle}</span>
-        <div><h2 id="aiTitle">${esc(t("AI kitchen helper"))}</h2><span class="aiMode">${esc(fam ? (MZ.state.ai ? t("Powered by Claude · knows Mezanety's recipes and prices") : t("Built-in helper · uses Mezanety's recipes and prices")) : t("Part of the Family plan"))}</span></div>
+        <div><h2 id="aiTitle">${esc(t("AI kitchen helper"))}</h2><span class="aiMode">${esc(fam ? (MZ.state.ai ? t("Powered by AI · knows Mezanety's recipes and prices") : t("Built-in helper · uses Mezanety's recipes and prices")) : t("Part of the Family plan"))}</span></div>
         <button type="button" class="sv-x" data-x aria-label="${esc(t("Close"))}">×</button></header>
       <div class="aiLog" role="log" aria-live="polite"></div>
       ${fam ? `<div class="aiChips"></div>

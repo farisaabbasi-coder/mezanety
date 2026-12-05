@@ -515,6 +515,7 @@ MZ.ready(() => {
       ...rowsOf().filter(x => !x.have).map(x => ({id: x.id, ...both(x.it.name, x.it.ar), amt: x.label, cost: x.cost})),
       ...sh.custom.map(c => ({id: c.id, ...both(c.name, c.name), amt: "", cost: +c.price || 0}))];
     const tbWord = x => LANG === "ar" ? x.ar : x.en;   // what to paste into Talabat's search
+    tbBranch.set(null);   // the website shelf option was removed: Talabat app only
     function tbOpen(){
       let dlg = document.getElementById("tbDlg");
       if (!dlg) {
@@ -575,7 +576,7 @@ MZ.ready(() => {
       if (!cur) {
         dlg.innerHTML = head + `<div class="tb-card tb-end"><b>${esc(left.length ? t("Only skipped items are left") : t("All added. Check out in Talabat!"))}</b>
           <p class="muted small">${esc(t("Total on your list"))} <b class="num">${esc(egp(all.reduce((s, x) => s + x.cost, 0)))}</b></p></div>
-          <div class="tb-btns">${left.length ? `<button type="button" class="btn ghost" data-tb="again">${esc(t("Show skipped items"))}</button>` : ""}<button type="button" class="btn" data-tb="close">${esc(t("Done"))}</button></div>` + tbBranchBox();
+          <div class="tb-btns">${left.length ? `<button type="button" class="btn ghost" data-tb="again">${esc(t("Show skipped items"))}</button>` : ""}<button type="button" class="btn" data-tb="close">${esc(t("Done"))}</button></div>`;
         return;
       }
       dlg.innerHTML = head + `<div class="tb-card">
@@ -585,7 +586,7 @@ MZ.ready(() => {
         </div>
         <button type="button" class="btn tb-go" data-tb="go" data-id="${esc(cur.id)}">${esc(tbBranch.get() && TB_SHELF[cur.id] ? t("Open this shelf on Talabat") : t("Copy name & open Talabat"))}</button>
         <p class="tb-hint muted small" aria-live="polite">${esc(t("Then come back here and tap Added."))}</p>
-        <div class="tb-btns"><button type="button" class="btn ghost" data-tb="skip" data-id="${esc(cur.id)}">${esc(t("Skip"))}</button><button type="button" class="btn tb-ok" data-tb="added" data-id="${esc(cur.id)}">${esc(t("Added ✓"))}</button></div>` + tbBranchBox();
+        <div class="tb-btns"><button type="button" class="btn ghost" data-tb="skip" data-id="${esc(cur.id)}">${esc(t("Skip"))}</button><button type="button" class="btn tb-ok" data-tb="added" data-id="${esc(cur.id)}">${esc(t("Added ✓"))}</button></div>`;
     }
     $("talabat").addEventListener("click", tbOpen);
     $("copy").addEventListener("click", async e => {

@@ -3,47 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d93d22" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111814" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mezanety">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="canonical" href="https://farisaabbasi-coder.github.io/mezanety/privacy.html">
+<meta name="description" content="How Mezanety handles your account, your plans and your privacy.">
 <title>Mezanety – Privacy Policy</title>
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.6; color: #222; }
-  h1 { font-size: 1.8rem; margin-bottom: 4px; }
-  h2 { font-size: 1.15rem; margin-top: 28px; }
-  .muted { color: #666; font-size: .9rem; }
-  a { color: #0a6; }
+  :root { color-scheme: light dark; --bg:#f7f6f2; --ink:#1d241f; --muted:#5f665f; --red:#b3301a; --line:#e3e0d7; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111814; --ink:#ecebe6; --muted:#a9aea7; --red:#f0794a; --line:#2a332d; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16.5px/1.65 "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:24px 20px 64px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+  .home { display:inline-flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none; font-weight:700; font-size:18px; }
+  .langs { display:flex; gap:6px; }
+  .langs button { min-height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink); font:600 14px inherit; font-family:inherit; cursor:pointer; }
+  .langs button[aria-pressed=true] { background:var(--red); border-color:var(--red); color:#fff; }
+  h1 { font-size:1.9rem; line-height:1.15; margin:18px 0 4px; }
+  h2 { font-size:1.12rem; margin:28px 0 6px; }
+  .muted { color:var(--muted); font-size:.92rem; }
+  a { color:var(--red); }
+  section[hidden] { display:none; }
 </style>
 </head>
 <body>
-<h1>Privacy Policy</h1>
-<p class="muted">Mezanety · Last updated: 4 December 2026</p>
+<main>
+  <div class="top">
+    <a class="home" href="index.html"><img src="logo-icon.png?v=3" width="36" height="36" alt="">Mezanety · ميزانيتي</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-l="en">English</button>
+      <button type="button" data-l="ar">عربي</button>
+      <button type="button" data-l="fr">Français</button>
+    </div>
+  </div>
 
-<p>Mezanety is a family food budget website. This page explains what information we keep about you, why, and how you can remove it.</p>
+  <section lang="en" dir="ltr" data-l="en">
+    <h1>Privacy Policy</h1>
+    <p class="muted">Last updated: 5 December 2026</p>
+    <p>Mezanety is a family food budget website. This page explains what information we keep about you, why, and how you can remove it.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>Account details:</strong> your email address and the name you give us. If you sign in with Google, we receive your name and email from Google. We never see your Google password.</li>
+      <li><strong>Your budget data:</strong> the plans, preferences and settings you save in Mezanety.</li>
+      <li><strong>Messages:</strong> anything you send us through the contact or waitlist forms.</li>
+    </ul>
+    <h2>How we use it</h2>
+    <p>We use this information only to run your account, save your plans and reply to you. We do not sell your data, show ads, or share it with advertisers.</p>
+    <h2>Where it is stored</h2>
+    <p>Accounts and data are stored with <a href="https://supabase.com/privacy">Supabase</a>, our database and sign-in provider. Google sign-in is provided by Google under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. The website itself is hosted on GitHub Pages.</p>
+    <h2>Your choices</h2>
+    <ul>
+      <li>You can download a copy of your data from your account settings.</li>
+      <li>You can delete your account at any time from your account settings. This permanently removes your account and saved plans.</li>
+      <li>If you signed in with Google, you can also remove Mezanety's access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+    </ul>
+    <h2>Cookies and storage</h2>
+    <p>We keep your sign-in, language and saved pages in your browser so the site stays fast and works offline. We do not use tracking or advertising cookies.</p>
+    <h2>Contact</h2>
+    <p>Questions about your privacy? Use the <a href="contact.html">contact page</a>.</p>
+  </section>
 
-<h2>What we collect</h2>
-<ul>
-  <li><strong>Account details:</strong> your email address and the name you give us. If you sign in with Google, we receive your name and email from Google. We never see your Google password.</li>
-  <li><strong>Your budget data:</strong> the plans, preferences and settings you save in Mezanety.</li>
-  <li><strong>Messages:</strong> anything you send us through the contact or waitlist forms.</li>
-</ul>
+  <section lang="ar" dir="rtl" data-l="ar" hidden>
+    <h1>سياسة الخصوصية</h1>
+    <p class="muted">آخر تحديث: ٥ ديسمبر ٢٠٢٦</p>
+    <p>ميزانيتي موقع بيساعد العيلة تخطط أكلها على قد ميزانيتها. الصفحة دي بتشرح إيه المعلومات اللي بنحتفظ بيها عنك، وليه، وإزاي تقدر تمسحها.</p>
+    <h2>بنحتفظ بإيه</h2>
+    <ul>
+      <li><strong>بيانات الحساب:</strong> إيميلك والاسم اللي بتكتبه. لو دخلت بجوجل، جوجل بيبعتلنا اسمك وإيميلك بس. عمرنا ما بنشوف باسورد جوجل بتاعك.</li>
+      <li><strong>بيانات ميزانيتك:</strong> الخطط والاختيارات والإعدادات اللي بتحفظها في ميزانيتي.</li>
+      <li><strong>الرسايل:</strong> أي حاجة بتبعتهالنا من صفحة «كلّمنا» أو قايمة الانتظار.</li>
+    </ul>
+    <h2>بنستخدمها في إيه</h2>
+    <p>بس عشان نشغّل حسابك ونحفظ خططك ونرد عليك. مش بنبيع بياناتك، ومفيش إعلانات، ومش بنديها لأي معلنين.</p>
+    <h2>متخزنة فين</h2>
+    <p>الحسابات والبيانات متخزنة عند <a href="https://supabase.com/privacy">Supabase</a>، اللي بتشغّل قاعدة البيانات وتسجيل الدخول. الدخول بجوجل بيتم من جوجل حسب <a href="https://policies.google.com/privacy">سياسة خصوصية جوجل</a>. والموقع نفسه متشال على GitHub Pages.</p>
+    <h2>اختياراتك</h2>
+    <ul>
+      <li>تقدر تنزّل نسخة من بياناتك من إعدادات حسابك.</li>
+      <li>تقدر تمسح حسابك في أي وقت من إعدادات حسابك، وده بيمسح الحساب والخطط المحفوظة نهائيًا.</li>
+      <li>لو دخلت بجوجل، تقدر كمان تشيل صلاحية ميزانيتي من <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+    </ul>
+    <h2>الكوكيز والتخزين</h2>
+    <p>بنحفظ تسجيل دخولك واللغة والصفحات في المتصفح بتاعك عشان الموقع يبقى سريع ويشتغل من غير نت. مش بنستخدم كوكيز تتبع أو إعلانات.</p>
+    <h2>تواصل معانا</h2>
+    <p>عندك سؤال عن خصوصيتك؟ استخدم <a href="contact.html">صفحة كلّمنا</a>.</p>
+  </section>
 
-<h2>How we use it</h2>
-<p>We use this information only to run your account, save your plans and reply to you. We do not sell your data, show ads, or share it with advertisers.</p>
-
-<h2>Where it is stored</h2>
-<p>Accounts and data are stored with <a href="https://supabase.com/privacy">Supabase</a>, our database and sign-in provider. Google sign-in is provided by Google under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. The website itself is hosted on GitHub Pages.</p>
-
-<h2>Your choices</h2>
-<ul>
-  <li>You can download a copy of your data from your account settings.</li>
-  <li>You can delete your account at any time from your account settings. This permanently removes your account and saved plans.</li>
-  <li>If you signed in with Google, you can also remove Mezanety's access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-</ul>
-
-<h2>Cookies and storage</h2>
-<p>We keep your sign-in session in your browser's local storage so you stay signed in. We do not use tracking or advertising cookies.</p>
-
-<h2>Contact</h2>
-<p>Questions about your privacy? Use the contact form on the Mezanety website.</p>
-
-<p><a href="./">← Back to Mezanety</a></p>
+  <section lang="fr" dir="ltr" data-l="fr" hidden>
+    <h1>Politique de confidentialité</h1>
+    <p class="muted">Dernière mise à jour : 5 décembre 2026</p>
+    <p>Mezanety est un site de budget alimentaire pour les familles. Cette page explique quelles informations nous gardons, pourquoi, et comment les supprimer.</p>
+    <h2>Ce que nous collectons</h2>
+    <ul>
+      <li><strong>Compte :</strong> votre adresse e-mail et le nom que vous indiquez. Avec la connexion Google, nous recevons votre nom et votre e-mail de Google. Nous ne voyons jamais votre mot de passe Google.</li>
+      <li><strong>Vos données de budget :</strong> les plans, préférences et réglages que vous enregistrez dans Mezanety.</li>
+      <li><strong>Messages :</strong> ce que vous nous envoyez par le formulaire de contact ou la liste d'attente.</li>
+    </ul>
+    <h2>Comment nous les utilisons</h2>
+    <p>Uniquement pour faire fonctionner votre compte, enregistrer vos plans et vous répondre. Nous ne vendons pas vos données, n'affichons pas de publicité et ne les partageons pas avec des annonceurs.</p>
+    <h2>Où elles sont stockées</h2>
+    <p>Les comptes et les données sont stockés chez <a href="https://supabase.com/privacy">Supabase</a>, notre base de données et service de connexion. La connexion Google est fournie par Google selon sa <a href="https://policies.google.com/privacy">politique de confidentialité</a>. Le site lui-même est hébergé sur GitHub Pages.</p>
+    <h2>Vos choix</h2>
+    <ul>
+      <li>Vous pouvez télécharger une copie de vos données depuis les réglages de votre compte.</li>
+      <li>Vous pouvez supprimer votre compte à tout moment depuis ces réglages. Cela supprime définitivement le compte et les plans enregistrés.</li>
+      <li>Si vous vous êtes connecté avec Google, vous pouvez aussi retirer l'accès de Mezanety sur <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+    </ul>
+    <h2>Cookies et stockage</h2>
+    <p>Nous gardons votre connexion, votre langue et les pages enregistrées dans votre navigateur pour que le site soit rapide et fonctionne hors ligne. Nous n'utilisons pas de cookies de suivi ou de publicité.</p>
+    <h2>Contact</h2>
+    <p>Une question sur votre vie privée ? Utilisez la <a href="contact.html">page de contact</a>.</p>
+  </section>
+</main>
+<script>
+{
+  const pick = l => {
+    l = l === "ar" || l === "fr" ? l : "en";
+    document.querySelectorAll("section[data-l]").forEach(s => s.hidden = s.dataset.l !== l);
+    document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+    document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.title = { en: "Mezanety – Privacy Policy", ar: "ميزانيتي – سياسة الخصوصية", fr: "Mezanety – Confidentialité" }[l];
+    return l;
+  };
+  let l = null;
+  try { l = new URLSearchParams(location.search).get("mzl"); } catch (e) {}
+  if (!l) try { l = localStorage.getItem("mezanety-lang"); } catch (e) {}
+  pick(l);
+  document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => {
+    const v = pick(b.dataset.l); try { localStorage.setItem("mezanety-lang", v); } catch (e) {}
+  }));
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
 </body>
 </html>

@@ -157,7 +157,10 @@ const MZ = (() => {
       return { items: rows.map(r => ({ ...r, price: +r.price, updatedAt: r.updated_at })), updated: updated ? updated.slice(0, 10) : "" };
     },
     async me() {
-      const { data: { session } } = await sb.auth.getSession(); const au = session && session.user; if (!au) return null;
+      // an old sign-in saved in this browser that Supabase no longer knows: forget it quietly and carry on signed out
+      const { data: { session }, error: sErr } = await sb.auth.getSession();
+      if (sErr) { try { await sb.auth.signOut({ scope: "local" }); } catch (e) {} return null; }
+      const au = session && session.user; if (!au) return null;
       let p = (await sb.from("profiles").select("name,role,plan,prefs,trial_used").eq("id", au.id).maybeSingle()).data;
       if (!p) { const name = (au.user_metadata && (au.user_metadata.name || au.user_metadata.full_name)) || (au.email || "").split("@")[0];
         p = { name, role: "user", plan: "free", prefs: null }; }

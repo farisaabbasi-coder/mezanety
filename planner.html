@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="description" content="Enter your budget and family size and get a full Egyptian meal plan and shopping list that fits.">
-<meta name="theme-color" content="#d93d22">
+<meta name="theme-color" content="#d93d22" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111814" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mezanety – Meal Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=121">
+<link rel="stylesheet" href="style.css?v=125">
 <script src="i18n.js?v=121"></script>
-<script src="i18n-ar.js?v=121"></script>
-<script src="i18n-fr.js?v=121"></script>
+<script src="i18n-ar.js?v=125"></script>
+<script src="i18n-fr.js?v=125"></script>
 <script src="i18n-v6.js?v=121"></script>
-<script src="splash.js?v=121"></script>
+<script src="splash.js?v=122"></script>
 <meta property="og:title" content="Mezanety – Meal Planner">
 <meta property="og:description" content="Enter your budget and family size and get a full Egyptian meal plan and shopping list that fits.">
 <meta property="og:type" content="website">
@@ -22,6 +23,12 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/logo-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mezanety">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <style>
 .planner{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
@@ -201,14 +208,14 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
     </div>
   </form>
 </dialog>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
 <script src="data.js?v=121"></script>
 <script src="planner-core.js?v=121"></script>
-<script src="api.js?v=121"></script>
+<script src="api.js?v=122"></script>
 <script src="account.js?v=121"></script>
 <script src="helper.js?v=121"></script>
 <script src="motion.js?v=121"></script>
-<script src="common.js?v=121"></script>
+<script src="common.js?v=124"></script>
 <script src="app.js?v=121"></script>
 <script src="search.js?v=121"></script>
 <script>
@@ -355,7 +362,7 @@ MZ.ready(() => {
       <div class="days" id="days">${days}</div>${o.days > 1 ? `<div class="daydots" aria-hidden="true">${plan.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : ""}
       <section class="shop" id="list" aria-labelledby="listT">
         <div class="listhead"><h2 id="listT" style="margin:0">${t("Shopping list")}</h2>
-          <div class="resbtns"><button class="btn ghost small" type="button" id="shopMode" aria-pressed="false">${t("Shopping mode")}</button><button class="btn ghost small" type="button" id="share">${t("Share")}</button><button class="btn ghost small" type="button" id="copy">${t("Copy")}</button><button class="btn ghost small" type="button" id="printList">${t("Print")}</button></div></div>
+          <div class="resbtns"><button class="btn ghost small" type="button" id="shopMode" aria-pressed="false">${t("Shopping mode")}</button><button class="btn ghost small" type="button" id="share">${t("Share")}</button><button class="btn ghost small wa" type="button" id="wa">${t("WhatsApp")}</button><button class="btn ghost small" type="button" id="copy">${t("Copy")}</button><button class="btn ghost small" type="button" id="printList">${t("Print")}</button></div></div>
         <p class="muted small">${t("Amounts are rounded up to what you can buy. Prices were checked on 30 Nov 2026; your shop may differ a little.")} ${t("Tick items as you shop. Your list stays on this phone.")}</p>
         ${extras.recipes.length ? `<div class="sl-extra"><span>${t("Also on this list: ingredients for {x}.", {x: extras.recipes.map(r => { const x = recipes.find(y => y.id === r.id) || RECIPES.find(y => y.id === r.id); return x ? esc(x.name.replace(/ (with|&) bread$/, "")) + " (" + t("{n} servings", {n: r.n}) + ")" : ""; }).filter(Boolean).join(t(", "))})}</span><button class="btn ghost small" type="button" id="clearExtras">${t("Take them off")}</button></div>` : ""}
         <div class="shopbar" id="shopbar" aria-live="polite"></div>
@@ -423,26 +430,67 @@ MZ.ready(() => {
       $("slName").value = ""; $("slPrice").value = ""; $("slName").focus();
     });
     paintList();
-    const listText = () => {
-      const rows = rowsOf().filter(x => !x.have);
-      return t("Mezanety shopping list") + "\n" + rows.map(x => `- ${x.it.name} (${x.it.ar}): ${x.label} ≈ ${egp(x.cost)}`).join("\n")
-        + (sh.custom.length ? "\n" + sh.custom.map(c => `- ${c.name}${+c.price ? " ≈ " + egp(+c.price) : ""}`).join("\n") : "")
-        + "\n" + t("Total") + ` ≈ ${egp(totalOf(rowsOf()))}`;
+    // the list as tidy text, grouped like the shop, ready for WhatsApp (*bold* works there) and notes apps
+    const listText = (left) => {
+      const got = new Set(left ? sh.got : []);
+      const rows = rowsOf().filter(x => !x.have && !got.has(x.id)), custom = sh.custom.filter(c => !got.has(c.id));
+      const sum = rows.reduce((n, x) => n + x.cost, 0) + custom.reduce((n, c) => n + (+c.price || 0), 0);
+      const day = new Date().toLocaleDateString(LANG === "ar" ? "ar-EG" : LANG === "fr" ? "fr-FR" : "en-GB", {day: "numeric", month: "short"});
+      const out = [`*${t("Mezanety shopping list")}*${left ? " · " + t("Still to buy") : ""} · ${day}`,
+        `${t("{n} people", {n: people})} · ${t("Budget")} ${egp(budget)}`];
+      let cat = "";
+      for (const x of rows) {
+        if (x.it.cat !== cat) { cat = x.it.cat; out.push("", `*${t(cat)}*`); }
+        out.push(`☐ ${x.it.name} (${x.it.ar}) · ${x.label} · ${egp(x.cost)}`);
+      }
+      if (custom.length) { out.push("", `*${t("Your items")}*`); custom.forEach(c => out.push(`☐ ${c.name}${+c.price ? " · " + egp(+c.price) : ""}`)); }
+      out.push("", `*${t("Total")}: ${egp(sum)}*`);
+      if (!left) { const after = budget - sum; out.push(`${t(after < 0 ? "Over budget by" : "Budget left after shopping")}: ${egp(Math.abs(after))}`); }
+      out.push("", "farisaabbasi-coder.github.io/mezanety");
+      return out.join("\n");
     };
+    // a clean printed sheet: just the list, with boxes to tick by pen
+    function printSheet(){
+      const rows = rowsOf().filter(x => !x.have), sum = totalOf(rowsOf()), after = budget - sum;
+      const day = new Date().toLocaleDateString(LANG === "ar" ? "ar-EG" : LANG === "fr" ? "fr-FR" : "en-GB", {day: "numeric", month: "long", year: "numeric"});
+      let body = "", cat = "";
+      for (const x of rows) {
+        if (x.it.cat !== cat) { if (cat) body += `</tbody></table></section>`; cat = x.it.cat;
+          body += `<section class="ps-cat"><h3>${esc(t(cat))}</h3><table><tbody>`; }
+        body += `<tr><td class="ps-box"></td><td class="ps-n"><b>${esc(x.it.name)}</b> <span lang="ar">${esc(x.it.ar)}</span></td><td class="ps-q">${esc(x.label)}</td><td class="ps-c">${esc(egp(x.cost))}</td></tr>`;
+      }
+      if (cat) body += `</tbody></table></section>`;
+      if (sh.custom.length) body += `<section class="ps-cat"><h3>${esc(t("Your items"))}</h3><table><tbody>${sh.custom.map(c => `<tr><td class="ps-box"></td><td class="ps-n"><b>${esc(c.name)}</b></td><td class="ps-q"></td><td class="ps-c">${+c.price ? esc(egp(+c.price)) : ""}</td></tr>`).join("")}</tbody></table></section>`;
+      let el = document.getElementById("printSheet"); if (!el) { el = document.createElement("div"); el.id = "printSheet"; document.body.appendChild(el); }
+      el.innerHTML = `<header class="ps-head"><img src="logo-icon.png?v=3" width="44" height="44" alt=""><div><h2>${esc(t("Shopping list"))}</h2>
+          <p>${esc(day)} · ${esc(t("{n} people", {n: people}))} · ${esc(t("Budget"))} ${esc(egp(budget))}</p></div><span class="ps-brand">ميزانيتي</span></header>
+        <div class="ps-cols">${body}</div>
+        <div class="ps-foot"><span>${esc(t("List total"))} <b>${esc(egp(sum))}</b></span><span>${esc(t(after < 0 ? "Over budget by" : "Budget left after shopping"))} <b>${esc(egp(Math.abs(after)))}</b></span></div>
+        <p class="ps-note">${esc(t("Prices were checked on 30 Nov 2026; your shop may differ a little."))} · farisaabbasi-coder.github.io/mezanety</p>`;
+      document.documentElement.classList.add("print-list");
+      const done = () => { document.documentElement.classList.remove("print-list"); removeEventListener("afterprint", done); };
+      addEventListener("afterprint", done); print(); setTimeout(done, 60000);
+    }
     $("clearExtras")?.addEventListener("click", () => { store("extras", {items: {}, recipes: []}); render(lastO, true); toast(t("Recipe ingredients taken off your list"), "ok"); });
-    $("shopMode").addEventListener("click", e => { const on = document.body.classList.toggle("shopping"); e.currentTarget.setAttribute("aria-pressed", on); if (on) $("list").scrollIntoView({behavior: Motion.calm ? "auto" : "smooth"}); });
+    // Shopping mode keeps the screen on (where the phone allows it), and takes it back if the page was hidden and shown again
+    let wake = null;
+    const keepAwake = async on => { try { if (on && "wakeLock" in navigator) { wake = await navigator.wakeLock.request("screen"); } else if (wake) { await wake.release(); wake = null; } } catch (e) { wake = null; } };
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && document.body.classList.contains("shopping") && !wake) keepAwake(true); });
+    $("shopMode").addEventListener("click", e => { const on = document.body.classList.toggle("shopping"); e.currentTarget.setAttribute("aria-pressed", on); keepAwake(on); if (on && "wakeLock" in navigator) toast(t("Screen stays on while you shop")); if (on) $("list").scrollIntoView({behavior: Motion.calm ? "auto" : "smooth"}); });
     $("share").addEventListener("click", async () => {
       const text = listText();
       if (navigator.share) { try { await navigator.share({title: t("Mezanety shopping list"), text}); } catch (e) {} return; }
       open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
     });
+    // one tap: open WhatsApp with what is still to buy (ticked items are left out)
+    $("wa").addEventListener("click", () => { location.href = "https://wa.me/?text=" + encodeURIComponent(listText(true)); });
     $("copy").addEventListener("click", async e => {
       const b = e.currentTarget;
       try { await navigator.clipboard.writeText(listText()); b.textContent = t("Copied!"); }
       catch(err){ b.textContent = t("Copy not allowed here"); }
       setTimeout(() => b.textContent = t("Copy"), 2000);
     });
-    $("printList").addEventListener("click", () => { if (MZ.isPaid()) print(); else { toast(t("Printing the plan and list is part of Plus")); Account.trial("plus"); } });
+    $("printList").addEventListener("click", () => { if (MZ.isPaid()) printSheet(); else { toast(t("Printing the plan and list is part of Plus")); Account.trial("plus"); } });
 
     // fixes offered when a plan is over budget
     $("out").querySelectorAll("[data-fix]").forEach(b => b.addEventListener("click", () => {

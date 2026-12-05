@@ -185,7 +185,10 @@ const Splash = (() => {
     const lg = window.__mzl || MZLang.get(); if (lg && lg !== "en" && url.origin === location.origin) url.searchParams.set("mzl", lg);
     href = url.href;
     const k = keyOf(url.pathname);
-    if (!k || !P[k] || url.origin !== location.origin || reduce() || !Element.prototype.animate || doc.classList.contains("going")) { location.href = href; return; }
+    // the cover only plays for things pressed on the home page itself; menus, the bottom tab bar and the footer go straight there
+    const fromBar = !!(from && from.closest && from.closest(".tabbar, nav, footer"));
+    const onHome = keyOf(location.pathname) === "index";
+    if (fromBar || !onHome || !k || !P[k] || url.origin !== location.origin || reduce() || !Element.prototype.animate || doc.classList.contains("going")) { location.href = href; return; }
     const p = P[k], cover = document.createElement("div");
     cover.className = "go-cover"; cover.style.background = grad(p);
     cover.innerHTML = `${svg(p, true)}<b>${nameOf(p)}</b>`;

@@ -526,7 +526,13 @@ MZ.ready(() => {
           if (b.dataset.tb === "go" && cur) {
             let copied = false; try { await navigator.clipboard.writeText(tbWord(cur)); copied = true; } catch (er) {}
             const br = tbBranch.get(), shelf = TB_SHELF[cur.id];
-            window.open(br ? tbBranch.url(br, shelf) : TALABAT, "_blank", "noopener");
+            if (br) window.open(tbBranch.url(br, shelf), "_blank", "noopener");
+            else if (matchMedia("(pointer: coarse)").matches) {
+              // phones: open the Talabat app itself (its links only open the app's home, so the name is pasted into its search);
+              // if the app isn't there, the page is still showing after a moment, so open the website instead
+              const t0 = Date.now(); location.href = "talabat://";
+              setTimeout(() => { if (document.visibilityState === "visible" && Date.now() - t0 < 3000) window.open(TALABAT, "_blank", "noopener"); }, 1600);
+            } else window.open(TALABAT, "_blank", "noopener");
             const hint = dlg.querySelector(".tb-hint");
             if (hint) hint.textContent = br && shelf ? t("Opened the right shelf. Tap + on the one you want.") : copied ? t("Copied. In Talabat, tap search and paste.") : t("In Talabat, search for: {x}", {x: tbWord(cur)});
             return;

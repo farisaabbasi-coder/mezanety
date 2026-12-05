@@ -1,3 +1,5 @@
+/* after the first page of a visit, pages open crisply: the entrance animations play once per visit, not on every click */
+try { if (sessionStorage.getItem("mz-seen")) document.documentElement.classList.add("seen"); sessionStorage.setItem("mz-seen", "1"); } catch (e) {}
 /* light / dark: set before anything draws, so the page never flashes the wrong colours */
 /* the choice is kept in three places, because some previews and private windows block localStorage;
    window.name lives on in the same tab from page to page even then */

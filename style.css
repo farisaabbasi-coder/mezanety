@@ -2020,3 +2020,9 @@ html{overflow-x:hidden}
 .cook .flame path:nth-child(2){animation-delay:.12s}.cook .flame path:nth-child(3){animation-delay:.22s}
 @keyframes cookFlame{from{transform:scale(1,1)}to{transform:scale(.88,1.14)}}
 @media (prefers-reduced-motion:reduce){.cook{display:none}}
+
+/* Later pages of a visit open crisply: no staggered title entrance, a quicker cross-fade (the menu pill still glides) */
+html.seen .page-head .wrap>div>*,html.seen .hero>div:first-child>*,html.seen .page-head .wrap>div,html.seen .hero>div:first-child{animation:none}
+::view-transition-new(root){animation:vtIn .2s var(--ease-out) both}
+::view-transition-old(root){animation:vtOut .12s var(--ease-in) both}
+@keyframes vtIn{from{opacity:0}}

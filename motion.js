@@ -37,6 +37,7 @@ const Motion = (() => {
       el.dataset.rv = 1;
       const r = el.getBoundingClientRect();
       if (r.top < innerHeight * 0.92 && r.bottom > 0 && performance.now() > 2500) continue;   // already on screen later on: leave it alone
+      if (r.top < innerHeight * 0.92 && r.bottom > 0 && document.documentElement.classList.contains("seen")) continue;   // later pages of a visit: what's on screen is simply there
       const n = groups.get(el.parentElement) || 0; groups.set(el.parentElement, n + 1);
       el.style.setProperty("--i", Math.min(n, 7));
       el.classList.add("rv");

@@ -1,42 +1,64 @@
-/* Mezanety offline support.
-   - Pages and files are fetched fresh from the internet first, so updates you commit show up right away.
-   - Each copy is saved; when there is no connection, the saved copy is used instead.
-   - Accounts, Supabase and /api/ requests are never saved here. */
-const CACHE = "mezanety-v3";
-const CORE = [
-  "./", "index.html", "planner.html", "prices.html", "recipes.html", "about.html",
-  "contact.html", "subscribe.html", "privacy.html", "style.css", "data/prices.json",
-  "favicon.png", "logo-icon.png", "icon-192.png"
-];
+/* Mezanety offline support and speed.
+   - Pages open from the copy saved on this device straight away, and the newest version is fetched in the background
+     for the next visit (so a page change takes effect after one more click or refresh; Ctrl+Shift+R gets it at once).
+   - Files with a version in their address (style.css?v=130, app.js?v=124, the Supabase library) never change,
+     so they come from the saved copy without asking the internet at all.
+   - The Google fonts are saved too, because every page waits for them before it shows.
+   - Accounts, Supabase data and /api/ requests are never saved here. */
+const CACHE = "mezanety-v5";
 
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting()));
-});
-
+self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
     .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
+const save = (req, res) => { if (res && res.ok && res.type !== "opaque") { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; };
+
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   const sameSite = url.origin === location.origin;
-  const supabaseLib = url.hostname === "cdn.jsdelivr.net" && url.pathname.includes("@supabase/supabase-js");
-  if (!sameSite && !supabaseLib) return;          // Supabase database, Google sign-in, fonts: leave alone
+  const supabaseLib = url.hostname === "cdn.jsdelivr.net" && url.pathname.includes("@supabase/supabase-js@");
+  const fonts = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
+  if (!sameSite && !supabaseLib && !fonts) return;       // Supabase data and Google sign-in: leave alone
   if (sameSite && url.pathname.includes("/api/")) return;
 
-  e.respondWith(
-    fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+  // pages: the saved copy at once, the fresh one saved for next time
+  if (req.mode === "navigate") {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      const key = url.origin + url.pathname;              // ?mzl=ar or ?code=… still open the same saved page
+      const saved = await cache.match(key);
+      const fresh = fetch(req).then(res => { if (res.ok) cache.put(key, res.clone()); return res; });
+      if (saved) { e.waitUntil(fresh.catch(() => {})); return saved; }
+      try { return await fresh; }
+      catch (err) { return (await cache.match(url.origin + url.pathname.replace(/[^/]*$/, "index.html"))) || Response.error(); }
+    })());
+    return;
+  }
+
+  // the fonts' stylesheet and font files: saved copy first (the page waits for the stylesheet before it shows)
+  if (fonts) {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res && (res.ok || res.type === "opaque")) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
-    }).catch(async () => {
-      const hit = await caches.match(req) || await caches.match(req, { ignoreSearch: true });
-      if (hit) return hit;
-      if (req.mode === "navigate") return (await caches.match("index.html")) || Response.error();
-      return Response.error();
-    })
-  );
+    })));
+    return;
+  }
+
+  // versioned files never change: saved copy first, internet only the first time
+  if (supabaseLib || url.searchParams.has("v")) {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => save(req, res))));
+    return;
+  }
+
+  // everything else on the site (prices.json, pictures): saved copy at once, refreshed in the background
+  e.respondWith(caches.match(req).then(hit => {
+    const fresh = fetch(req).then(res => save(req, res));
+    if (hit) { e.waitUntil(fresh.catch(() => {})); return hit; }
+    return fresh;
+  }));
 });

@@ -1961,3 +1961,9 @@ html .btn.wa{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,
   #printSheet .ps-note{margin-top:8px;color:#777;font-size:8.5pt}
 }
 .sl-have{min-height:40px;padding-inline:10px}
+
+/* Phones: the top bar's blur trapped the menu and language sheets inside the bar (a blur makes the bar the box
+   that "fixed" things are placed in), so the sheets hung above the screen. A solid bar lets them sit on the screen's bottom. */
+@media(max-width:760px){
+  nav.top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bg)!important}
+}

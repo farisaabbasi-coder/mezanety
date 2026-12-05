@@ -5,7 +5,7 @@
      so they come from the saved copy without asking the internet at all.
    - The Google fonts are saved too, because every page waits for them before it shows.
    - Accounts, Supabase data and /api/ requests are never saved here. */
-const CACHE = "mezanety-v5";
+const CACHE = "mezanety-v6";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => {
@@ -32,7 +32,8 @@ self.addEventListener("fetch", e => {
       const cache = await caches.open(CACHE);
       const key = url.origin + url.pathname;              // ?mzl=ar or ?code=… still open the same saved page
       const saved = await cache.match(key);
-      const fresh = fetch(req).then(res => { if (res.ok) cache.put(key, res.clone()); return res; });
+      // always check with GitHub itself (not the browser's 10-minute copy), so an upload shows up on the next click
+      const fresh = fetch(req.url, {cache: "no-cache", credentials: "same-origin", redirect: "follow"}).then(res => { if (res.ok) cache.put(key, res.clone()); return res; });
       if (saved) { e.waitUntil(fresh.catch(() => {})); return saved; }
       try { return await fresh; }
       catch (err) { return (await cache.match(url.origin + url.pathname.replace(/[^/]*$/, "index.html"))) || Response.error(); }

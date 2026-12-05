@@ -7,6 +7,33 @@ const Motion = (() => {
   /* ---------- the red pill behind the current page in the menu (it glides to the next page) ---------- */
   const on = document.querySelector(".links a.on");
   if (on && !on.querySelector(".navpill")) { const p = document.createElement("span"); p.className = "navpill"; p.setAttribute("aria-hidden", "true"); on.prepend(p); }
+  // the pill slides from the menu item you came from: its old place is saved when a menu link is clicked,
+  // and the new pill starts there and moves home (only a small transform, so it is smooth on any computer)
+  try {
+    const was = JSON.parse(sessionStorage.getItem("mz-pill") || "null"); sessionStorage.removeItem("mz-pill");
+    const links = document.getElementById("links"), pill = on && on.querySelector(".navpill");
+    if (was && pill && links && !calm && Date.now() - was.at < 4000 && innerWidth > 980) {
+      // a light glide slides BEHIND the words from where you came from; when it lands, the solid pill appears
+      on.classList.add("pill-moving");                // the word stays dark and readable until it lands
+      requestAnimationFrame(() => {                    // measured just before the first frame, when the menu bar is complete
+        const box = links.getBoundingClientRect(), r = on.getBoundingClientRect();
+        if (!r.width || Math.abs(was.left - r.left) < 3) { on.classList.remove("pill-moving"); return; }
+        const g = document.createElement("span"); g.className = "navglide"; g.setAttribute("aria-hidden", "true");
+        g.style.left = (was.left - box.left) + "px"; g.style.width = was.width + "px"; g.style.top = (r.top - box.top) + "px"; g.style.height = r.height + "px";
+        links.prepend(g);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          g.style.transform = `translateX(${r.left - was.left}px) scaleX(${r.width / was.width})`;
+          const land = () => { on.classList.remove("pill-moving"); g.classList.add("gone"); setTimeout(() => g.remove(), 200); };
+          g.addEventListener("transitionend", land, { once: true }); setTimeout(land, 600);
+        }));
+      });
+    }
+  } catch (e) {}
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("#links a"); const cur = document.querySelector("#links a.on");
+    if (!a || !cur || a === cur) return;
+    const r = cur.getBoundingClientRect(); try { sessionStorage.setItem("mz-pill", JSON.stringify({left: r.left, width: r.width, at: Date.now()})); } catch (er) {}
+  }, true);
 
   /* ---------- the phone menu: links arrive one after another ---------- */
   document.querySelectorAll(".links a").forEach((a, i) => a.style.setProperty("--i", i));

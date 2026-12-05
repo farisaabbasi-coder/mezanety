@@ -280,5 +280,5 @@ const App = (() => {
     });
     try { const m = sessionStorage.getItem("mz-owner-msg"); if (m) { sessionStorage.removeItem("mz-owner-msg"); setTimeout(() => toast(t(m === "on" ? "Owner mode on: every feature is unlocked in this browser" : "Owner mode off"), m === "on" ? "ok" : undefined), 600); } } catch (e) {}
   });
-  return { page, svg, sync };
+  return { page, svg, sync, themeButton };
 })();

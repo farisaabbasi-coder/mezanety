@@ -9,8 +9,8 @@
 <title>Mezanety – Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=131">
-<script src="i18n.js?v=121"></script>
+<link rel="stylesheet" href="style.css?v=135">
+<script src="i18n.js?v=122"></script>
 <script>/* the Arabic or French words load only for people reading in that language */
 if (LANG === "ar") document.write('<script src="i18n-ar.js?v=128"><\/script><script src="i18n-v6.js?v=121"><\/script>');
 else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=128"><\/script><script src="i18n-v6.js?v=121"><\/script>');</script>
@@ -297,10 +297,10 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=128"><\/script
 <script src="api.js?v=123"></script>
 <script src="account.js?v=122"></script>
 <script src="helper.js?v=121"></script>
-<script src="motion.js?v=122"></script>
+<script src="motion.js?v=128"></script>
 <script src="common.js?v=124"></script>
-<script src="app.js?v=121"></script>
-<script src="search.js?v=121"></script>
+<script src="app.js?v=122"></script>
+<script src="search.js?v=122"></script>
 <script>
 MZ.ready(() => {
   const $ = id => document.getElementById(id);
@@ -454,6 +454,8 @@ MZ.ready(() => {
   lc.textContent = st.source === "api" ? t("Live from the Mezanety API") : t("Prices from late November 2026");
 });
 </script>
+<script>/* finish the menu bar now, so it is complete before the page first shows (no jump) */
+try { window.MZLangMenu && MZLangMenu(); App.themeButton && App.themeButton(); QuickSearch.button && QuickSearch.button(); } catch (e) {}</script>
 <i id="mz-end" hidden></i>
 </body>
 </html>

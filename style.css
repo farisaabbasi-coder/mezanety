@@ -2026,3 +2026,25 @@ html.seen .page-head .wrap>div>*,html.seen .hero>div:first-child>*,html.seen .pa
 ::view-transition-new(root){animation:vtIn .2s var(--ease-out) both}
 ::view-transition-old(root){animation:vtOut .12s var(--ease-in) both}
 @keyframes vtIn{from{opacity:0}}
+
+/* Page switches: no whole-page snapshot blending (it glitched in some Chrome setups). The menu bar stays still,
+   the content fades in quickly, and the menu pill slides over (motion.js). */
+@view-transition{navigation:none}
+html.seen main,html.seen .page-head{animation:pageIn .16s ease-out both}
+@keyframes pageIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){html.seen main,html.seen .page-head{animation:none}}
+/* the sliding pill is the only background of the current menu item (no second pill waiting at the destination);
+   while it slides, the destination word stays readable in normal ink */
+:root:root body .links a.on:has(> .navpill){background:transparent!important;box-shadow:none!important}
+:root:root body .links a.on.pill-moving{color:var(--ink)!important}
+:root:root body .links a.on.pill-moving .navpill{opacity:0}
+:root:root body .links a.on .navpill{transition:opacity .14s ease-out}
+:root:root body .links a.on{transition:color .14s ease-out}
+/* the glide: a light pill behind the menu words that slides from the last page's item to this one */
+@media(min-width:981px){
+  .links{position:relative}
+  .links a{z-index:1}
+  .navglide{position:absolute;border-radius:999px;background:color-mix(in srgb,var(--board) 16%,transparent);
+    transform-origin:0 50%;transition:transform .3s cubic-bezier(.3,.9,.3,1),opacity .18s ease-out;pointer-events:none;z-index:0}
+  .navglide.gone{opacity:0}
+}

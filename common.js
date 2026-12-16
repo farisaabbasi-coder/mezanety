@@ -124,3 +124,27 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
       .observe(document.body, { childList: true, subtree: true, characterData: false });
   });
 })();
+
+// Top bar: if everything doesn't fit on one line, squeeze it in steps (nav1 → nav3) instead of letting items overlap.
+(() => {
+  const H = document.documentElement;
+  function fits() {
+    const w = document.querySelector("nav.top .wrap"); if (!w) return true;
+    const kids = [...w.children].filter(e => e.offsetWidth);
+    const used = kids.reduce((s, e) => s + e.getBoundingClientRect().width, 0);
+    const gap = parseFloat(getComputedStyle(w).columnGap) || 0;
+    const links = document.getElementById("links");
+    const linksOver = links && links.scrollWidth > links.clientWidth + 1;
+    return used + gap * (kids.length - 1) <= w.clientWidth + 1 && !linksOver;
+  }
+  function fit() {
+    H.classList.remove("nav1", "nav2", "nav3");
+    if (innerWidth <= 980) return;
+    for (const c of ["nav1", "nav2", "nav3"]) { if (fits()) return; H.classList.add(c); }
+  }
+  let raf = 0; const go = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
+  addEventListener("resize", go); addEventListener("load", go);
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go) : go();
+  new MutationObserver(go).observe(document.documentElement, { subtree: true, childList: true, attributeFilter: ["lang", "dir"] });
+  if (document.fonts) document.fonts.ready.then(go);
+})();

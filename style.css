@@ -2109,3 +2109,15 @@ nav.top .logo img{flex:0 0 auto;aspect-ratio:1/1;object-fit:contain;height:auto}
   nav.top .acctBtn{padding:0;width:42px;justify-content:center}
   nav.top .langDD .langBtn2,nav.top .langDD>button{padding-inline:10px}
 }
+/* nav squeezes itself in steps when it doesn't fit (set by common.js) */
+@media(min-width:981px){
+  nav.top .links{justify-content:safe center}
+  nav.top .logo{flex-shrink:0!important}
+  html.nav1 nav.top .acctBtn .nm,html.nav1 nav.top .acctBtn .pb{display:none}
+  html.nav1 nav.top .acctBtn{padding:0;width:42px;justify-content:center}
+  html.nav1 nav.top .links>a{padding-inline:8px}
+  html.nav2 nav.top .links>a{padding-inline:6px;font-size:14px}
+  html.nav2 nav.top .wrap{gap:6px}
+  html.nav3 nav.top .links>a.installLink{display:none}
+  html.nav3 nav.top .links>a{padding-inline:5px;font-size:13.5px}
+}

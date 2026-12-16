@@ -2080,3 +2080,32 @@ html[dir=rtl].soft-in body > :not(.tabbar):not(nav.top):not(.aiFab):not(.aiPanel
 @keyframes softIn{from{opacity:0;filter:blur(8px);transform:translateX(18px)}to{opacity:1;filter:none;transform:none}}
 @keyframes softInR{from{opacity:0;filter:blur(8px);transform:translateX(-18px)}to{opacity:1;filter:none;transform:none}}
 @media (prefers-reduced-motion:reduce){html.soft-out body > *,html.soft-in body > *{transition:none!important;animation:none!important;filter:none!important;transform:none!important;opacity:1!important}}
+
+/* nav fix: logo keeps its shape, links centred with even gaps */
+nav.top .logo{flex:0 0 auto}
+nav.top .logo img{flex:0 0 auto;aspect-ratio:1/1;object-fit:contain;height:auto}
+@media(min-width:981px){
+  nav.top .wrap{justify-content:space-between}
+  nav.top .links{flex:1 1 auto;display:flex;justify-content:center;align-items:center;gap:4px;min-width:0}
+  nav.top .links>a{white-space:nowrap;padding-inline:12px}
+  nav.top .links>a.sub{margin-inline-start:6px}
+}
+@media(min-width:981px){
+  nav.top .wrap{max-width:min(1480px,calc(100% - 48px));gap:10px}
+  nav.top .links>a{flex:0 0 auto}
+  nav.top .qsBtn{width:42px;padding:0;justify-content:center;flex:0 0 auto}
+  nav.top .qsBtn>:not(svg){display:none}
+  nav.top .acctBtn,nav.top .themeBtn,nav.top .langDD{flex:0 0 auto}
+}
+@media(min-width:981px) and (max-width:1260px){
+  nav.top .links>a{padding-inline:8px;font-size:15px}
+  nav.top .acctBtn .nm{display:none}
+}
+@media(min-width:981px) and (max-width:1120px){
+  nav.top .wrap{gap:6px;max-width:calc(100% - 24px)}
+  nav.top .links{gap:0}
+  nav.top .links>a{padding-inline:7px;font-size:14px}
+  nav.top .acctBtn .pb{display:none}
+  nav.top .acctBtn{padding:0;width:42px;justify-content:center}
+  nav.top .langDD .langBtn2,nav.top .langDD>button{padding-inline:10px}
+}

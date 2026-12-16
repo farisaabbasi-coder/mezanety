@@ -272,7 +272,7 @@ const App = (() => {
     themeButton(); tabBar(); langSheet(); openAccess(); enhanceForms(); family();
     // on a static copy (GitHub Pages) say plainly what needs the Node.js server
     if (typeof MZ !== "undefined") MZ.ready(() => {
-      if (MZ.state.mode === "server") return;
+      if (MZ.online()) return;
       const bar = document.querySelector(".foot-bar"); if (!bar || bar.querySelector(".staticnote")) return;
       const n = document.createElement("p"); n.className = "staticnote";
       n.textContent = t("This is the static demo: plans, lists and accounts stay in this browser, and prices come from the saved copy. Accounts in a database, saved plans on every device, price editing and the Claude AI helper need the Node.js server.");
@@ -280,5 +280,5 @@ const App = (() => {
     });
     try { const m = sessionStorage.getItem("mz-owner-msg"); if (m) { sessionStorage.removeItem("mz-owner-msg"); setTimeout(() => toast(t(m === "on" ? "Owner mode on: every feature is unlocked in this browser" : "Owner mode off"), m === "on" ? "ok" : undefined), 600); } } catch (e) {}
   });
-  return { page, svg, sync };
+  return { page, svg, sync, themeButton };
 })();

@@ -25,6 +25,10 @@ const LIMITS = {
   family: { days: 30, saved: 1000, plansPerWeek: 1000, recipes: 1000 },
 };
 const WEEK = 7 * 864e5;
+/* CLOUD: the online part on Supabase (accounts, Google sign-in, saved plans, messages, the public Prices API).
+   The anon key is public by design: what it may do is limited by the database rules in supabase/schema.sql.
+   Leave url empty to run without it (then the site works as before: server.js, or the demo in this browser). */
+const CLOUD = { url: "https://ogtmztwoxequcncpfcxm.supabase.co", key: "sb_publishable_IcWT3IfwFMJYs4FcXwKQ6w_D_lcONEu", ai: true };
 const TRIAL_DAYS = 14;
 
 const MZ = (() => {
@@ -56,10 +60,17 @@ const MZ = (() => {
     }
     state.updated = d.updated || "";
   }
+  // the last prices and account seen in this browser, so the next page can draw at once (Supabase is checked right after)
+  const snap = {
+    get(k){ try { const v = JSON.parse(localStorage.getItem("mz-snap-" + k)); return v && v.at > Date.now() - 7 * 864e5 ? v : null; } catch (e) { return null; } },
+    set(k, data){ try { localStorage.setItem("mz-snap-" + k, JSON.stringify({at: Date.now(), data})); } catch (e) {} },
+    clear(k){ try { localStorage.removeItem("mz-snap-" + k); } catch (e) {} }
+  };
   async function loadPrices() {
     if (typeof ITEM === "undefined") return;
     try {
       if (state.mode === "server") { applyPrices(await call("GET", "api/prices")); state.source = "api"; return; }
+      if (state.mode === "cloud") { const pr = await cloud.prices(); applyPrices(pr); state.source = "api"; snap.set("prices", pr); return; }
       applyPrices(await call("GET", "data/prices.json")); state.source = "copy";
     } catch (e) { state.source = "built-in"; }
   }
@@ -79,16 +90,42 @@ const MZ = (() => {
     },
   };
   const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  // username accounts: Supabase needs an email, so a username becomes a hidden address that never gets mail
+  const UDOM = "@users.mezanety.app";
+  const toLogin = x => { x = String(x || "").trim().toLowerCase(); if (x.includes("@")) return x;
+    if (!/^[a-z0-9._-]{3,20}$/.test(x)) throw new Error(t("Usernames need 3 to 20 English letters or numbers (you can also use . _ -)"));
+    return x + UDOM; };
+  const shown = e => String(e || "").endsWith(UDOM) ? "@" + e.slice(0, -UDOM.length) : e;
 
+  let sb = null;   // the Supabase client, in cloud mode
+  const loadScript = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   async function detect() {
+    // the Node.js server (when it runs next to the site) wins; otherwise Supabase if it is set up
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    if (CLOUD.url && CLOUD.key && !(local && await serverUp())) {
+      try {
+        if (!window.supabase) await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js");
+        sb = window.supabase.createClient(CLOUD.url, CLOUD.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" } });
+        state.mode = "cloud"; state.ai = !!CLOUD.ai;
+        // signing in or out in another tab, or coming back from Google, updates this page too
+        sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT" || ev === "USER_UPDATED") { const had = state.user && state.user.email; loadMe().then(() => { if ((state.user && state.user.email) !== had) changed(); }); } });
+        return;
+      } catch (e) { sb = null; state.mode = "offline"; }
+    }
+    if (state.mode === "server") return;
     // GitHub Pages and opening the file directly have no server, so there is nothing to ask
     if (location.protocol === "file:" || location.hostname.endsWith("github.io")) return;
     // a static copy (GitHub Pages, a preview or a file) has no server, so don't ask and leave a red 404 in the console
     const STATIC = location.protocol === "file:" || /\.github\.io$|claudeusercontent\.com$|\.claude\.ai$|\.pages\.dev$|\.netlify\.app$/.test(location.hostname);
-    if (!STATIC) try { const h = await call("GET", "api/health"); if (h && h.ok) { state.mode = "server"; state.ai = !!h.ai; } } catch (e) {}
+    if (!STATIC) await serverUp();
+  }
+  async function serverUp() {
+    try { const h = await call("GET", "api/health"); if (h && h.ok) { state.mode = "server"; state.ai = !!h.ai; return true; } } catch (e) {}
+    return false;
   }
   async function loadMe() {
     if (state.mode === "server") { try { state.user = await call("GET", "api/me"); } catch (e) { state.user = null; } }
+    else if (state.mode === "cloud") { try { state.user = await cloud.me(); snap.set("me", state.user); } catch (e) { state.user = null; } }
     else state.user = demo.user(demo.get());
     // keep the food survey answers with the account, so they follow you
     if (state.user && state.user.prefs && typeof store === "function" && !store("prefs")) store("prefs", state.user.prefs);
@@ -112,7 +149,58 @@ const MZ = (() => {
     d.users[email] = { name: want === "family" ? "Family demo" : "Plus demo", email, pw: "", plan: want, billing: "month", planUntil: null, prefs: (d.users[email] || {}).prefs };
     d.me = email; demo.put(d);
   }
-  const ready = (async () => { await detect(); await demoLink(); await Promise.all([loadPrices(), loadMe()]); })();
+  /* ---------- Supabase (cloud mode) ---------- */
+  const say = e => {   // Supabase's English errors, in the site's words
+    const m = String(e && (e.message || e.error_description || e) || "");
+    if (/invalid login credentials/i.test(m)) return t("Wrong username or password");
+    if (/already registered|already exists/i.test(m)) return t("This username is taken. Pick another one, or sign in.");
+    if (/email not confirmed/i.test(m)) return t("Please confirm your email first: we sent you a link.");
+    if (/password should be at least|weak password/i.test(m)) return t("Password needs at least 8 characters");
+    if (/rate limit|too many/i.test(m)) return t("Too many tries. Please wait a few minutes and try again.");
+    if (/invalid email|unable to validate email/i.test(m)) return t("Please write a real email");
+    if (/failed to fetch|network/i.test(m)) return t("No connection. Check your internet and try again.");
+    return t("Something went wrong. Please try again.");
+  };
+  const ok = r => { if (r.error) throw new Error(say(r.error)); return r.data; };
+  const cloud = {
+    async prices() {
+      const rows = ok(await sb.from("prices").select("id,name,cat,unit,price,src,d,note,updated_at").order("id"));
+      const updated = rows.reduce((m, r) => r.updated_at > m ? r.updated_at : m, "");
+      return { items: rows.map(r => ({ ...r, price: +r.price, updatedAt: r.updated_at })), updated: updated || "" };   // full date and time
+    },
+    async me() {
+      // an old sign-in saved in this browser that Supabase no longer knows: forget it quietly and carry on signed out
+      const { data: { session }, error: sErr } = await sb.auth.getSession();
+      if (sErr) { try { await sb.auth.signOut({ scope: "local" }); } catch (e) {} return null; }
+      const au = session && session.user; if (!au) return null;
+      let p = (await sb.from("profiles").select("name,role,plan,prefs,trial_used").eq("id", au.id).maybeSingle()).data;
+      if (!p) { const name = (au.user_metadata && (au.user_metadata.name || au.user_metadata.full_name)) || (au.email || "").split("@")[0];
+        p = { name, role: "user", plan: "free", prefs: null }; }
+      const saved = (await sb.from("plans").select("id", { count: "exact", head: true })).count || 0;
+      const plan = OPEN_ACCESS ? "family" : p.plan || "free";
+      const provider = (au.app_metadata && au.app_metadata.provider) || "email";
+      return { id: au.id, name: p.name || au.email, email: au.email, role: p.role, plan, prefs: p.prefs, saved, limits: LIMITS[plan], provider,
+               avatar: au.user_metadata && au.user_metadata.avatar_url };
+    },
+    back() { const u = new URL(location.href); u.hash = ""; ["mzt", "mzl", "mzg", "mzgl", "code"].forEach(k => u.searchParams.delete(k)); return u.href; },
+  };
+
+  const ready = (async () => {
+    await detect(); await demoLink();
+    if (state.mode === "cloud") {
+      const sp = snap.get("prices"), su = snap.get("me");
+      const fromLink = /[?&](code|error)=/.test(location.search) || /access_token=/.test(location.hash);   // just back from Google: ask Supabase first
+      if (sp && su && !fromLink) {
+        if (typeof ITEM !== "undefined") { applyPrices(sp.data); state.source = "api"; }
+        state.user = su.data;
+        // draw now; Supabase is asked right after, and anything that changed is drawn again
+        const was = JSON.stringify(state.user);
+        Promise.all([loadPrices(), loadMe()]).then(() => { if (JSON.stringify(state.user) !== was) changed(); });
+        return;
+      }
+    }
+    await Promise.all([loadPrices(), loadMe()]);
+  })();
 
   return {
     ready: fn => ready.then(fn).catch(e => { console.error(e); }),
@@ -121,12 +209,22 @@ const MZ = (() => {
     plan: () => (OPEN_ACCESS ? "family" : state.user ? state.user.plan : "free"),
     limits: () => LIMITS[OPEN_ACCESS ? "family" : state.user ? state.user.plan : "free"],
     isPaid: () => OPEN_ACCESS || (!!state.user && state.user.plan !== "free"),
+    toLogin, shown,
     isDemo: () => !!state.user && /-demo@mezanety\.example$/.test(state.user.email || ""),
 
     async signup(name, email, password) {
       name = name.trim(); email = email.trim().toLowerCase();
       if (state.mode === "server") state.user = await call("POST", "api/signup", { name, email, password });
-      else {
+      else if (state.mode === "cloud") {
+        if (!name) throw new Error(t("Please write your name"));
+        if (!emailOk(email)) throw new Error(t("Please write a real email"));
+        if (password.length < 8) throw new Error(t("Password needs at least 8 characters"));
+        const d = ok(await sb.auth.signUp({ email, password, options: { data: { name }, emailRedirectTo: cloud.back() } }));
+        // a new email gets a session at once; if the project asks people to confirm their email first, say so
+        if (!d.session) { if (d.user && Array.isArray(d.user.identities) && !d.user.identities.length) throw new Error(t("This email already has an account. Sign in instead."));
+          throw new Error(t("Almost done: we sent a link to {e}. Open it to finish making your account.", { e: email })); }
+        state.user = await cloud.me();
+      } else {
         if (!name) throw new Error(t("Please write your name"));
         if (!emailOk(email)) throw new Error(t("Please write a real email"));
         if (password.length < 8) throw new Error(t("Password needs at least 8 characters"));
@@ -140,29 +238,50 @@ const MZ = (() => {
     async login(email, password) {
       email = email.trim().toLowerCase();
       if (state.mode === "server") state.user = await call("POST", "api/login", { email, password });
+      else if (state.mode === "cloud") { ok(await sb.auth.signInWithPassword({ email, password })); state.user = await cloud.me(); }
       else {
         const d = demo.get(), u = d.users[email];
-        if (!u || u.pw !== await demo.hash(password)) throw new Error(t("Wrong email or password"));
+        if (!u || u.pw !== await demo.hash(password)) throw new Error(t("Wrong username or password"));
         d.me = email; demo.put(d); state.user = demo.user(d);
       }
       changed(); return state.user;
     },
+    // "Continue with Google": goes to Google and comes back to this page signed in
+    google() {
+      if (state.mode !== "cloud") throw new Error(t("Google sign-in works on the online site."));
+      return sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: cloud.back(), queryParams: { prompt: "select_account" } } }).then(ok);
+    },
+    canGoogle: () => state.mode === "cloud",
+    online: () => state.mode === "server" || state.mode === "cloud",
+    async resetPassword(email) {
+      email = String(email || "").trim().toLowerCase();
+      if (!emailOk(email)) throw new Error(t("Please write a real email"));
+      if (state.mode !== "cloud") throw new Error(t("Password reset works on the online site."));
+      ok(await sb.auth.resetPasswordForEmail(email, { redirectTo: cloud.back() }));
+    },
     async logout() {
       if (state.mode === "server") await call("POST", "api/logout");
+      else if (state.mode === "cloud") await sb.auth.signOut();
       else { const d = demo.get(); d.me = null; demo.put(d); }
-      state.user = null; changed();
+      snap.set("me", null); state.user = null; changed();
     },
     /* ---------- account settings (server: checked there; static demo: this browser's copy) ---------- */
     async rename(name) {
       name = String(name || "").trim().slice(0, 60);
       if (!name) throw new Error(t("Please write your name"));
       if (state.mode === "server") state.user = await call("PUT", "api/me", { name });
+      else if (state.mode === "cloud") { ok(await sb.from("profiles").update({ name }).eq("id", state.user.id)); state.user = await cloud.me(); }
       else { const d = demo.get(); d.users[d.me].name = name; demo.put(d); state.user = demo.user(d); }
       changed(); return state.user;
     },
     async changePassword(current, next) {
       if (String(next).length < 8) throw new Error(t("Password needs at least 8 characters"));
       if (state.mode === "server") return call("POST", "api/me/password", { current, next });
+      if (state.mode === "cloud") {
+        if (state.user.provider === "email") { const r = await sb.auth.signInWithPassword({ email: state.user.email, password: current });
+          if (r.error) throw new Error(t("Your current password isn't right")); }
+        ok(await sb.auth.updateUser({ password: next })); return { ok: true };
+      }
       const d = demo.get(), u = d.users[d.me];
       if (u.pw !== await demo.hash(current)) throw new Error(t("Your current password isn't right"));
       u.pw = await demo.hash(next); demo.put(d); return { ok: true };
@@ -170,7 +289,11 @@ const MZ = (() => {
     // everything Mezanety keeps about you, as a JSON file
     async exportData() {
       let data;
-      if (state.mode === "server") {
+      if (state.mode === "cloud") {
+        const prof = ok(await sb.from("profiles").select("name,plan,prefs,created_at").eq("id", state.user.id).maybeSingle());
+        const plans = ok(await sb.from("plans").select("id,title,options,summary,created_at").order("created_at"));
+        data = { exported: new Date().toISOString(), service: "Mezanety", account: { ...prof, email: state.user.email, signIn: state.user.provider }, plans };
+      } else if (state.mode === "server") {
         const r = await fetch("api/me/export", { credentials: "same-origin", cache: "no-store" });
         if (!r.ok) throw new Error(t("Something went wrong. Please try again."));
         data = await r.json();
@@ -188,6 +311,11 @@ const MZ = (() => {
     },
     async deleteAccount(password) {
       if (state.mode === "server") await call("DELETE", "api/me", { password });
+      else if (state.mode === "cloud") {
+        if (state.user.provider === "email") { const r = await sb.auth.signInWithPassword({ email: state.user.email, password });
+          if (r.error) throw new Error(t("Your password isn't right")); }
+        ok(await sb.rpc("delete_me")); await sb.auth.signOut();
+      }
       else {
         const d = demo.get(), u = d.users[d.me];
         if (u.pw && u.pw !== await demo.hash(password)) throw new Error(t("Your password isn't right"));
@@ -198,6 +326,7 @@ const MZ = (() => {
     async subscribe(plan, billing) {
       if (!state.user) throw new Error(t("Please sign in first"));
       if (state.mode === "server") state.user = await call("POST", "api/subscribe", { plan, billing });
+      else if (state.mode === "cloud") { ok(await sb.from("profiles").update({ plan }).eq("id", state.user.id)); state.user = await cloud.me(); }
       else {
         const d = demo.get(), u = d.users[d.me];
         u.plan = plan; u.billing = plan === "free" ? null : billing;
@@ -209,6 +338,7 @@ const MZ = (() => {
     async savePrefs(p) {
       if (!state.user) return;
       if (state.mode === "server") { try { await call("PUT", "api/me/prefs", p); } catch (e) {} }
+      else if (state.mode === "cloud") { try { await sb.from("profiles").update({ prefs: p }).eq("id", state.user.id); } catch (e) {} }
       else { const d = demo.get(); if (d.users[d.me]) { d.users[d.me].prefs = p; demo.put(d); } }
       state.user.prefs = p;
     },
@@ -216,12 +346,19 @@ const MZ = (() => {
       async list() {
         if (!state.user) return [];
         if (state.mode === "server") return call("GET", "api/plans");
+        if (state.mode === "cloud") return ok(await sb.from("plans").select("id,title,options,summary,created_at").order("created_at", { ascending: false }))
+          .map(p => ({ id: p.id, title: p.title, options: p.options, summary: p.summary || {}, createdAt: p.created_at }));
         return (demo.get().plans[state.user.email] || []).slice().reverse();
       },
       async save(title, options, summary) {
         if (!state.user) throw new Error(t("Please sign in to save plans"));
         const lim = LIMITS[state.user.plan];
         if (state.mode === "server") await call("POST", "api/plans", { title, options, summary });
+        else if (state.mode === "cloud") {
+          if (!OPEN_ACCESS && options.days > lim.days) throw new Error(t("Plans longer than {n} days are part of Plus", { n: lim.days }));
+          if (!OPEN_ACCESS && state.user.saved >= lim.saved) throw new Error(t("The free plan saves 1 plan. Plus saves as many as you like."));
+          ok(await sb.from("plans").insert({ title: String(title).slice(0, 120), options, summary }));
+        }
         else {
           if (options.days > lim.days) throw new Error(t("Plans longer than {n} days are part of Plus", { n: lim.days }));
           const d = demo.get(), list = d.plans[state.user.email] = d.plans[state.user.email] || [];
@@ -232,6 +369,7 @@ const MZ = (() => {
       },
       async remove(id) {
         if (state.mode === "server") await call("DELETE", "api/plans/" + id);
+        else if (state.mode === "cloud") ok(await sb.from("plans").delete().eq("id", id));
         else { const d = demo.get(); d.plans[state.user.email] = (d.plans[state.user.email] || []).filter(p => p.id !== id); demo.put(d); }
         state.user.saved = Math.max(0, state.user.saved - 1); changed();
       },
@@ -258,18 +396,42 @@ const MZ = (() => {
     },
     async waitlist(data) {
       if (state.mode === "server") return call("POST", "api/waitlist", data);
+      if (state.mode === "cloud") { ok(await sb.from("waitlist").insert({ name: String(data.name || "").slice(0, 80), contact: String(data.contact || "").slice(0, 200), plan: data.plan, billing: data.billing })); return { ok: true }; }
       try { const l = JSON.parse(localStorage.getItem("mezanety-waitlist")) || []; l.push({ ...data, at: Date.now() }); localStorage.setItem("mezanety-waitlist", JSON.stringify(l)); } catch (e) {}
       return { ok: true };
     },
     async contact(data) {
       if (state.mode === "server") return call("POST", "api/contact", data);
+      if (state.mode === "cloud") { ok(await sb.from("messages").insert({ name: String(data.name || "").slice(0, 80), email: String(data.email || "").slice(0, 200), topic: String(data.topic || "").slice(0, 40), body: String(data.message || data.body || "").slice(0, 4000) })); return { ok: true }; }
       try { const l = JSON.parse(localStorage.getItem("mezanety-messages")) || []; l.push({ ...data, at: Date.now() }); localStorage.setItem("mezanety-messages", JSON.stringify(l)); } catch (e) {}
       return { ok: true, local: true };
     },
-    async updatePrice(id, price) { return call("PUT", "api/prices/" + id, { price }); },
-    async history(id) { return state.mode === "server" ? call("GET", "api/prices/" + id + "/history") : []; },
-    async raw(url) { return call("GET", url); },
-    async raw2(url, data) { return call("POST", url, data); },
+    async updatePrice(id, price) {
+      if (state.mode === "cloud") { const r = ok(await sb.from("prices").update({ price: +price }).eq("id", id).select("id,price,updated_at"));
+        if (!r.length) throw new Error(t("Only the admin account can change prices.")); return r[0]; }
+      return call("PUT", "api/prices/" + id, { price });
+    },
+    async history(id) {
+      if (state.mode === "cloud") return ok(await sb.from("price_history").select("price,src,changed_at").eq("item_id", id).order("changed_at")).map(h => ({ price: +h.price, src: h.src, at: h.changed_at, changedAt: h.changed_at }));
+      return state.mode === "server" ? call("GET", "api/prices/" + id + "/history") : [];
+    },
+    // the server's addresses, answered by Supabase in cloud mode
+    async raw(url) {
+      if (state.mode === "cloud") {
+        if (url === "api/prices") return cloud.prices();
+        if (url === "api/admin/messages") {
+          const [m, w, u] = await Promise.all([sb.from("messages").select("*").order("created_at", { ascending: false }), sb.from("waitlist").select("*").order("created_at", { ascending: false }),
+            sb.from("profiles").select("id", { count: "exact", head: true })]);
+          return { messages: (m.data || []).map(x => ({ ...x, message: x.body, createdAt: x.created_at })), waitlist: (w.data || []).map(x => ({ ...x, createdAt: x.created_at })), users: u.count || 0 };
+        }
+      }
+      return call("GET", url);
+    },
+    async raw2(url, data) {
+      if (state.mode === "cloud" && url === "api/helper") { const r = await sb.functions.invoke("helper", { body: data }); if (r.error) throw new Error(say(r.error)); return r.data; }
+      return call("POST", url, data);
+    },
+    cloudInfo: () => state.mode === "cloud" ? { url: CLOUD.url, key: CLOUD.key } : null,
   };
 })();
 

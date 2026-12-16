@@ -1,3 +1,5 @@
+/* after the first page of a visit, pages open crisply: the entrance animations play once per visit, not on every click */
+try { if (sessionStorage.getItem("mz-seen")) document.documentElement.classList.add("seen"); sessionStorage.setItem("mz-seen", "1"); } catch (e) {}
 /* light / dark: set before anything draws, so the page never flashes the wrong colours */
 /* the choice is kept in three places, because some previews and private windows block localStorage;
    window.name lives on in the same tab from page to page even then */
@@ -185,19 +187,30 @@ const Splash = (() => {
   /* leaving */
   function leave(href, from, opt) {
     let url; try { url = new URL(href, location.href); } catch (e) { location.href = href; return; }
+    // menus, the tab bar and the footer go straight there. When this browser remembers language and theme by itself,
+    // the address stays clean, so a page the browser got ready in advance (while hovering) opens instantly.
+    const fromBar = !!(from && from.closest && from.closest(".tabbar, nav, footer"));
+    // the top menu and the tab bar: a quick blur and swoosh, then the next page blurs in
+    const fromMenu = !!(from && from.closest && from.closest(".tabbar, nav.top"));
+    if (fromMenu && url.origin === location.origin && keyOf(url.pathname) && url.pathname !== location.pathname && !reduce() && !doc.classList.contains("going")) {
+      doc.classList.add("going", "soft-out");
+      let kept = false; try { sessionStorage.setItem("mz-go", "soft"); kept = sessionStorage.getItem("mz-go") === "soft"; } catch (e) {}
+      if (!kept) { url.searchParams.set("mzg", "soft"); const th = doc.dataset.theme; if (th) url.searchParams.set("mzt", th); const lg = window.__mzl || MZLang.get(); if (lg && lg !== "en") url.searchParams.set("mzl", lg); }
+      setTimeout(() => { location.href = url.href; }, 220);
+      return;
+    }
+    if (fromBar || keyOf(location.pathname) !== "index") {
+      let keeps = false; try { localStorage.setItem("mz-t", "1"); localStorage.removeItem("mz-t"); keeps = true; } catch (e) {}
+      if (keeps || url.origin !== location.origin) { location.href = url.href; return; }
+    }
     // carry the light/dark choice to the next page in its address too
     const th = doc.dataset.theme; if ((th === "dark" || th === "light") && url.origin === location.origin) url.searchParams.set("mzt", th);
     const lg = window.__mzl || MZLang.get(); if (lg && lg !== "en" && url.origin === location.origin) url.searchParams.set("mzl", lg);
     href = url.href;
     const k = keyOf(url.pathname);
-    if (!k || !P[k] || url.origin !== location.origin || reduce() || !Element.prototype.animate || doc.classList.contains("going")) { location.href = href; return; }
-    if (opt && opt.soft) {
-      doc.classList.add("going", "soft-out");
-      try { sessionStorage.setItem("mz-go", "soft"); } catch (e) {}
-      url.searchParams.set("mzg", "soft");
-      setTimeout(() => { location.href = url.href; }, 220);
-      return;
-    }
+    // the cover only plays for things pressed on the home page itself; menus, the bottom tab bar and the footer go straight there
+    const onHome = keyOf(location.pathname) === "index";
+    if (fromBar || !onHome || !k || !P[k] || url.origin !== location.origin || reduce() || !Element.prototype.animate || doc.classList.contains("going")) { location.href = href; return; }
     const p = P[k], cover = document.createElement("div");
     cover.className = "go-cover"; cover.style.background = grad(p);
     cover.innerHTML = `${svg(p, true)}<b>${nameOf(p)}</b>`;

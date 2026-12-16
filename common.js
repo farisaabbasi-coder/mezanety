@@ -140,11 +140,12 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   function fit() {
     H.classList.remove("nav1", "nav2", "nav3");
     if (innerWidth <= 980) return;
-    for (const c of ["nav1", "nav2", "nav3"]) { if (fits()) return; H.classList.add(c); }
+    for (const c of ["nav1", "nav2", "nav3"]) { if (fits()) break; H.classList.add(c); }
+    try { localStorage.setItem("mz-nav:" + Math.round(innerWidth / 20) + ":" + (localStorage.getItem("mezanety-lang") || "en"), (H.className.match(/nav\d/g) || []).join(" ")); } catch (e) {}
   }
   let raf = 0; const go = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
   addEventListener("resize", go); addEventListener("load", go);
-  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go) : go();
+  fit();
   new MutationObserver(go).observe(document.documentElement, { subtree: true, childList: true, attributeFilter: ["lang", "dir"] });
   if (document.fonts) document.fonts.ready.then(go);
 })();

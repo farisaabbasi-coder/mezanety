@@ -5,7 +5,7 @@
      so they come from the saved copy without asking the internet at all.
    - The Google fonts are saved too, because every page waits for them before it shows.
    - Accounts, Supabase data and /api/ requests are never saved here. */
-const CACHE = "mezanety-v11";
+const CACHE = "mezanety-v12";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => {

@@ -184,13 +184,15 @@ const Splash = (() => {
   addEventListener("pagereveal", e => { if (doc.classList.contains("go") || doc.classList.contains("golist")) skip(e.viewTransition); });
   addEventListener("pageswap", e => { if (doc.classList.contains("going")) skip(e.viewTransition); });
 
+  try { const n = localStorage.getItem("mz-nav:" + Math.round(innerWidth / 20) + ":" + (localStorage.getItem("mezanety-lang") || "en")); if (n) n.split(" ").forEach(c => c && doc.classList.add(c)); } catch (e) {}
+
   /* leaving */
   function leave(href, from, opt) {
     let url; try { url = new URL(href, location.href); } catch (e) { location.href = href; return; }
     // menus, the tab bar and the footer go straight there. When this browser remembers language and theme by itself,
     // the address stays clean, so a page the browser got ready in advance (while hovering) opens instantly.
-    const fromMenu = !!(from && from.closest && from.closest(".tabbar, nav.top"));
-    const fromBar = !fromMenu && !!(from && from.closest && from.closest("nav, footer"));
+    const fromMenu = !!(from && from.closest && from.closest(".tabbar, nav, footer"));
+    const fromBar = false;
     if (fromBar || (!fromMenu && keyOf(location.pathname) !== "index")) {
       let keeps = false; try { localStorage.setItem("mz-t", "1"); localStorage.removeItem("mz-t"); keeps = true; } catch (e) {}
       if (keeps || url.origin !== location.origin) { location.href = url.href; return; }

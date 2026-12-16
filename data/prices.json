@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:13:57.344Z",
+ "updated": "2026-12-17T08:00:00.000Z",
  "source": "saved copy",
  "items": [
   {
@@ -7,22 +7,22 @@
    "name": "Eggs",
    "cat": "Protein",
    "unit": "pc",
-   "price": 3.83,
+   "price": 4.08,
    "src": "p",
-   "d": "19 Nov",
-   "note": "Carton of 30 ≈ 115 EGP",
-   "updatedAt": "2026-12-04T15:13:57.319Z"
+   "d": "14 Dec",
+   "note": "Carton of 30 ≈ 122 EGP",
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "chicken",
    "name": "Chicken",
    "cat": "Protein",
    "unit": "kg",
-   "price": 78,
+   "price": 75,
    "src": "r",
-   "d": "4 Dec",
+   "d": "13 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.322Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "beef",
@@ -31,31 +31,31 @@
    "unit": "kg",
    "price": 443,
    "src": "r",
-   "d": "2 Dec",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.322Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "chickbreast",
    "name": "Chicken breast (pané)",
    "cat": "Protein",
    "unit": "kg",
-   "price": 190,
+   "price": 205,
    "src": "r",
-   "d": "3 Dec",
-   "note": "Boneless fillet; 158–220 EGP depending on the shop",
-   "updatedAt": "2026-12-04T15:13:57.322Z"
+   "d": "12 Dec",
+   "note": "Boneless fillet; 190–220 EGP depending on the shop",
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "tilapia",
    "name": "Tilapia fish",
    "cat": "Protein",
    "unit": "kg",
-   "price": 85,
+   "price": 71,
    "src": "r",
-   "d": "29 Nov",
-   "note": "",
-   "updatedAt": "2026-12-04T15:13:57.323Z"
+   "d": "14 Dec",
+   "note": "Small tilapia; Aswani tilapia ≈ 89 EGP",
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "liver",
@@ -64,20 +64,20 @@
    "unit": "kg",
    "price": 465,
    "src": "r",
-   "d": "4 Dec",
-   "note": "",
-   "updatedAt": "2026-12-04T15:13:57.323Z"
+   "d": "16 Dec",
+   "note": "450–480 EGP at the butcher",
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "sardines",
    "name": "Sardines",
    "cat": "Protein",
    "unit": "kg",
-   "price": 65,
-   "src": "w",
-   "d": "8 Nov",
-   "note": "Fresh; frozen is 25–45 EGP wholesale",
-   "updatedAt": "2026-12-04T15:13:57.324Z"
+   "price": 90,
+   "src": "r",
+   "d": "12 Dec",
+   "note": "Fresh; frozen ≈ 106 EGP",
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "tuna",
@@ -106,22 +106,22 @@
    "name": "Fava beans (ful)",
    "cat": "Grains & legumes",
    "unit": "kg",
-   "price": 62.35,
+   "price": 64.95,
    "src": "p",
-   "d": "9 Nov",
+   "d": "14 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.325Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "lentils",
    "name": "Lentils",
    "cat": "Grains & legumes",
    "unit": "kg",
-   "price": 68.63,
+   "price": 72.72,
    "src": "p",
-   "d": "9 Nov",
+   "d": "14 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.325Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "chickpeas",
@@ -139,33 +139,33 @@
    "name": "Rice",
    "cat": "Grains & legumes",
    "unit": "kg",
-   "price": 35.18,
+   "price": 34.7,
    "src": "p",
-   "d": "14 Nov",
+   "d": "14 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.326Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "pasta",
    "name": "Pasta",
    "cat": "Grains & legumes",
    "unit": "kg",
-   "price": 29.51,
+   "price": 30.72,
    "src": "p",
-   "d": "9 Nov",
+   "d": "14 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.326Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "flour",
    "name": "Flour",
    "cat": "Grains & legumes",
    "unit": "kg",
-   "price": 27.53,
+   "price": 29.62,
    "src": "p",
-   "d": "13 Nov",
+   "d": "14 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.327Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "semolina",
@@ -194,22 +194,22 @@
    "name": "Milk",
    "cat": "Dairy",
    "unit": "L",
-   "price": 47.1,
+   "price": 47.5,
    "src": "p",
-   "d": "19 Nov",
+   "d": "11 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.328Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "cheese",
    "name": "White cheese",
    "cat": "Dairy",
    "unit": "kg",
-   "price": 153.75,
+   "price": 141.11,
    "src": "p",
-   "d": "Sep 2026",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.328Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "yogurt",
@@ -227,132 +227,132 @@
    "name": "Tomatoes",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 22,
-   "src": "r",
-   "d": "19 Nov",
+   "price": 18.5,
+   "src": "w",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.329Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "potatoes",
    "name": "Potatoes",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 22.5,
-   "src": "r",
-   "d": "19 Nov",
+   "price": 19.5,
+   "src": "w",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.330Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "onions",
    "name": "Onions",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 22.5,
-   "src": "r",
-   "d": "19 Nov",
+   "price": 24,
+   "src": "w",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.330Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "garlic",
    "name": "Garlic",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 33,
+   "price": 32.5,
    "src": "w",
-   "d": "19 Nov",
+   "d": "8 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.330Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "zucchini",
    "name": "Zucchini",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 16,
-   "src": "r",
-   "d": "11 Nov",
+   "price": 35,
+   "src": "w",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.331Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "cucumber",
    "name": "Cucumber",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 20,
-   "src": "r",
-   "d": "11 Nov",
+   "price": 19,
+   "src": "w",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.331Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "peppers",
    "name": "Bell peppers",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 14,
-   "src": "r",
-   "d": "11 Nov",
+   "price": 17,
+   "src": "w",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.332Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "eggplant",
    "name": "Eggplant",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 10,
+   "price": 10.5,
    "src": "w",
-   "d": "19 Nov",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.332Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "molokhia",
    "name": "Molokhia",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 15,
+   "price": 18,
    "src": "w",
-   "d": "19 Nov",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.333Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "carrots",
    "name": "Carrots",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 18,
-   "src": "r",
-   "d": "11 Nov",
+   "price": 14,
+   "src": "w",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.333Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "peas",
    "name": "Peas",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 60,
-   "src": "r",
-   "d": "11 Nov",
+   "price": 37.5,
+   "src": "w",
+   "d": "8 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.333Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "okra",
    "name": "Okra",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 50,
+   "price": 62.5,
    "src": "w",
-   "d": "19 Nov",
+   "d": "8 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.334Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "greenbeans",
@@ -361,20 +361,20 @@
    "unit": "kg",
    "price": 25,
    "src": "w",
-   "d": "19 Nov",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.334Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "spinach",
    "name": "Spinach",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 30,
-   "src": "r",
-   "d": "11 Nov",
+   "price": 17,
+   "src": "w",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.335Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "cabbage",
@@ -383,9 +383,9 @@
    "unit": "kg",
    "price": 7,
    "src": "w",
-   "d": "3 Dec",
-   "note": "Obour: 4–6 EGP for a 3 kg head, plus the shop's markup",
-   "updatedAt": "2026-12-04T15:13:57.335Z"
+   "d": "8 Dec",
+   "note": "Obour: 4–6 EGP for a head, plus the shop's markup",
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "cauliflower",
@@ -403,110 +403,110 @@
    "name": "Taro (qolqas)",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 20,
-   "src": "r",
-   "d": "11 Nov",
+   "price": 16,
+   "src": "w",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.336Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "sweetpot",
    "name": "Sweet potatoes",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 10,
-   "src": "r",
-   "d": "11 Nov",
+   "price": 11,
+   "src": "w",
+   "d": "8 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.337Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "lemons",
    "name": "Lemons",
    "cat": "Vegetables",
    "unit": "kg",
-   "price": 22,
+   "price": 21.5,
    "src": "w",
-   "d": "11 Nov",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.337Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "bananas",
    "name": "Bananas",
    "cat": "Fruit",
    "unit": "kg",
-   "price": 29,
+   "price": 30,
    "src": "w",
-   "d": "11 Nov",
+   "d": "10 Dec",
    "note": "Local bananas",
-   "updatedAt": "2026-12-04T15:13:57.338Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "oranges",
    "name": "Oranges",
    "cat": "Fruit",
    "unit": "kg",
-   "price": 18,
+   "price": 17.5,
    "src": "w",
-   "d": "11 Nov",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.338Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "guava",
    "name": "Guava",
    "cat": "Fruit",
    "unit": "kg",
-   "price": 20,
+   "price": 17,
    "src": "w",
-   "d": "11 Nov",
+   "d": "16 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.339Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "dates",
    "name": "Dates",
    "cat": "Fruit",
    "unit": "kg",
-   "price": 22,
+   "price": 23,
    "src": "w",
-   "d": "11 Nov",
-   "note": "",
-   "updatedAt": "2026-12-04T15:13:57.339Z"
+   "d": "10 Dec",
+   "note": "Samani dates; Zaghloul ≈ 30 EGP",
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "oil",
    "name": "Cooking oil",
    "cat": "Pantry",
    "unit": "L",
-   "price": 105.36,
+   "price": 116.3,
    "src": "p",
-   "d": "9 Nov",
+   "d": "14 Dec",
    "note": "Sunflower oil",
-   "updatedAt": "2026-12-04T15:13:57.340Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "sugar",
    "name": "Sugar",
    "cat": "Pantry",
    "unit": "kg",
-   "price": 35.68,
+   "price": 35.76,
    "src": "p",
-   "d": "16 Nov",
+   "d": "14 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.341Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "tea",
    "name": "Tea",
    "cat": "Pantry",
    "unit": "kg",
-   "price": 238.25,
+   "price": 251.97,
    "src": "p",
-   "d": "16 Nov",
+   "d": "14 Dec",
    "note": "",
-   "updatedAt": "2026-12-04T15:13:57.342Z"
+   "updatedAt": "2026-12-17T08:00:00.000Z"
   },
   {
    "id": "tahini",
@@ -586,7 +586,7 @@
      27.99
     ],
     "portal": [
-     35.18
+     34.7
     ]
    },
    "what": {
@@ -609,7 +609,7 @@
      32.99
     ],
     "portal": [
-     35.68
+     35.76
     ]
    },
    "what": {
@@ -632,7 +632,7 @@
      19.99
     ],
     "portal": [
-     27.53
+     29.62
     ]
    },
    "what": {
@@ -651,7 +651,7 @@
      37
     ],
     "portal": [
-     29.51
+     30.72
     ]
    },
    "what": {
@@ -693,7 +693,7 @@
      153.99
     ],
     "portal": [
-     114.8
+     122.35
     ]
    },
    "what": {

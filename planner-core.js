@@ -6,6 +6,8 @@ const PlanCore = (() => {
   const RESERVE = 0.95;          // aim at 95% of the budget, keep 5% for salt, spices and rounding
   const SLOTS = [["breakfast", .22], ["lunch", .5], ["dinner", .28]];
   const MAIN = ["chicken", "beef", "fish"];
+  const WORLD_K = 0.6;
+  const WORLD_MAX = 0.35;       // at most about a third of a plan's meals come from around the world          // how often a world dish wins a meal slot against an Egyptian one (when the option is on)
 
   const equivalents = (adults, kids) => adults + kids * KID;
   const dailyBudget = o => o.per === "week" ? o.budget / 7 : o.budget;
@@ -52,6 +54,7 @@ const PlanCore = (() => {
         // lunch is the main meal: real protein when the money allows, and not the same kind two days running
         const like = x => {
           let k = loves(x.r, p) ? 1.45 : 1;
+          if (x.r.world) k *= WORLD_K;   // world dishes are an option: they join the mix, Egyptian dishes stay the heart of it
           if (slot === "lunch") {
             if (x.r.type === prevLunch) k *= x.r.type === "veg" ? .75 : .45;
             if (x.r.type === prev2Lunch && MAIN.includes(x.r.type)) k *= .8;
@@ -71,7 +74,7 @@ const PlanCore = (() => {
         if (slot === "lunch") { prev2Lunch = prevLunch; prevLunch = pick.r.type; lunchCount[pick.r.type] = (lunchCount[pick.r.type] || 0) + 1; if (d % 7 === 6) for (const q in lunchCount) delete lunchCount[q]; }
       }
       const snacks = recipes.filter(r => auto(r) && r.meals.includes("snack") && allowed(r, o, p))
-        .map(r => ({ r, c: costPerServing(r, p) * eq, s: (loves(r, p) ? 1.5 : 1) * rand() })).sort((a, b) => b.s - a.s);
+        .map(r => ({ r, c: costPerServing(r, p) * eq, s: (loves(r, p) ? 1.5 : 1) * (r.world ? .35 : 1) * rand() })).sort((a, b) => b.s - a.s);
       const maxSnacks = o.goal === "save" ? (left > daily * 0.25 ? 1 : 0) : 2;
       for (const x of snacks) {
         if (day.meals.filter(m => m.slot === "snack").length >= maxSnacks) break;
@@ -129,6 +132,8 @@ const PlanCore = (() => {
     const count = new Map(); for (const d of days) for (const m of d.meals) count.set(m.r.id, (count.get(m.r.id) || 0) + 1);
     const uses = id => count.get(id) || 0;
     const pool = recipes.filter(r => auto(r) && allowed(r, o, p)).map(r => ({ r, c: costPerServing(r, p) * eq }));
+    // world dishes (an option) stay a minority: spending the leftover budget never takes them past WORLD_MAX of the meals
+    const worldFull = add => { let w = add, all = 0; for (const d of days) for (const m of d.meals) { all++; if (m.r.world) w++; } return w > WORLD_MAX * all; };
     for (let guard = 0; guard < 600; guard++) {
       const room = budget - cost;
       if (room < Math.max(5, budget * 0.005)) break;   // within half a percent: done
@@ -137,7 +142,7 @@ const PlanCore = (() => {
         // an empty snack place can take a snack
         if (day.meals.filter(m => m.slot === "snack").length < 2) {
           for (const { r, c } of pool) {
-            if (!r.meals.includes("snack") || day.meals.some(m => m.r.id === r.id) || uses(r.id) >= maxUse) continue;
+            if (!r.meals.includes("snack") || day.meals.some(m => m.r.id === r.id) || uses(r.id) >= maxUse || (r.world && worldFull(1))) continue;
             const key = d + "+" + r.id;
             if (c <= room && !banned.has(key) && (!best || c > best.gain)) best = { d, j: -1, r, c, gain: c, key };
           }
@@ -146,6 +151,7 @@ const PlanCore = (() => {
           for (const { r, c } of pool) {
             const gain = c - m.c;
             if (gain <= 0.5 || gain > room || r.id === m.r.id || !r.meals.includes(m.slot) || uses(r.id) >= maxUse || day.meals.some(x => x.r.id === r.id)) continue;
+            if (r.world && !m.r.world && worldFull(1)) continue;
             if ([days[d - 1], days[d + 1]].some(x => x && x.meals.some(y => y.r.id === r.id))) continue;
             const key = d + ":" + j + ":" + r.id;
             if (gain > 0.5 && gain <= room && !banned.has(key) && (!best || gain > best.gain)) best = { d, j, r, c, gain, key };

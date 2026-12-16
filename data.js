@@ -1,5 +1,5 @@
 /* Mezanety price & recipe data.
-   Prices in Egyptian pounds (EGP), checked 30 November 2026 against published reports.
+   Prices in Egyptian pounds (EGP), checked 17 December 2026 against published reports.
    src: "p" = average from the Cabinet IDSC price portal (via Arab Finance, Sada Elbalad, Banker)
         "r" = average retail price reported by news sites
         "w" = Obour wholesale market mid-price + typical 3–7 EGP shop markup
@@ -9,7 +9,7 @@
    hist: approximate yearly average price, 2022 → 2026 (same unit as "histUnit" or the item unit). */
 // the 10 recipes in the free plan (they cover breakfast, lunch, dinner and a snack); Plus and Family get all of them
 const FREE_RECIPES = new Set(["ful-medames","shakshuka","taameya","koshary","molokhia","chicken-rice","mahshi","lentil-soup","fruit","rice-pudding"]);
-let PRICES_UPDATED = "late November 2026";
+let PRICES_UPDATED = "17/12/2026";
 const SRC = {p:"Price portal", r:"Shop average", s:"Shop website", w:"Market + markup", o:"Official price", e:"Estimate"};
 const SRC_LONG = {p:"Average from the Cabinet's IDSC price portal", r:"Average shop price reported in the news", s:"Price on a supermarket's own website (Carrefour Egypt or Osman Market) on the date shown", w:"Obour wholesale market mid-price plus a typical 3–7 EGP shop markup", o:"Official maximum price set by the Ministry of Supply", e:"Our estimate, not checked against a report"};
 /* Daily averages from the Cabinet's IDSC price portal, November 2026 (reported by Arab Finance). */
@@ -34,58 +34,60 @@ const WHOLESALE = {
 const YEARS = [2022, 2023, 2024, 2025, 2026];
 
 const ITEMS = [
-  {id:"eggs",     name:"Eggs",              ar:"بيض",          cat:"Protein",          unit:"pc", price:3.83,  src:"p", d:"19 Nov", note:"Carton of 30 ≈ 115 EGP", hist:[60,140,160,150,115], histUnit:"tray of 30"},
-  {id:"chicken",  name:"Chicken",           ar:"فراخ",         cat:"Protein",          unit:"kg", price:78,  src:"r", d:"4 Dec", hist:[35,75,90,85,78]},
-  {id:"beef",     name:"Beef",              ar:"لحمة",         cat:"Protein",          unit:"kg", price:443, src:"r", d:"2 Dec", hist:[150,280,380,420,443]},
-  {id:"chickbreast", name:"Chicken breast (pané)", ar:"صدور فراخ (بانيه)", cat:"Protein", unit:"kg", price:190, src:"r", d:"3 Dec", note:"Boneless fillet; 158–220 EGP depending on the shop"},
-  {id:"tilapia",  name:"Tilapia fish",      ar:"سمك بلطي",     cat:"Protein",          unit:"kg", price:85,  src:"r", d:"29 Nov"},
-  {id:"liver",    name:"Beef liver",        ar:"كبدة",         cat:"Protein",          unit:"kg", price:465,   src:"r", d:"4 Dec"},
-  {id:"sardines", name:"Sardines",          ar:"سردين",        cat:"Protein",          unit:"kg", price:65,    src:"w", d:"8 Nov", note:"Fresh; frozen is 25–45 EGP wholesale"},
+  {id:"eggs",     name:"Eggs",              ar:"بيض",          cat:"Protein",          unit:"pc", price:4.08,  src:"p", d:"14 Dec", note:"Carton of 30 ≈ 122 EGP", hist:[60,140,160,150,115], histUnit:"tray of 30"},
+  {id:"chicken",  name:"Chicken",           ar:"فراخ",         cat:"Protein",          unit:"kg", price:75,  src:"r", d:"13 Dec", hist:[35,75,90,85,78]},
+  {id:"beef",     name:"Beef",              ar:"لحمة",         cat:"Protein",          unit:"kg", price:443, src:"r", d:"16 Dec", hist:[150,280,380,420,443]},
+  {id:"chickbreast", name:"Chicken breast (pané)", ar:"صدور فراخ (بانيه)", cat:"Protein", unit:"kg", price:205, src:"r", d:"12 Dec", note:"Boneless fillet; 190–220 EGP depending on the shop"},
+  {id:"tilapia",  name:"Tilapia fish",      ar:"سمك بلطي",     cat:"Protein",          unit:"kg", price:71,  src:"r", d:"14 Dec", note:"Small tilapia; Aswani tilapia ≈ 89 EGP"},
+  {id:"liver",    name:"Beef liver",        ar:"كبدة",         cat:"Protein",          unit:"kg", price:465,   src:"r", d:"16 Dec", note:"450–480 EGP at the butcher"},
+  {id:"sardines", name:"Sardines",          ar:"سردين",        cat:"Protein",          unit:"kg", price:90,    src:"r", d:"12 Dec", note:"Fresh; frozen ≈ 106 EGP"},
   {id:"tuna",     name:"Tuna, shredded (140 g can)", ar:"تونة مفتتة (علبة 140 جم)", cat:"Protein", unit:"pc", g:140, best:"tunasolid", price:35, src:"s", d:"4 Dec", note:"Dolphin or Mario shredded; 32–37 EGP at Carrefour. Used when you choose “Save”"},
   {id:"tunasolid",name:"Tuna, solid piece (185 g can)", ar:"تونة قطعة واحدة (علبة 185 جم)", cat:"Protein", unit:"pc", g:185, price:72.5, src:"s", d:"4 Dec", note:"Sunshine solid tuna 72.50 EGP at Carrefour (Tunato and Dolphin solid 71–94). Used when you choose “Best food”"},
-  {id:"ful",      name:"Fava beans (ful)",  ar:"فول",          cat:"Grains & legumes", unit:"kg", price:62.35,    src:"p", d:"9 Nov", hist:[20,40,55,55,62]},
-  {id:"lentils",  name:"Lentils",           ar:"عدس",          cat:"Grains & legumes", unit:"kg", price:68.63,    src:"p", d:"9 Nov", hist:[30,50,60,62,69]},
+  {id:"ful",      name:"Fava beans (ful)",  ar:"فول",          cat:"Grains & legumes", unit:"kg", price:64.95,    src:"p", d:"14 Dec", hist:[20,40,55,55,62]},
+  {id:"lentils",  name:"Lentils",           ar:"عدس",          cat:"Grains & legumes", unit:"kg", price:72.72,    src:"p", d:"14 Dec", hist:[30,50,60,62,69]},
   {id:"chickpeas",name:"Chickpeas",         ar:"حمص",          cat:"Grains & legumes", unit:"kg", price:60,    src:"r", d:"6 Nov", note:"50–70 EGP a kilo (Kafr El Sheikh supply directorate)"},
-  {id:"rice",     name:"Rice",              ar:"أرز",          cat:"Grains & legumes", unit:"kg", price:35.18, src:"p", d:"14 Nov", hist:[12,22,32,33,35]},
-  {id:"pasta",    name:"Pasta",             ar:"مكرونة",       cat:"Grains & legumes", unit:"kg", price:29.51, src:"p", d:"9 Nov"},
-  {id:"flour",    name:"Flour",             ar:"دقيق",         cat:"Grains & legumes", unit:"kg", price:27.53, src:"p", d:"13 Nov"},
+  {id:"rice",     name:"Rice",              ar:"أرز",          cat:"Grains & legumes", unit:"kg", price:34.7, src:"p", d:"14 Dec", hist:[12,22,32,33,35]},
+  {id:"pasta",    name:"Pasta",             ar:"مكرونة",       cat:"Grains & legumes", unit:"kg", price:30.72, src:"p", d:"14 Dec"},
+  {id:"flour",    name:"Flour",             ar:"دقيق",         cat:"Grains & legumes", unit:"kg", price:29.62, src:"p", d:"14 Dec"},
   {id:"semolina", name:"Semolina",          ar:"سميد",         cat:"Grains & legumes", unit:"kg", price:37,    src:"s", d:"4 Dec", note:"Lamatna, 1 kg bag at Carrefour"},
   {id:"bread",    name:"Baladi bread",      ar:"عيش بلدي",     cat:"Grains & legumes", unit:"pc", price:2,   src:"o", d:"Aug 2026", note:"Official max for an 80 g loaf"},
-  {id:"milk",     name:"Milk",              ar:"لبن",          cat:"Dairy",            unit:"L",  price:47.1,  src:"p", d:"19 Nov", hist:[18,30,40,42,47]},
-  {id:"cheese",   name:"White cheese",      ar:"جبنة بيضاء",   cat:"Dairy",            unit:"kg", price:153.75,   src:"p", d:"Sep 2026"},
+  {id:"milk",     name:"Milk",              ar:"لبن",          cat:"Dairy",            unit:"L",  price:47.5,  src:"p", d:"11 Dec", hist:[18,30,40,42,47]},
+  {id:"cheese",   name:"White cheese",      ar:"جبنة بيضاء",   cat:"Dairy",            unit:"kg", price:141.11,   src:"p", d:"16 Dec"},
   {id:"yogurt",   name:"Yogurt cup",        ar:"زبادي",        cat:"Dairy",            unit:"pc", price:8.5,   src:"s", d:"4 Dec", note:"Juhayna 105 g; 12 cups for 102 EGP at Carrefour"},
-  {id:"tomatoes", name:"Tomatoes",          ar:"طماطم",        cat:"Vegetables",       unit:"kg", price:22,    src:"r", d:"19 Nov"},
-  {id:"potatoes", name:"Potatoes",          ar:"بطاطس",        cat:"Vegetables",       unit:"kg", price:22.5,    src:"r", d:"19 Nov"},
-  {id:"onions",   name:"Onions",            ar:"بصل",          cat:"Vegetables",       unit:"kg", price:22.5,    src:"r", d:"19 Nov"},
-  {id:"garlic",   name:"Garlic",            ar:"ثوم",          cat:"Vegetables",       unit:"kg", price:33,    src:"w", d:"19 Nov"},
-  {id:"zucchini", name:"Zucchini",          ar:"كوسة",         cat:"Vegetables",       unit:"kg", price:16,    src:"r", d:"11 Nov"},
-  {id:"cucumber", name:"Cucumber",          ar:"خيار",         cat:"Vegetables",       unit:"kg", price:20,    src:"r", d:"11 Nov"},
-  {id:"peppers",  name:"Bell peppers",      ar:"فلفل رومي",    cat:"Vegetables",       unit:"kg", price:14,    src:"r", d:"11 Nov"},
-  {id:"eggplant", name:"Eggplant",          ar:"باذنجان",      cat:"Vegetables",       unit:"kg", price:10,    src:"w", d:"19 Nov"},
-  {id:"molokhia", name:"Molokhia",          ar:"ملوخية",       cat:"Vegetables",       unit:"kg", price:15,    src:"w", d:"19 Nov"},
-  {id:"carrots",  name:"Carrots",           ar:"جزر",          cat:"Vegetables",       unit:"kg", price:18,    src:"r", d:"11 Nov"},
-  {id:"peas",     name:"Peas",              ar:"بسلة",         cat:"Vegetables",       unit:"kg", price:60,    src:"r", d:"11 Nov"},
-  {id:"okra",     name:"Okra",              ar:"بامية",        cat:"Vegetables",       unit:"kg", price:50,    src:"w", d:"19 Nov"},
-  {id:"greenbeans",name:"Green beans",      ar:"فاصوليا خضراء",cat:"Vegetables",       unit:"kg", price:25,    src:"w", d:"19 Nov"},
-  {id:"spinach",  name:"Spinach",           ar:"سبانخ",        cat:"Vegetables",       unit:"kg", price:30,    src:"r", d:"11 Nov"},
-  {id:"cabbage",  name:"Cabbage",           ar:"كرنب",         cat:"Vegetables",       unit:"kg", price:7,     src:"w", d:"3 Dec", note:"Obour: 4–6 EGP for a 3 kg head, plus the shop's markup"},
+  {id:"tomatoes", name:"Tomatoes",          ar:"طماطم",        cat:"Vegetables",       unit:"kg", price:18.5,    src:"w", d:"16 Dec"},
+  {id:"potatoes", name:"Potatoes",          ar:"بطاطس",        cat:"Vegetables",       unit:"kg", price:19.5,    src:"w", d:"16 Dec"},
+  {id:"onions",   name:"Onions",            ar:"بصل",          cat:"Vegetables",       unit:"kg", price:24,    src:"w", d:"16 Dec"},
+  {id:"garlic",   name:"Garlic",            ar:"ثوم",          cat:"Vegetables",       unit:"kg", price:32.5,    src:"w", d:"8 Dec"},
+  {id:"zucchini", name:"Zucchini",          ar:"كوسة",         cat:"Vegetables",       unit:"kg", price:35,    src:"w", d:"16 Dec"},
+  {id:"cucumber", name:"Cucumber",          ar:"خيار",         cat:"Vegetables",       unit:"kg", price:19,    src:"w", d:"16 Dec"},
+  {id:"peppers",  name:"Bell peppers",      ar:"فلفل رومي",    cat:"Vegetables",       unit:"kg", price:17,    src:"w", d:"16 Dec"},
+  {id:"eggplant", name:"Eggplant",          ar:"باذنجان",      cat:"Vegetables",       unit:"kg", price:10.5,    src:"w", d:"16 Dec"},
+  {id:"molokhia", name:"Molokhia",          ar:"ملوخية",       cat:"Vegetables",       unit:"kg", price:18,    src:"w", d:"16 Dec"},
+  {id:"carrots",  name:"Carrots",           ar:"جزر",          cat:"Vegetables",       unit:"kg", price:14,    src:"w", d:"16 Dec"},
+  {id:"peas",     name:"Peas",              ar:"بسلة",         cat:"Vegetables",       unit:"kg", price:37.5,    src:"w", d:"8 Dec"},
+  {id:"okra",     name:"Okra",              ar:"بامية",        cat:"Vegetables",       unit:"kg", price:62.5,    src:"w", d:"8 Dec"},
+  {id:"greenbeans",name:"Green beans",      ar:"فاصوليا خضراء",cat:"Vegetables",       unit:"kg", price:25,    src:"w", d:"16 Dec"},
+  {id:"spinach",  name:"Spinach",           ar:"سبانخ",        cat:"Vegetables",       unit:"kg", price:17,    src:"w", d:"16 Dec"},
+  {id:"cabbage",  name:"Cabbage",           ar:"كرنب",         cat:"Vegetables",       unit:"kg", price:7,     src:"w", d:"8 Dec", note:"Obour: 4–6 EGP for a head, plus the shop's markup"},
   {id:"cauliflower",name:"Cauliflower",     ar:"قرنبيط",       cat:"Vegetables",       unit:"kg", price:10,    src:"w", d:"11 Nov"},
-  {id:"taro",     name:"Taro (qolqas)",     ar:"قلقاس",        cat:"Vegetables",       unit:"kg", price:20,    src:"r", d:"11 Nov"},
-  {id:"sweetpot", name:"Sweet potatoes",    ar:"بطاطا",        cat:"Vegetables",       unit:"kg", price:10,    src:"r", d:"11 Nov"},
-  {id:"lemons",   name:"Lemons",            ar:"ليمون",        cat:"Vegetables",       unit:"kg", price:22,    src:"w", d:"11 Nov"},
-  {id:"bananas",  name:"Bananas",           ar:"موز",          cat:"Fruit",            unit:"kg", price:29,    src:"w", d:"11 Nov", note:"Local bananas"},
-  {id:"oranges",  name:"Oranges",           ar:"برتقال",       cat:"Fruit",            unit:"kg", price:18,    src:"w", d:"11 Nov"},
-  {id:"guava",    name:"Guava",             ar:"جوافة",        cat:"Fruit",            unit:"kg", price:20,    src:"w", d:"11 Nov"},
-  {id:"dates",    name:"Dates",             ar:"بلح",          cat:"Fruit",            unit:"kg", price:22,    src:"w", d:"11 Nov"},
-  {id:"oil",      name:"Cooking oil",       ar:"زيت",          cat:"Pantry",           unit:"L",  price:105.36,    src:"p", d:"9 Nov", note:"Sunflower oil"},
-  {id:"sugar",    name:"Sugar",             ar:"سكر",          cat:"Pantry",           unit:"kg", price:35.68, src:"p", d:"16 Nov", hist:[12,25,38,33,36]},
-  {id:"tea",      name:"Tea",               ar:"شاي",          cat:"Pantry",           unit:"kg", price:238.25,src:"p", d:"16 Nov"},
+  {id:"taro",     name:"Taro (qolqas)",     ar:"قلقاس",        cat:"Vegetables",       unit:"kg", price:16,    src:"w", d:"16 Dec"},
+  {id:"sweetpot", name:"Sweet potatoes",    ar:"بطاطا",        cat:"Vegetables",       unit:"kg", price:11,    src:"w", d:"8 Dec"},
+  {id:"lemons",   name:"Lemons",            ar:"ليمون",        cat:"Vegetables",       unit:"kg", price:21.5,    src:"w", d:"16 Dec"},
+  {id:"bananas",  name:"Bananas",           ar:"موز",          cat:"Fruit",            unit:"kg", price:30,    src:"w", d:"10 Dec", note:"Local bananas"},
+  {id:"oranges",  name:"Oranges",           ar:"برتقال",       cat:"Fruit",            unit:"kg", price:17.5,    src:"w", d:"16 Dec"},
+  {id:"guava",    name:"Guava",             ar:"جوافة",        cat:"Fruit",            unit:"kg", price:17,    src:"w", d:"16 Dec"},
+  {id:"dates",    name:"Dates",             ar:"بلح",          cat:"Fruit",            unit:"kg", price:23,    src:"w", d:"10 Dec", note:"Samani dates; Zaghloul ≈ 30 EGP"},
+  {id:"oil",      name:"Cooking oil",       ar:"زيت",          cat:"Pantry",           unit:"L",  price:116.3,    src:"p", d:"14 Dec", note:"Sunflower oil"},
+  {id:"sugar",    name:"Sugar",             ar:"سكر",          cat:"Pantry",           unit:"kg", price:35.76, src:"p", d:"14 Dec", hist:[12,25,38,33,36]},
+  {id:"tea",      name:"Tea",               ar:"شاي",          cat:"Pantry",           unit:"kg", price:251.97,src:"p", d:"14 Dec"},
   {id:"tahini",   name:"Tahini",            ar:"طحينة",        cat:"Pantry",           unit:"kg", price:250,   src:"s", d:"4 Dec", note:"El Bawadi 480 g ≈ 120 EGP at Carrefour"},
   {id:"halawa",   name:"Halawa",            ar:"حلاوة طحينية", cat:"Pantry",           unit:"kg", price:185,   src:"s", d:"4 Dec", note:"El Bawadi 760 g family pack = 140 EGP (Osman Market)"},
   {id:"molasses", name:"Black molasses",    ar:"عسل أسود",     cat:"Pantry",           unit:"kg", price:73.5,  src:"s", d:"4 Dec", note:"El Bawadi 680 g = 50 EGP at Carrefour"},
   {id:"nuts",     name:"Mixed nuts",        ar:"مكسرات",       cat:"Pantry",           unit:"kg", price:400,   src:"e", d:"Nov 2026"}
 ];
 const ITEM = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+// a recipe by id, Egyptian or (on pages that load world.js) from around the world
+function recipeById(id){ return RECIPES.find(r => r.id === id) || (typeof WORLD !== "undefined" ? WORLD.find(r => r.id === id) : undefined); }
 
 /* Recipes: "ing" is the amount PER ADULT SERVING — grams for kg items, ml for L items, pieces for pc items.
    type: veg | egg | dairy | chicken | beef | fish */
@@ -283,22 +285,22 @@ const STORES = [
 ];
 const STORE_PRICES = [
   {id:"rice", short:"rice", name:"Egyptian rice, 1 kg", ar:"أرز",
-   p:{talabat:[35.90,37.95], carrefour:[24.99,27.99], portal:[35.18]},
+   p:{talabat:[35.90,37.95], carrefour:[24.99,27.99], portal:[34.7]},
    what:{talabat:"talabat Premium Egyptian Rice", carrefour:"Darahem, Almazag, Ahl Alqema"}},
   {id:"sugar", short:"sugar", name:"White sugar, 1 kg", ar:"سكر",
-   p:{talabat:[32.68,36.25], carrefour:[27.99,32.99], portal:[35.68]},
+   p:{talabat:[32.68,36.25], carrefour:[27.99,32.99], portal:[35.76]},
    what:{talabat:"talabat White Sugar", carrefour:"Akwam, Ahla Mazaq, El Mazag"}},
   {id:"flour", short:"flour", name:"White flour, 1 kg", ar:"دقيق",
-   p:{talabat:[37.95,37.95], carrefour:[19.99,19.99], portal:[27.53]},
+   p:{talabat:[37.95,37.95], carrefour:[19.99,19.99], portal:[29.62]},
    what:{talabat:"Shahy Premium Flour", carrefour:"Ahla Mazaq White Flour"}},
   {id:"pasta", short:"pasta", name:"Pasta, 1 kg", ar:"مكرونة",
-   p:{talabat:[36.95,37.00], portal:[29.51]},
+   p:{talabat:[36.95,37.00], portal:[30.72]},
    what:{talabat:"Lametna, El Maleka"}},
   {id:"oil", short:"cooking oil", name:"Mixed cooking oil, per litre", ar:"زيت خليط",
    p:{talabat:[81.54,95.71], carrefour:[81.44,89.99]},
    what:{talabat:"Helwa 4.5 L, Hanady 700 ml", carrefour:"Qaleya 4.5 L, Zaza 700 ml"}},
   {id:"eggs", short:"eggs", name:"Eggs, tray of 30", ar:"بيض ٣٠",
-   p:{talabat:[125.71,174.95], carrefour:[135.99,153.99], portal:[114.8]},
+   p:{talabat:[125.71,174.95], carrefour:[135.99,153.99], portal:[122.35]},
    what:{talabat:"Happy Egg, talabat Fresh, Egyptian Growers", carrefour:"Healthy Choice, Premium, Royal"}}
 ];
 

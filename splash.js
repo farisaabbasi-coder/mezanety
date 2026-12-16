@@ -1,5 +1,3 @@
-/* after the first page of a visit, pages open crisply: the entrance animations play once per visit, not on every click */
-try { if (sessionStorage.getItem("mz-seen")) document.documentElement.classList.add("seen"); sessionStorage.setItem("mz-seen", "1"); } catch (e) {}
 /* light / dark: set before anything draws, so the page never flashes the wrong colours */
 /* the choice is kept in three places, because some previews and private windows block localStorage;
    window.name lives on in the same tab from page to page even then */
@@ -162,6 +160,11 @@ const Splash = (() => {
   let arriving = null;
   try { arriving = sessionStorage.getItem("mz-go"); sessionStorage.removeItem("mz-go"); } catch (e) {}
   arriving = arriving || window.__mzg || null;
+  if (arriving === "soft" && !reduce()) {
+    doc.classList.add("soft-in");
+    setTimeout(() => doc.classList.remove("soft-in"), 420);
+    arriving = null;
+  }
   if (arriving && P[arriving] && !doc.classList.contains("golist") && !reduce()) {
     const p = P[arriving];
     doc.classList.add("go");
@@ -180,23 +183,21 @@ const Splash = (() => {
   addEventListener("pageswap", e => { if (doc.classList.contains("going")) skip(e.viewTransition); });
 
   /* leaving */
-  function leave(href, from) {
+  function leave(href, from, opt) {
     let url; try { url = new URL(href, location.href); } catch (e) { location.href = href; return; }
-    // menus, the tab bar and the footer go straight there. When this browser remembers language and theme by itself,
-    // the address stays clean, so a page the browser got ready in advance (while hovering) opens instantly.
-    const fromBar = !!(from && from.closest && from.closest(".tabbar, nav, footer"));
-    if (fromBar || keyOf(location.pathname) !== "index") {
-      let keeps = false; try { localStorage.setItem("mz-t", "1"); localStorage.removeItem("mz-t"); keeps = true; } catch (e) {}
-      if (keeps || url.origin !== location.origin) { location.href = url.href; return; }
-    }
     // carry the light/dark choice to the next page in its address too
     const th = doc.dataset.theme; if ((th === "dark" || th === "light") && url.origin === location.origin) url.searchParams.set("mzt", th);
     const lg = window.__mzl || MZLang.get(); if (lg && lg !== "en" && url.origin === location.origin) url.searchParams.set("mzl", lg);
     href = url.href;
     const k = keyOf(url.pathname);
-    // the cover only plays for things pressed on the home page itself; menus, the bottom tab bar and the footer go straight there
-    const onHome = keyOf(location.pathname) === "index";
-    if (fromBar || !onHome || !k || !P[k] || url.origin !== location.origin || reduce() || !Element.prototype.animate || doc.classList.contains("going")) { location.href = href; return; }
+    if (!k || !P[k] || url.origin !== location.origin || reduce() || !Element.prototype.animate || doc.classList.contains("going")) { location.href = href; return; }
+    if (opt && opt.soft) {
+      doc.classList.add("going", "soft-out");
+      try { sessionStorage.setItem("mz-go", "soft"); } catch (e) {}
+      url.searchParams.set("mzg", "soft");
+      setTimeout(() => { location.href = url.href; }, 220);
+      return;
+    }
     const p = P[k], cover = document.createElement("div");
     cover.className = "go-cover"; cover.style.background = grad(p);
     cover.innerHTML = `${svg(p, true)}<b>${nameOf(p)}</b>`;
@@ -216,7 +217,7 @@ const Splash = (() => {
   window.MZGo = {leave};
 
   // back/forward from the browser's page cache: take the leaving cover away
-  addEventListener("pageshow", e => { if (e.persisted) { doc.classList.remove("going"); document.querySelectorAll(".go-cover").forEach(c => c.remove()); } });
+  addEventListener("pageshow", e => { if (e.persisted) { doc.classList.remove("going", "soft-out"); document.querySelectorAll(".go-cover").forEach(c => c.remove()); } });
 
   // every ordinary link to another page of the site
   document.addEventListener("click", e => {
@@ -226,7 +227,7 @@ const Splash = (() => {
     let url; try { url = new URL(a.href); } catch (er) { return; }
     if (url.origin !== location.origin || !keyOf(url.pathname)) return;
     if (url.pathname === location.pathname) return;   // the same page (a #section): no cover
-    e.preventDefault(); leave(url.href, a);
+    e.preventDefault(); leave(url.href, a, a.closest("nav.top, .tabbar, .menuSheet") ? {soft: true} : null);
   });
   // warm the next page up while the finger or mouse is on the link
   const warm = new Set();

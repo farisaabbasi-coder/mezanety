@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="description" content="What 49 everyday foods cost in Egypt now, where each price comes from, and how prices moved this month and since 2022.">
-<meta name="theme-color" content="#d93d22" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#d93d22">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mezanety – Food Prices</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=136">
-<script src="i18n.js?v=122"></script>
-<script>/* the Arabic or French words load only for people reading in that language */
-if (LANG === "ar") document.write('<script src="i18n-ar.js?v=129"><\/script><script src="i18n-v6.js?v=122"><\/script>');
-else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=129"><\/script><script src="i18n-v6.js?v=122"><\/script>');</script>
-<script src="splash.js?v=124"></script>
+<link rel="stylesheet" href="style.css?v=129">
+<script src="i18n.js?v=129"></script>
+<script src="i18n-ar.js?v=129"></script>
+<script src="i18n-fr.js?v=129"></script>
+<script src="i18n-v6.js?v=129"></script>
+<script src="splash.js?v=129"></script>
 <meta property="og:title" content="Mezanety – Food Prices">
 <meta property="og:description" content="What 49 everyday foods cost in Egypt now, where each price comes from, and how prices moved this month and since 2022.">
 <meta property="og:type" content="website">
@@ -23,13 +22,6 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=129"><\/script
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/logo-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="expect" href="#mz-end" blocking="render">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mezanety">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <style>
 .stats .stat b.num{white-space:normal}
@@ -102,11 +94,11 @@ td .nt{display:block;color:var(--muted);font-size:12px}
 <nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png?v=3" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html" class="on" aria-current="page">Prices</a><a href="recipes.html">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
 <header class="page-head"><div class="wrap">
   <div>
-  <span class="eyebrow" id="eyebrow">Checked 30 November 2026</span>
+  <span class="eyebrow" id="eyebrow">Last checked 17/12/2026</span>
   <h1>Food prices in Egypt</h1>
   <p>What 49 everyday foods cost right now, where each price comes from, and how prices moved this month and since 2022.</p>
   </div>
-  <div class="head-word" aria-hidden="true"><span>الأسعار</span></div>
+  <div class="head-word" aria-hidden="true"><span data-notr data-en="Prices" data-ar="الأسعار" data-fr="Prix">Prices</span></div>
 </div></header>
 <main id="main" class="wrap band">
   <div class="livebar"><span class="livechip" id="live"><span class="skel"></span></span></div>
@@ -180,28 +172,28 @@ td .nt{display:block;color:var(--muted);font-size:12px}
   <section style="margin-top:34px">
     <h2>Where the prices come from</h2>
     <ul class="srcs" id="srcList">
-      <li data-tr><b>Price portal:</b> daily averages from the Cabinet's IDSC local and global price portal, as reported by <a href="https://www.arabfinance.com/ar/news/newdetails/أسعار-اللحوم-والدواجن-والبيض-اليوم-الخميس-19-نوفمبر-2026">Arab Finance (19 Nov)</a>, <a href="https://elbalad.news/7173362">Sada Elbalad (9 Nov)</a> and <a href="https://www.banker.news/160995">Banker (16 Nov)</a>.</li>
-      <li data-tr><b>Shop averages:</b> meat, chicken, liver and fish prices from <a href="https://www.banker.news/163509">Banker (29 Nov)</a>, <a href="https://www.youlyou.com/105188">Youlyou (29 Nov)</a> and <a href="https://www.alamalbusiness.com/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D8%A7%D9%83-%D9%88%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D9%88%D8%A7%D9%84%D9%84%D8%AD%D9%88%D9%85-%D8%A8%D8%A7%D9%84%D8%A3/">Alam Al Business (29 Nov)</a>; vegetables from <a href="https://www.banker.news/160038">Banker (11 Nov)</a> and <a href="https://www.banker.news/161609">Banker (19 Nov)</a>.</li>
-      <li data-tr><b>Wholesale market:</b> Obour market lists via <a href="https://www.banker.news/161609">Banker (19 Nov)</a>, <a href="https://www.banker.news/160039">Banker fruit (11 Nov)</a>, <a href="https://www.banker.news/159448">Banker fish (8 Nov)</a>, <a href="https://www.banker.news/160755">Banker (15 Nov)</a>, <a href="https://www.banker.news/159644">Banker (9 Nov)</a>, <a href="https://almalnews.com/2145573/">Al Mal (6 Nov)</a> and <a href="https://m.akhbarelyom.com/news/NewDetails/4900052/1/">Akhbar Elyom (1 Nov)</a>.</li>
+      <li data-tr><b>Price portal:</b> daily averages from the Cabinet's IDSC local and global price portal, as reported by <a href="https://elbalad.news/7216722">Sada Elbalad (14 Dec)</a>, <a href="https://elbalad.news/7213284">Sada Elbalad (11 Dec)</a>, <a href="https://khalfelhadth.com/170996">Khalf Elhadth (11 Dec)</a> and <a href="https://masrawy.com/news/news_economy/details/2026/12/16/3094933/">Masrawy (16 Dec)</a>.</li>
+      <li data-tr><b>Shop averages:</b> meat, chicken, liver and fish prices from <a href="https://www.altreeq.com/553591">Altreeq (16 Dec)</a>, <a href="https://www.altreeq.com/553260">Altreeq (12 Dec)</a>, <a href="https://elbalad.news/7216721">Sada Elbalad fish (14 Dec)</a>, <a href="https://akhbarelyom.com/news/NewDetails/4922459/1">Akhbar Elyom (13 Dec)</a> and <a href="https://www.ahdath-alyom.com/67466/">Ahdath Alyom (16 Dec)</a>.</li>
+      <li data-tr><b>Wholesale market:</b> Obour market lists via <a href="https://www.altreeq.com/553591">Altreeq (16 Dec)</a>, <a href="https://www.banker.news/165108">Banker vegetables (8 Dec)</a> and <a href="https://www.banker.news/165519">Banker fruit (10 Dec)</a>.</li>
       <li data-tr><b>Official price:</b> bread maximum price from the Ministry of Supply, <a href="https://www.youm7.com/story/2026/8/4/وزارة-التموين-تعلن-تحديد-سعر-الخبز-السياحى-التفاصيل/7502479">Youm7 (4 Aug)</a>.</li>
       <li data-tr><b>Shops:</b> prices listed on <a href="https://www.talabat.com/egypt/talabat-mart">Talabat Mart</a> (Cairo and Alexandria branches) and <a href="https://www.carrefouregypt.com/mafegy/en/">Carrefour Egypt</a>, as shown in search results on 30 Nov 2026.</li>
-      <li data-tr><b>Shop websites:</b> canned tuna, semolina, yogurt, tahini and black molasses from <a href="https://www.carrefouregypt.com/mafegy/ar/c/FEGY1714903">Carrefour Egypt (4 Dec)</a>; halawa from <a href="https://www.osmanmarket.com/category/%D8%AD%D9%84%D8%A7%D9%88%D8%A9%20%D8%B7%D8%AD%D9%8A%D9%86%D9%8A%D8%A9">Osman Market (4 Dec)</a>; chickpeas from the Kafr El Sheikh supply directorate via <a href="https://www.youm7.com/story/2026/11/6/%D8%A7%D9%84%D8%B9%D8%AF%D8%B3-%D8%A8%D9%83%D8%A7%D9%85-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%82%D9%88%D9%84%D9%8A%D8%A7%D8%AA-%D8%A8%D9%83%D9%81%D8%B1-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-6-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-2026/7607875">Youm7 (6 Nov)</a>; cabbage from the Obour list via <a href="https://twaslnews1.twaslnews.com/8733473/">Twasl News (3 Dec)</a>.</li>
+      <li data-tr><b>Shop websites:</b> canned tuna, semolina, yogurt, tahini and black molasses from <a href="https://www.carrefouregypt.com/mafegy/ar/c/FEGY1714903">Carrefour Egypt (4 Dec)</a>; halawa from <a href="https://www.osmanmarket.com/category/%D8%AD%D9%84%D8%A7%D9%88%D8%A9%20%D8%B7%D8%AD%D9%8A%D9%86%D9%8A%D8%A9">Osman Market (4 Dec)</a>; chickpeas from the Kafr El Sheikh supply directorate via <a href="https://www.youm7.com/story/2026/11/6/%D8%A7%D9%84%D8%B9%D8%AF%D8%B3-%D8%A8%D9%83%D8%A7%D9%85-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%82%D9%88%D9%84%D9%8A%D8%A7%D8%AA-%D8%A8%D9%83%D9%81%D8%B1-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-6-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-2026/7607875">Youm7 (6 Nov)</a>.</li>
       <li data-tr><b>Which brand to buy:</b> the cheaper and the better brand for each packaged item, with the pack and price, come from <a href="https://www.carrefouregypt.com/mafegy/ar/c/FEGY1700000">Carrefour Egypt's website (4 Dec)</a>. The plan's totals use the average prices in this table; your shop may differ.</li>
       <li data-tr><b>Estimates:</b> only mixed nuts are still an estimate: we found no recent published price. If you know the price in your area, please tell us.</li>
     </ul>
   </section>
 </main>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices checked 30 Nov 2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
-<script src="data.js?v=121"></script>
-<script src="api.js?v=126"></script>
-<script src="account.js?v=123"></script>
-<script src="helper.js?v=122"></script>
-<script src="motion.js?v=128"></script>
-<script src="common.js?v=125"></script>
-<script src="app.js?v=122"></script>
-<script src="story.js?v=121"></script>
-<script src="search.js?v=122"></script>
-<script src="api-studio.js?v=121"></script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="diet.html">Diet planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=129"></script>
+<script src="api.js?v=129"></script>
+<script src="account.js?v=129"></script>
+<script src="helper.js?v=129"></script>
+<script src="motion.js?v=129"></script>
+<script src="common.js?v=129"></script>
+<script src="app.js?v=129"></script>
+<script src="story.js?v=129"></script>
+<script src="search.js?v=129"></script>
+<script src="api-studio.js?v=129"></script>
 <script>
 MZ.ready(() => {
   const $ = id => document.getElementById(id);
@@ -269,7 +261,7 @@ MZ.ready(() => {
   const withHist = ITEMS.filter(i => i.hist);
   const top = withHist.map(i => ({i, x: i.hist[i.hist.length-1]/i.hist[0]})).sort((a,b) => b.x-a.x)[0];
   $("stats").innerHTML = `
-    <div class="stat"><span>Prices checked</span><b class="num">${t("30 Nov 2026")}</b></div>
+    <div class="stat"><span>Prices checked</span><b class="num">${t("17/12/2026")}</b></div>
     <div class="stat"><span>From published reports</span><b class="num">${t("{a} of {b}",{a:sourced,b:ITEMS.length})}</b></div>
     <div class="stat"><span>Chicken this month</span><b class="num">${pctTxt(DAILY.series[0].v[0], DAILY.series[0].v.at(-1))}</b></div>
     <div class="stat"><span>Biggest rise since 2022</span><b class="num">${esc(top.i.name)} ×${top.x.toFixed(1)}</b></div>`;
@@ -354,16 +346,13 @@ MZ.ready(() => {
   table();
 
   /* ---------- where the prices came from right now ---------- */
-  // a date alone ("2026-12-04") is shown as a date: no made-up time (it used to show 02:00, midnight in UTC)
-  const when = iso => { if (!iso) return ""; const loc = LANG === "ar" ? "ar-EG" : LANG === "fr" ? "fr-FR" : "en-GB";
-    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return new Date(iso + "T12:00:00").toLocaleDateString(loc, {day: "numeric", month: "short"});
-    return new Date(iso).toLocaleString(loc, {day: "numeric", month: "short", hour: "numeric", minute: "2-digit"}); };
+  const when = iso => new Date(iso).toLocaleString(LANG === "ar" ? "ar-EG" : LANG === "fr" ? "fr-FR" : "en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
   function liveChip(){
     const c = $("live"), st = MZ.state;
     const was = c.textContent;
     c.className = "livechip" + (st.source === "api" ? " api" : "");
     c.textContent = st.source === "api" ? t("Live from the Mezanety API · updated {d}", {d: when(st.updated)})
-      : st.source === "copy" ? t("Prices checked {d}", {d: t("30 Nov 2026")})
+      : st.source === "copy" ? t("Prices last checked {d}", {d: t("17/12/2026")})
       : t("Built-in prices");
     if (st.source === "api" && was && was !== c.textContent) { c.classList.remove("ping"); void c.offsetWidth; c.classList.add("ping"); }
   }
@@ -374,7 +363,7 @@ MZ.ready(() => {
   locks();
 
   /* ---------- admins can change prices ---------- */
-  const isAdmin = () => MZ.state.user && MZ.state.user.role === "admin" && MZ.online();
+  const isAdmin = () => MZ.state.user && MZ.state.user.role === "admin" && MZ.state.mode === "server";
   function adminUi(){
     $("admin").hidden = !isAdmin();
     document.body.classList.toggle("is-admin", isAdmin());
@@ -423,7 +412,7 @@ MZ.ready(() => {
   if (location.hash === "#admin" && !isAdmin()) Account.open(t("Sign in with the admin account to edit prices."));
 
   /* ---------- the page checks the API every 20 seconds and updates by itself ---------- */
-  if (MZ.online()) setInterval(async () => {
+  if (MZ.state.mode === "server") setInterval(async () => {
     if (document.hidden || document.querySelector(".editf")) return;
     try {
       const d = await MZ.raw("api/prices"), changed = [];
@@ -438,8 +427,5 @@ MZ.ready(() => {
   ApiStudio.show(OWNER || isAdmin());
 });
 </script>
-<script>/* finish the menu bar now, so it is complete before the page first shows (no jump) */
-try { window.MZLangMenu && MZLangMenu(); App.themeButton && App.themeButton(); QuickSearch.button && QuickSearch.button(); } catch (e) {}</script>
-<i id="mz-end" hidden></i>
 </body>
 </html>

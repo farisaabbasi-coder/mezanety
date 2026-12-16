@@ -131,7 +131,7 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
     .replace(/\n{2,}/g, "</p><p>").replace(/\n/g, "<br>");
 
   async function answer(text, history) {
-    if (MZ.online() && MZ.state.ai) {
+    if (MZ.state.mode === "server" && MZ.state.ai) {
       try {
         const r = await MZ.raw2("api/helper", { message: text, history, lang: LANG });
         if (r && r.reply) return { html: `<p>${md(r.reply)}</p>`, source: "ai" };
@@ -148,6 +148,14 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
   const saved = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   const keep = msgs => { try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-30))); } catch (e) {} };
   const isFamily = () => { const u = MZ.state.user; return MZ.open || (!!u && (u.plan === "family" || u.role === "admin")); };
+  // Plus gets 10 questions a day, Family has no limit, Free has the sample only
+  const PLUS_DAILY = 10;
+  const isPlus = () => !isFamily() && !!MZ.state.user && MZ.state.user.plan === "plus";
+  const canAsk = () => isFamily() || isPlus();
+  const dayKey = () => "mezanety-ai-" + ((MZ.state.user && MZ.state.user.email) || "") + "-" + new Date().toDateString();
+  const usedToday = () => { try { return +localStorage.getItem(dayKey()) || 0; } catch (e) { return 0; } };
+  const useOne = () => { try { localStorage.setItem(dayKey(), usedToday() + 1); } catch (e) {} };
+  const leftToday = () => Math.max(0, PLUS_DAILY - usedToday());
   const sparkle = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>`;
 
   function build() {
@@ -175,17 +183,18 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
   }
 
   function paint() {
-    const fam = isFamily();
+    const fam = canAsk(), plus = isPlus();
     panel.innerHTML = `<header class="aiHead"><span class="aiIcon">${sparkle}</span>
-        <div><h2 id="aiTitle">${esc(t("AI kitchen helper"))}</h2><span class="aiMode">${esc(fam ? (MZ.state.ai ? t("Powered by AI · knows Mezanety's recipes and prices") : t("Built-in helper · uses Mezanety's recipes and prices")) : t("Part of the Family plan"))}</span></div>
+        <div><h2 id="aiTitle">${esc(t("AI kitchen helper"))}</h2><span class="aiMode">${esc(fam ? (MZ.state.ai ? t("Powered by Claude · knows Mezanety's recipes and prices") : t("Built-in helper · uses Mezanety's recipes and prices")) : t("Part of the Family plan"))}</span></div>
         <button type="button" class="sv-x" data-x aria-label="${esc(t("Close"))}">×</button></header>
       <div class="aiLog" role="log" aria-live="polite"></div>
+      ${plus ? `<div class="aiQuota"><span>${esc(t("{n} of {m} questions left today", {n: leftToday(), m: PLUS_DAILY}))}</span><button type="button" class="linkish" data-fam>${esc(t("No limit with Family"))}</button></div>` : ""}
       ${fam ? `<div class="aiChips"></div>
       <form class="aiForm"><label class="sr" for="aiIn">${esc(t("Ask the kitchen helper"))}</label>
         <input id="aiIn" autocomplete="off" maxlength="400" placeholder="${esc(t("Ask about meals, recipes or prices…"))}">
         <button class="btn" type="submit" aria-label="${esc(t("Send"))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>`
-      : `<div class="aiLocked"><span class="plusbadge fam">${esc(t("Family"))}</span><p>${esc(t("The AI kitchen helper is part of the Family plan. Ask it what to cook with what you have, how to make a dish, or what things cost."))}</p>
-        <button class="btn" type="button" data-fam>${esc(t("Try Family free for 14 days"))}</button></div>`}`;
+      : `<div class="aiLocked"><span class="plusbadge">Plus</span> <span class="plusbadge fam">${esc(t("Family"))}</span><p>${esc(t("Ask the AI kitchen helper what to cook with what you have, how to make a dish, or what things cost. Plus gets 10 questions a day, and Family has no limit."))}</p>
+        <div class="resbtns" style="justify-content:center"><button class="btn" type="button" data-plusq>${esc(t("Try Plus free for 14 days"))}</button><button class="btn ghost" type="button" data-fam>${esc(t("Try Family free for 14 days"))}</button></div></div>`}`;
     log = panel.querySelector(".aiLog");
     panel.querySelector("[data-x]").addEventListener("click", close);
     if (!fam) {
@@ -194,6 +203,7 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
       add("bot", builtin("What can I cook with 3 eggs, rice and 100 EGP?"), false);
       log.classList.add("sample");
       panel.querySelector("[data-fam]").addEventListener("click", () => { close(); Account.trial("family"); });
+      panel.querySelector("[data-plusq]").addEventListener("click", () => { close(); Account.trial("plus"); });
       return;
     }
     const msgs = saved();
@@ -203,6 +213,7 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
     chips.innerHTML = EXAMPLES.map(e => `<button type="button">${esc(t(e))}</button>`).join("");
     chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
     input = panel.querySelector("#aiIn");
+    panel.querySelector(".aiQuota [data-fam]")?.addEventListener("click", () => { close(); Account.trial("family"); });
     panel.querySelector(".aiForm").addEventListener("submit", e => { e.preventDefault(); const v = input.value.trim(); if (v) { input.value = ""; ask(v); } });
   }
 
@@ -215,7 +226,14 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
   }
 
   async function ask(text) {
-    if (busy) return; busy = true;
+    if (busy) return;
+    if (isPlus() && leftToday() <= 0) {
+      add("bot", `<p>${esc(t("You've used today's {m} questions. They come back tomorrow, or Family gives you as many as you like.", {m: PLUS_DAILY}))}</p><p><button type="button" class="btn small" data-famq>${esc(t("Try Family free for 14 days"))}</button></p>`, false);
+      log.querySelector("[data-famq]:last-of-type")?.addEventListener("click", () => { close(); Account.trial("family"); });
+      return;
+    }
+    busy = true;
+    if (isPlus()) { useOne(); const q = panel.querySelector(".aiQuota span"); if (q) q.textContent = t("{n} of {m} questions left today", {n: leftToday(), m: PLUS_DAILY}); }
     add("user", esc(text));
     const history = saved().slice(-9, -1).map(m => ({ role: m.role === "user" ? "user" : "assistant", content: m.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() }));
     const typing = add("bot typing", "<span></span><span></span><span></span>", false);

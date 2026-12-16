@@ -61,8 +61,8 @@ if (DICT) {
 }
 
 /* ---------- the language menu in the menu bar: a button that drops down a small list ---------- */
-function mzLangMenu() {
-  const wrap = document.querySelector("nav.top .wrap"); if (!wrap || wrap.querySelector(".langDD")) return;
+document.addEventListener("DOMContentLoaded", () => {
+  const wrap = document.querySelector("nav.top .wrap"); if (!wrap) return;
   const LANGS = [["en", "English", "EN"], ["ar", "عربي", "ع"], ["fr", "Français", "FR"]];
   const cur = LANGS.find(l => l[0] === LANG);
   const dd = document.createElement("div");
@@ -106,9 +106,7 @@ function mzLangMenu() {
   });
   document.addEventListener("click", e => { if (!dd.contains(e.target)) close(); });
   document.addEventListener("mz-menu", e => { if (e.detail !== "lang") close(); });   // only one menu open at a time
-}
-window.MZLangMenu = mzLangMenu;   // also run early by the end of each page, so the menu bar is complete before it first shows
-document.addEventListener("DOMContentLoaded", mzLangMenu);
+});
 
 /* ---------- names, steps and labels in the data (called at the end of data.js) ---------- */
 const MONTHS_AR = { Nov: "نوفمبر", November: "نوفمبر", Aug: "أغسطس", Sep: "سبتمبر", Oct: "أكتوبر" };
@@ -147,3 +145,13 @@ function localizeFr() {
   for (const k in SRC) SRC[k] = t(SRC[k]);
   for (const k in SRC_LONG) SRC_LONG[k] = t(SRC_LONG[k]);
 }
+
+/* the big arch word at the top of each page: one word per language, set straight from the page */
+function setHeadWords() {
+  for (const el of document.querySelectorAll(".head-word span[data-en]")) {
+    el.textContent = el.getAttribute("data-" + LANG) || el.getAttribute("data-en");
+    el.lang = LANG === "ar" ? "ar-EG" : LANG;
+    el.classList.toggle("latin", LANG !== "ar");
+  }
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setHeadWords); else setHeadWords();

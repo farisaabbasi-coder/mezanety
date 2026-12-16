@@ -63,8 +63,9 @@ const App = (() => {
       const next = isDark() ? "light" : "dark";
       const swap = () => { root.dataset.theme = next; paint(); };
       if (window.MZTheme) MZTheme.set(next); else try { localStorage.setItem("mezanety-theme", next); } catch (e) {}
-      // a soft cross-fade where the browser supports it; an instant switch otherwise
-      if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(swap); else swap();
+      // instant on every page: no page snapshot (slow on long pages) and no per-element colour fades
+      root.classList.add("theme-swap"); swap();
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-swap")));
       b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin");
     });
     const dd = wrap.querySelector(".langDD"); wrap.insertBefore(b, dd || wrap.querySelector("#menuBtn"));

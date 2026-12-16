@@ -9,12 +9,12 @@
 <title>Mezanety – Food Prices</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=205">
-<script src="i18n.js?v=205"></script>
+<link rel="stylesheet" href="style.css?v=210">
+<script src="i18n.js?v=210"></script>
 <script>/* the Arabic or French words load only for people reading in that language */
-if (LANG === "ar") document.write('<script src="i18n-ar.js?v=205"><\/script><script src="i18n-v6.js?v=205"><\/script>');
-else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=205"><\/script><script src="i18n-v6.js?v=205"><\/script>');</script>
-<script src="splash.js?v=205"></script>
+if (LANG === "ar") document.write('<script src="i18n-ar.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');
+else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');</script>
+<script src="splash.js?v=210"></script>
 <meta property="og:title" content="Mezanety – Food Prices">
 <meta property="og:description" content="What 49 everyday foods cost in Egypt now, where each price comes from, and how prices moved this month and since 2022.">
 <meta property="og:type" content="website">
@@ -127,12 +127,13 @@ td .nt{display:block;color:var(--muted);font-size:12px}
     </div>
   </section>
   <section>
-    <div class="seclead"><div><h2>This month, day by day</h2><p class="muted">Daily averages from the Cabinet's IDSC price portal, 4–19 November 2026. Tap or hover over the line to see each day.</p></div></div>
+    <div class="seclead"><div><h2>Day by day</h2><p class="muted" id="dLead"></p></div></div>
     <div class="chartcard">
+      <div class="chips" id="dMonth" role="group" aria-label="Choose a month"></div>
       <div class="chips" id="dChips" role="group" aria-label="Choose an item"></div>
       <div class="big"><b class="num" id="dNow"></b><span class="chg" id="dChg"></span></div>
       <div class="fig line" id="dFig"><svg role="img" aria-label="Daily price chart"></svg><div class="tip"></div></div>
-      <p class="cap">Some days are missing because the portal didn't publish that item that day.</p>
+      <p class="cap" id="dCap"></p>
     </div>
   </section>
 
@@ -157,7 +158,7 @@ td .nt{display:block;color:var(--muted);font-size:12px}
 
 
   <section style="margin-bottom:34px">
-    <div class="seclead"><div><h2>Compare shops</h2><p class="muted">Prices on Talabat Mart and Carrefour's websites for the same staples, seen 30 November 2026. Prices change by branch, area and offer, so we show the lowest and highest we found.</p></div></div>
+    <div class="seclead"><div><h2>Compare shops</h2><p class="muted">Prices on Talabat Mart and Carrefour's websites for the same staples, seen 30 November 2026. Prices change by branch, area and offer, so we show the lowest and highest we found.</p><p class="muted small">Market average: the Cabinet's IDSC price portal, 8–14 December 2026.</p></div></div>
     <div id="shopBox">
     <div class="chips" id="shopChips" role="group" aria-label="Choose shops to compare"></div>
     <div id="basket"></div>
@@ -192,16 +193,16 @@ td .nt{display:block;color:var(--muted);font-size:12px}
   </section>
 </main>
 <footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="diet.html">Diet planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
-<script src="data.js?v=205"></script>
-<script src="api.js?v=205"></script>
-<script src="account.js?v=205"></script>
-<script src="helper.js?v=205"></script>
-<script src="motion.js?v=205"></script>
-<script src="common.js?v=205"></script>
-<script src="app.js?v=205"></script>
-<script src="story.js?v=205"></script>
-<script src="search.js?v=205"></script>
-<script src="api-studio.js?v=205"></script>
+<script src="data.js?v=210"></script>
+<script src="api.js?v=210"></script>
+<script src="account.js?v=210"></script>
+<script src="helper.js?v=210"></script>
+<script src="motion.js?v=210"></script>
+<script src="common.js?v=210"></script>
+<script src="app.js?v=210"></script>
+<script src="story.js?v=210"></script>
+<script src="search.js?v=210"></script>
+<script src="api-studio.js?v=210"></script>
 <script>
 MZ.ready(() => {
   const $ = id => document.getElementById(id);
@@ -260,8 +261,8 @@ MZ.ready(() => {
   }
   function chips(el, list, cur, onPick){
     el.innerHTML = list.map(s => `<button type="button" data-id="${s.id}" class="${s.id===cur?"on":""}" aria-pressed="${s.id===cur}">${esc(s.name)}</button>`).join("");
-    el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-      el.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x===b); x.setAttribute("aria-pressed", x===b); }); onPick(b.dataset.id); });
+    el.onclick = e => { const b = e.target.closest("button"); if (!b) return;
+      el.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x===b); x.setAttribute("aria-pressed", x===b); }); onPick(b.dataset.id); };
   }
 
   /* ---------- stats ---------- */
@@ -271,23 +272,36 @@ MZ.ready(() => {
   $("stats").innerHTML = `
     <div class="stat"><span>Prices checked</span><b class="num">${t("17/12/2026")}</b></div>
     <div class="stat"><span>From published reports</span><b class="num">${t("{a} of {b}",{a:sourced,b:ITEMS.length})}</b></div>
-    <div class="stat"><span>Chicken this month</span><b class="num">${pctTxt(DAILY.series[0].v[0], DAILY.series[0].v.at(-1))}</b></div>
+    <div class="stat"><span>Chicken this month</span><b class="num">${pctTxt(DAILY_DEC.series[0].v[0], DAILY_DEC.series[0].v.at(-1))}</b></div>
     <div class="stat"><span>Biggest rise since 2022</span><b class="num">${esc(top.i.name)} ×${top.x.toFixed(1)}</b></div>`;
 
-  /* ---------- daily chart ---------- */
-  let dCur = "chicken";
-  const dLabels = DAILY.days.map(d => d + " " + t("Nov"));
-  const dSeries = () => DAILY.series.find(s => s.id === dCur);
-  const dRedraw = lineChart($("dFig"), dLabels, () => dSeries().v);
+  /* ---------- daily chart (December: chicken from news reports; November: 5 items from the IDSC portal) ---------- */
+  const MONTHS = {
+    dec: {data: DAILY_DEC, m: "Dec", name: "December", lead: "White chicken, average shop price, 1–16 December 2026 (Sada Elbalad and Cairo24 daily reports). Tap or hover over the line to see each day.", cap: "The government portal hasn't published December figures we could read, so December shows chicken only."},
+    nov: {data: DAILY, m: "Nov", name: "November", lead: "Daily averages from the Cabinet's IDSC price portal, 4–19 November 2026. Tap or hover over the line to see each day.", cap: "Some days are missing because the portal didn't publish that item that day."}
+  };
+  let dMon = "dec", dCur = "chicken", dRedraw = null;
+  const M = () => MONTHS[dMon];
+  const dSeries = () => M().data.series.find(s => s.id === dCur) || M().data.series[0];
   const dInfo = () => { const v = dSeries().v.filter(x => x != null), a = v[0], b = v[v.length-1];
-    $("dNow").textContent = t("{a} EGP",{a:short(b)}); const c = $("dChg"); c.textContent = pctTxt(a,b) + " " + t("since 4 Nov"); c.className = "chg " + (b>a ? "upc" : "dnc"); };
-  chips($("dChips"), DAILY.series, dCur, id => { dCur = id; dInfo(); dRedraw(); });
-  dInfo();
+    $("dNow").textContent = t("{a} EGP",{a:short(b)}); const c = $("dChg");
+    c.textContent = pctTxt(a,b) + " " + t("since {d}",{d: M().data.days[0] + " " + t(M().m)}); c.className = "chg " + (b>a ? "upc" : "dnc"); };
+  function dBuild() {
+    if (!M().data.series.some(s => s.id === dCur)) dCur = M().data.series[0].id;
+    $("dLead").textContent = t(M().lead); $("dCap").textContent = t(M().cap);
+    const fig = $("dFig"); fig.innerHTML = '<svg role="img" aria-label="Daily price chart"></svg><div class="tip"></div>';
+    dRedraw = lineChart(fig, M().data.days.map(d => d + " " + t(M().m)), () => dSeries().v);
+    $("dChips").innerHTML = ""; $("dChips").hidden = M().data.series.length < 2;
+    chips($("dChips"), M().data.series, dCur, id => { dCur = id; dInfo(); dRedraw(); });
+    dInfo();
+  }
+  chips($("dMonth"), [{id:"dec", name:"December"}, {id:"nov", name:"November"}], dMon, id => { dMon = id; dBuild(); });
+  dBuild();
 
   /* ---------- wholesale band chart ---------- */
   let wCur = "tomatoes";
   const wSeries = () => WHOLESALE.series.find(s => s.id === wCur);
-  const wRedraw = lineChart($("wFig"), WHOLESALE.days.map(d => d + " " + t("Nov")), () => wSeries().v, {band:true});
+  const wRedraw = lineChart($("wFig"), WHOLESALE.days.map(d => d + " " + t("Dec")), () => wSeries().v, {band:true});
   chips($("wChips"), WHOLESALE.series, wCur, id => { wCur = id; wRedraw(); });
 
   /* ---------- since 2022 ---------- */

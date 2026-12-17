@@ -1922,6 +1922,134 @@ html.go-out main,html.go-out .page-head{animation:goRise .6s .1s cubic-bezier(.2
 html.go nav.top,html.going nav.top,html.go .aiFab,html.going .aiFab,html.go .navpill,html.going .navpill{view-transition-name:none}
 @media (prefers-reduced-motion:reduce){.go-cover,html.go::after{display:none}}
 
+/* account: Google button, "or", forgot password */
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px;font-weight:600}
+.ac-or{display:flex;align-items:center;gap:10px;margin:10px 0 4px;color:var(--muted);font-size:13px}
+.ac-or::before,.ac-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.linkbtn{background:none;border:0;padding:6px 0 0;color:var(--redtext);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* Boxes with a clear shadow (ظل) so they lift off the page */
+:root{--sh-box:0 2px 4px rgba(20,35,27,.08),0 14px 30px -12px rgba(20,35,27,.34);--sh-box-up:0 4px 8px rgba(20,35,27,.10),0 22px 40px -14px rgba(20,35,27,.42)}
+:root[data-theme=dark]{--sh-box:0 2px 4px rgba(0,0,0,.45),0 16px 32px -12px rgba(0,0,0,.85);--sh-box-up:0 4px 8px rgba(0,0,0,.5),0 24px 44px -14px rgba(0,0,0,.9)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sh-box:0 2px 4px rgba(0,0,0,.45),0 16px 32px -12px rgba(0,0,0,.85);--sh-box-up:0 4px 8px rgba(0,0,0,.5),0 24px 44px -14px rgba(0,0,0,.9)}}
+html .card,html .stat,html .rc,html .day,html .bx,html .sp,html .shopbar,html .mk-day,html .faq details,html .next li{box-shadow:var(--sh-box),var(--hi)}
+@media(hover:hover){html a.bx:hover,html .rc:hover{box-shadow:var(--sh-box-up),var(--hi)}}
+.links a.installLink{color:var(--redtext);font-weight:600}
+@media(max-width:760px){.links a.installLink{grid-column:1/-1;background:var(--redbg)}}
+html .btn.wa{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
+
+/* Printed shopping list: a clean A4 sheet with boxes to tick by pen */
+#printSheet{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  html.print-list body>*:not(#printSheet){display:none!important}
+  html.print-list #printSheet{display:block!important;color:#111;background:#fff;font:11.5pt/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif}
+  #printSheet .ps-head{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:2.5px solid #d93d22;margin-bottom:12px}
+  #printSheet .ps-head h2{margin:0;font-size:20pt;line-height:1.1}
+  #printSheet .ps-head p{margin:2px 0 0;color:#555;font-size:10pt}
+  #printSheet .ps-brand{margin-inline-start:auto;font:700 15pt "Reem Kufi",sans-serif;color:#d93d22}
+  #printSheet .ps-cols{columns:2;column-gap:10mm}
+  #printSheet .ps-cat{break-inside:avoid;margin:0 0 10px}
+  #printSheet h3{margin:0 0 3px;font-size:10.5pt;color:#1f6e45;border-bottom:1px solid #ccc;padding-bottom:2px}
+  #printSheet table{width:100%;border-collapse:collapse}
+  #printSheet td{padding:3px 2px;vertical-align:top;border-bottom:1px dotted #ddd}
+  #printSheet .ps-box{width:14px}#printSheet .ps-box::before{content:"";display:inline-block;width:11px;height:11px;border:1.5px solid #333;border-radius:2px;margin-top:3px}
+  #printSheet .ps-n span{color:#666;font-size:9.5pt}
+  #printSheet .ps-q{white-space:nowrap;color:#444;font-size:10pt;text-align:end}
+  #printSheet .ps-c{white-space:nowrap;text-align:end;font-variant-numeric:tabular-nums;width:1%}
+  #printSheet .ps-foot{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding:8px 12px;border:1.5px solid #111;border-radius:8px;font-size:11.5pt}
+  #printSheet .ps-note{margin-top:8px;color:#777;font-size:8.5pt}
+}
+.sl-have{min-height:40px;padding-inline:10px}
+
+/* Phones: the top bar's blur trapped the menu and language sheets inside the bar (a blur makes the bar the box
+   that "fixed" things are placed in), so the sheets hung above the screen. A solid bar lets them sit on the screen's bottom. */
+@media(max-width:760px){
+  nav.top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bg)!important}
+}
+
+/* Shop on Talabat: one item at a time */
+html .btn.tbBtn{color:#c2410c;border-color:color-mix(in srgb,#ff5a00 40%,var(--line))}
+dialog.tb{padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tb-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tb-top h2{margin:0;font-size:20px}
+.tb-x{width:44px;height:44px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.tb-prog{margin:10px 0 14px;font-size:13.5px;color:var(--muted)}
+.tb-prog .bar{height:6px;border-radius:9px;background:var(--surface);overflow:hidden;margin-top:6px}
+.tb-prog .bar i{display:block;height:100%;background:#ff5a00;border-radius:9px;transition:width .3s var(--ease-out)}
+.tb-card{padding:18px;border-radius:18px;background:var(--surface);text-align:center;margin-bottom:14px}
+.tb-ar{font:800 30px/1.25 Cairo,"IBM Plex Sans Arabic",sans-serif}
+.tb-en{color:var(--muted);margin-top:2px}
+.tb-meta{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:15px}
+.tb-end b{font-size:18px}
+.btn.tb-go{width:100%;min-height:52px;background:#ff5a00;border-color:#ff5a00;color:#fff}
+.tb-hint{text-align:center;margin:8px 0 12px;min-height:1.4em}
+.tb-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tb-btns .btn{min-height:50px;width:100%}
+.tb-btns .btn:only-child{grid-column:1/-1}
+.tb-branch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.tb-branch span{flex:1 1 200px}
+.tb-link{border:0;background:none;color:var(--redtext);font:600 13.5px inherit;font-family:inherit;padding:10px 4px;min-height:44px;cursor:pointer}
+.tb-set{margin-top:8px}.tb-set ol{margin:0 0 10px;padding-inline-start:20px;color:var(--muted)}
+.tb-set input{margin-bottom:6px}.tb-err{color:var(--redtext);margin:0 0 8px;min-height:1.2em}
+
+/* No sideways sliding on phones. body{overflow-x:clip} alone isn't applied to the whole screen by iPhone Safari,
+   so anything slightly too wide let the page be dragged sideways. Clipping on <html> is what Safari uses for the screen
+   (sticky menu bar keeps working, the day cards still swipe inside their own row). */
+html{overflow-x:hidden}
+.splash{overflow:hidden}
+
+/* Making a plan: the cooking pot */
+.cook{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 72%,transparent);opacity:0;transition:opacity .25s var(--ease-out)}
+.cook.on{opacity:1}.cook.off{opacity:0;transition-duration:.3s}
+.cook-card{display:grid;justify-items:center;gap:6px;padding:22px 26px 18px;border-radius:26px;background:var(--card);box-shadow:var(--sh-box-up,0 20px 40px -14px rgba(0,0,0,.35));transform:scale(.94);transition:transform .45s var(--spring-soft)}
+.cook.on .cook-card{transform:none}
+.cook-pot{width:170px;height:153px;overflow:visible}
+.cook-line{margin:0;font:600 15.5px/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);text-align:center;min-height:1.4em;max-width:250px}
+.cook-line.swap{animation:cookLine .35s var(--ease-out)}
+@keyframes cookLine{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cook .lid{transform-box:fill-box;transform-origin:50% 100%;animation:cookLid .5s ease-in-out infinite alternate}
+@keyframes cookLid{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(3deg)}}
+.cook .steam path{fill:none;stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:5;stroke-linecap:round;opacity:0;animation:cookSteam 1.3s ease-out infinite}
+.cook .steam path:nth-child(2){animation-delay:.35s}.cook .steam path:nth-child(3){animation-delay:.7s}
+@keyframes cookSteam{0%{opacity:0;transform:translateY(12px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-14px)}}
+.cook .drops>*{opacity:0;animation:cookDrop 1.2s cubic-bezier(.5,0,.75,.4) infinite}
+.cook .d2{animation-delay:.3s!important}.cook .d3{animation-delay:.6s!important}.cook .d4{animation-delay:.9s!important}
+@keyframes cookDrop{0%{opacity:0;transform:translateY(-10px) rotate(0)}15%{opacity:1}70%{opacity:1;transform:translateY(70px) rotate(160deg)}80%,100%{opacity:0;transform:translateY(78px) rotate(200deg)}}
+.cook .flame path{transform-box:fill-box;transform-origin:50% 100%;animation:cookFlame .32s ease-in-out infinite alternate}
+.cook .flame path:nth-child(2){animation-delay:.12s}.cook .flame path:nth-child(3){animation-delay:.22s}
+@keyframes cookFlame{from{transform:scale(1,1)}to{transform:scale(.88,1.14)}}
+@media (prefers-reduced-motion:reduce){.cook{display:none}}
+
+/* Later pages of a visit open crisply: no staggered title entrance, a quicker cross-fade (the menu pill still glides) */
+html.seen .page-head .wrap>div>*,html.seen .hero>div:first-child>*,html.seen .page-head .wrap>div,html.seen .hero>div:first-child{animation:none}
+::view-transition-new(root){animation:vtIn .2s var(--ease-out) both}
+::view-transition-old(root){animation:vtOut .12s var(--ease-in) both}
+@keyframes vtIn{from{opacity:0}}
+
+/* Page switches: no whole-page snapshot blending (it glitched in some Chrome setups). The menu bar stays still,
+   the content fades in quickly, and the menu pill slides over (motion.js). */
+@view-transition{navigation:none}
+html.seen main,html.seen .page-head{animation:pageIn .16s ease-out both}
+@keyframes pageIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){html.seen main,html.seen .page-head{animation:none}}
+/* the sliding pill is the only background of the current menu item (no second pill waiting at the destination);
+   while it slides, the destination word stays readable in normal ink */
+:root:root body .links a.on:has(> .navpill){background:transparent!important;box-shadow:none!important}
+:root:root body .links a.on.pill-moving{color:var(--ink)!important}
+:root:root body .links a.on.pill-moving .navpill{opacity:0}
+:root:root body .links a.on .navpill{transition:opacity .14s ease-out}
+:root:root body .links a.on{transition:color .14s ease-out}
+/* the glide: a light pill behind the menu words that slides from the last page's item to this one */
+@media(min-width:981px){
+  .links{position:relative}
+  .links a{z-index:1}
+  .navglide{position:absolute;border-radius:999px;background:color-mix(in srgb,var(--board) 16%,transparent);
+    transform-origin:0 50%;transition:transform .3s cubic-bezier(.3,.9,.3,1),opacity .18s ease-out;pointer-events:none;z-index:0}
+  .navglide.gone{opacity:0}
+}
+html .ac-plan.paid .btn.ghost{background:transparent;color:var(--boardink);border:1.5px solid color-mix(in srgb,var(--boardink) 45%,transparent);box-shadow:none}
+html .ac-plan.paid .btn.ghost:hover{background:color-mix(in srgb,var(--boardink) 12%,transparent)}
 /* arch word in English or French: Latin letters need a smaller size than Kufi Arabic */
 html .head-word span.latin{font-size:clamp(28px,3.2vw,40px);line-height:1.05;overflow-wrap:anywhere}
 
@@ -1952,3 +2080,49 @@ html[dir=rtl].soft-in body > :not(.tabbar):not(nav.top):not(.aiFab):not(.aiPanel
 @keyframes softIn{from{opacity:0;filter:blur(8px);transform:translateX(18px)}to{opacity:1;filter:none;transform:none}}
 @keyframes softInR{from{opacity:0;filter:blur(8px);transform:translateX(-18px)}to{opacity:1;filter:none;transform:none}}
 @media (prefers-reduced-motion:reduce){html.soft-out body > *,html.soft-in body > *{transition:none!important;animation:none!important;filter:none!important;transform:none!important;opacity:1!important}}
+
+/* nav fix: logo keeps its shape, links centred with even gaps */
+nav.top .logo{flex:0 0 auto}
+nav.top .logo img{flex:0 0 auto;aspect-ratio:1/1;object-fit:contain;height:auto}
+@media(min-width:981px){
+  nav.top .wrap{justify-content:space-between}
+  nav.top .links{flex:1 1 auto;display:flex;justify-content:center;align-items:center;gap:4px;min-width:0}
+  nav.top .links>a{white-space:nowrap;padding-inline:12px}
+  nav.top .links>a.sub{margin-inline-start:6px}
+}
+@media(min-width:981px){
+  nav.top .wrap{max-width:min(1480px,calc(100% - 48px));gap:10px}
+  nav.top .links>a{flex:0 0 auto}
+  nav.top .qsBtn{width:42px;padding:0;justify-content:center;flex:0 0 auto}
+  nav.top .qsBtn>:not(svg){display:none}
+  nav.top .acctBtn,nav.top .themeBtn,nav.top .langDD{flex:0 0 auto}
+}
+@media(min-width:981px) and (max-width:1260px){
+  nav.top .links>a{padding-inline:8px;font-size:15px}
+  nav.top .acctBtn .nm{display:none}
+}
+@media(min-width:981px) and (max-width:1120px){
+  nav.top .wrap{gap:6px;max-width:calc(100% - 24px)}
+  nav.top .links{gap:0}
+  nav.top .links>a{padding-inline:7px;font-size:14px}
+  nav.top .acctBtn .pb{display:none}
+  nav.top .acctBtn{padding:0;width:42px;justify-content:center}
+  nav.top .langDD .langBtn2,nav.top .langDD>button{padding-inline:10px}
+}
+/* nav squeezes itself in steps when it doesn't fit (set by common.js) */
+@media(min-width:981px){
+  nav.top .links{justify-content:safe center}
+  nav.top .logo{flex-shrink:0!important}
+  html.nav1 nav.top .acctBtn .nm,html.nav1 nav.top .acctBtn .pb{display:none}
+  html.nav1 nav.top .acctBtn{padding:0;width:42px;justify-content:center}
+  html.nav1 nav.top .links>a{padding-inline:8px}
+  html.nav2 nav.top .links>a{padding-inline:6px;font-size:14px}
+  html.nav2 nav.top .wrap{gap:6px}
+  html.nav3 nav.top .links>a.installLink{display:none}
+  html.nav3 nav.top .links>a{padding-inline:5px;font-size:13.5px}
+}
+/* dark/light switch: change colours in one frame */
+html.theme-swap *,html.theme-swap *::before,html.theme-swap *::after{transition:none!important;animation-duration:0s!important}
+/* "Good evening" on the home dashboard: big and clear enough to read at a glance */
+.dash-top .hi{font-size:clamp(17px,2.2vw,20px)!important;font-weight:600;line-height:1.3;opacity:1!important;color:var(--ink,inherit);letter-spacing:0;margin:0 0 4px;text-transform:none}
+.board .dash-top .hi{color:#f6d27a}

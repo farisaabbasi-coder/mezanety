@@ -84,10 +84,10 @@
    "name": "Tuna, shredded (140 g can)",
    "cat": "Protein",
    "unit": "pc",
-   "price": 35,
+   "price": 37,
    "src": "s",
-   "d": "4 Dec",
-   "note": "Dolphin or Mario shredded; 32–37 EGP at Carrefour. Used when you choose “Save”",
+   "d": "16 Dec",
+   "note": "Dolphin or Mario shredded; 36.99–39.99 EGP at Carrefour. Used when you choose “Save”",
    "updatedAt": "2026-12-04T15:13:57.324Z"
   },
   {
@@ -95,10 +95,10 @@
    "name": "Tuna, solid piece (185 g can)",
    "cat": "Protein",
    "unit": "pc",
-   "price": 72.5,
+   "price": 78,
    "src": "s",
-   "d": "4 Dec",
-   "note": "Sunshine solid tuna 72.50 EGP at Carrefour (Tunato and Dolphin solid 71–94). Used when you choose “Best food”",
+   "d": "16 Dec",
+   "note": "Sunshine solid tuna 77.99 EGP at Carrefour (Tolido and California Garden solid 79.99–81.99). Used when you choose “Best food”",
    "updatedAt": "2026-12-04T15:13:57.324Z"
   },
   {
@@ -609,7 +609,7 @@
      32.99
     ],
     "portal": [
-     35.76
+     33.74
     ]
    },
    "what": {
@@ -632,7 +632,7 @@
      19.99
     ],
     "portal": [
-     29.62
+     27.81
     ]
    },
    "what": {
@@ -651,7 +651,7 @@
      37
     ],
     "portal": [
-     30.72
+     27.89
     ]
    },
    "what": {
@@ -693,7 +693,7 @@
      153.99
     ],
     "portal": [
-     122.35
+     122.4
     ]
    },
    "what": {

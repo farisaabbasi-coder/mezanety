@@ -131,7 +131,7 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
     .replace(/\n{2,}/g, "</p><p>").replace(/\n/g, "<br>");
 
   async function answer(text, history) {
-    if (MZ.online() && MZ.state.ai) {
+    if (MZ.state.mode === "server" && MZ.state.ai) {
       try {
         const r = await MZ.raw2("api/helper", { message: text, history, lang: LANG });
         if (r && r.reply) return { html: `<p>${md(r.reply)}</p>`, source: "ai" };
@@ -185,7 +185,7 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
   function paint() {
     const fam = canAsk(), plus = isPlus();
     panel.innerHTML = `<header class="aiHead"><span class="aiIcon">${sparkle}</span>
-        <div><h2 id="aiTitle">${esc(t("AI kitchen helper"))}</h2><span class="aiMode">${esc(fam ? (MZ.state.ai ? t("Powered by AI · knows Mezanety's recipes and prices") : t("Built-in helper · uses Mezanety's recipes and prices")) : t("Part of the Family plan"))}</span></div>
+        <div><h2 id="aiTitle">${esc(t("AI kitchen helper"))}</h2><span class="aiMode">${esc(fam ? (MZ.state.ai ? t("Powered by Claude · knows Mezanety's recipes and prices") : t("Built-in helper · uses Mezanety's recipes and prices")) : t("Part of the Family plan"))}</span></div>
         <button type="button" class="sv-x" data-x aria-label="${esc(t("Close"))}">×</button></header>
       <div class="aiLog" role="log" aria-live="polite"></div>
       ${plus ? `<div class="aiQuota"><span>${esc(t("{n} of {m} questions left today", {n: leftToday(), m: PLUS_DAILY}))}</span><button type="button" class="linkish" data-fam>${esc(t("No limit with Family"))}</button></div>` : ""}

@@ -156,5 +156,5 @@ const QuickSearch = (() => {
     if (e.key === "/" && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) { e.preventDefault(); open(); }
   });
   document.addEventListener("DOMContentLoaded", () => setTimeout(button, 0));
-  return {open, close, button};
+  return {open, close};
 })();

@@ -29,21 +29,17 @@ const Account = (() => {
     bar.innerHTML = `<span><b>${esc(t(plan === "family" ? "Family demo" : "Plus demo"))}</b><span class="long"> · ${esc(t("everything in this plan is unlocked"))}</span></span><button type="button">${esc(t("Leave demo"))}</button>`;
     bar.querySelector("button").addEventListener("click", async () => { await MZ.logout(); toast(t("You're back on the free version")); });
   }
-  // before Supabase answers, the button shows the account saved from the last visit, so the menu bar
-  // has its final size from the very first frame (page changes then glide instead of jumping)
-  let settled = false;
-  const savedUser = () => { try { const v = JSON.parse(localStorage.getItem("mz-snap-me")); return v && v.data && v.data.name ? v.data : null; } catch (e) { return null; } };
   function paintBtn() {
-    if (settled) demoBar();
+    demoBar();
     if (!btn) return;
-    const u = settled ? MZ.state.user : (MZ.state.user || savedUser());
+    const u = MZ.state.user;
     btn.innerHTML = u
       ? `<span class="av" aria-hidden="true">${esc(u.name.trim()[0] || "?").toUpperCase()}</span><span class="nm">${esc(u.name.split(" ")[0])}</span>${u.plan !== "free" ? `<span class="pb">${esc(planName(u.plan))}</span>` : ""}`
       : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="nm">${esc(t("Sign in"))}</span>`;
     btn.setAttribute("aria-label", u ? t("Your account") : t("Sign in"));
   }
 
-  const modeNote = () => MZ.online() ? "" :
+  const modeNote = () => MZ.state.mode === "server" ? "" :
     `<p class="demo-note">${esc(t("Demo mode: the server isn't running here, so your account is saved in this browser only."))}</p>`;
 
   function paint(msg) {
@@ -57,35 +53,22 @@ const Account = (() => {
           <button type="button" role="tab" aria-selected="${tab === "in"}" data-tab="in">${esc(t("Sign in"))}</button>
           <button type="button" role="tab" aria-selected="${tab === "up"}" data-tab="up">${esc(t("Create account"))}</button>
         </div>
-        ${MZ.canGoogle() ? `<button class="btn ghost gbtn" type="button" data-google style="width:100%"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>${esc(t("Continue with Google"))}</span></button>
-          <div class="ac-or"><span>${esc(t("or with a username"))}</span></div>` : ""}
-        <div class="field"><label for="acE">${esc(t(tab === "up" ? "Username" : "Username or email"))}</label><input id="acE" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" dir="ltr" required>
-          ${tab === "up" ? `<div class="hint">${esc(t("English letters and numbers, like ahmed22"))}</div>` : ""}</div>
+        ${tab === "up" ? `<div class="field"><label for="acN">${esc(t("Your name"))}</label><input id="acN" autocomplete="name" required></div>` : ""}
+        <div class="field"><label for="acE">${esc(t("Email"))}</label><input id="acE" type="email" autocomplete="email" required></div>
         <div class="field"><label for="acP">${esc(t("Password"))}</label><input id="acP" type="password" autocomplete="${tab === "up" ? "new-password" : "current-password"}" minlength="8" required>
-          ${tab === "up" ? `<div class="hint">${esc(t("At least 8 characters"))}</div>` : MZ.state.mode === "cloud" ? `<button type="button" class="linkbtn" data-forgot>${esc(t("Forgot your password?"))}</button>` : ""}</div>
+          ${tab === "up" ? `<div class="hint">${esc(t("At least 8 characters"))}</div>` : ""}</div>
         <div class="err" id="acErr" role="alert"></div>
         <button class="btn" type="submit" style="width:100%">${esc(t(tab === "in" ? "Sign in" : "Create account"))}</button>
         ${modeNote()}
       </form>`;
       dlg.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; paint(msg); }));
-      dlg.querySelector("[data-google]")?.addEventListener("click", async e => {
-        const b = e.currentTarget; b.classList.add("busy"); b.disabled = true;
-        try { try { sessionStorage.setItem("mz-after-google", "1"); } catch (er) {} await MZ.google(); }   // the page goes to Google now
-        catch (x) { dlg.querySelector("#acErr").textContent = x.message; b.classList.remove("busy"); b.disabled = false; }
-      });
-      dlg.querySelector("[data-forgot]")?.addEventListener("click", async e => {
-        const err = dlg.querySelector("#acErr"), em = dlg.querySelector("#acE").value;
-        if (!em.includes("@")) { err.textContent = t("Accounts made with a username can't reset by email. Message us from the Contact page and we'll help."); return; }
-        try { await MZ.resetPassword(em); err.textContent = ""; toast(t("We sent a link to {e} to choose a new password.", { e: em.trim() }), "ok"); }
-        catch (x) { err.textContent = x.message; }
-      });
       dlg.querySelector("form").addEventListener("submit", async e => {
         e.preventDefault();
         const err = dlg.querySelector("#acErr"), sub = dlg.querySelector("[type=submit]");
         err.textContent = ""; sub.disabled = true; sub.classList.add("busy");
         try {
-          const raw = dlg.querySelector("#acE").value.trim(), em = MZ.toLogin(raw), pw = dlg.querySelector("#acP").value;
-          const user = tab === "up" ? await MZ.signup(raw, em, pw) : await MZ.login(em, pw);
+          const em = dlg.querySelector("#acE").value, pw = dlg.querySelector("#acP").value;
+          const user = tab === "up" ? await MZ.signup(dlg.querySelector("#acN").value, em, pw) : await MZ.login(em, pw);
           toast(t("Hi {n}, you're signed in", { n: user.name.split(" ")[0] }), "ok");
           const next = afterLogin; afterLogin = null;
           if (next) { dlg.close(); next(); } else paint();
@@ -97,7 +80,7 @@ const Account = (() => {
       dlg.innerHTML = `<div class="ac-in">
         <button class="sv-x" type="button" data-x aria-label="${esc(t("Close"))}">×</button>
         <div class="ac-head"><span class="av big" aria-hidden="true">${esc(u.name.trim()[0] || "?").toUpperCase()}</span>
-          <div><h2 id="acTitle">${esc(u.name)}</h2><p class="muted" style="margin:0" dir="ltr">${esc(MZ.shown(u.email))}</p></div></div>
+          <div><h2 id="acTitle">${esc(u.name)}</h2><p class="muted" style="margin:0">${esc(u.email)}</p></div></div>
         <div class="ac-plan ${paid ? "paid" : ""}">
           <div><span class="muted small">${esc(t("Your plan"))}</span><b>${esc(planName(u.plan))}</b>
           ${paid && u.planUntil ? `<span class="small">${esc(t("Free trial until {d}", { d: fmtDate(u.planUntil) }))}</span>` : `<span class="small">${esc(u.plan === "free" ? t("1 plan a week · up to 3 days · 10 recipes") : t("Unlimited plans · all 59 recipes"))}</span>`}</div>
@@ -191,7 +174,6 @@ const Account = (() => {
     } catch (e) { toast(e.message, "bad"); }
   }
 
-  build();                                         // right away: the menu bar is complete before the page first shows
-  MZ.ready(() => { settled = true; paintBtn(); });
+  MZ.ready(build);
   return { open, trial, planName, settings };
 })();

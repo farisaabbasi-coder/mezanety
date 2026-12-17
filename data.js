@@ -13,14 +13,6 @@ let PRICES_UPDATED = "17/12/2026";
 const SRC = {p:"Price portal", r:"Shop average", s:"Shop website", w:"Market + markup", o:"Official price", e:"Estimate"};
 const SRC_LONG = {p:"Average from the Cabinet's IDSC price portal", r:"Average shop price reported in the news", s:"Price on a supermarket's own website (Carrefour Egypt or Osman Market) on the date shown", w:"Obour wholesale market mid-price plus a typical 3–7 EGP shop markup", o:"Official maximum price set by the Ministry of Supply", e:"Our estimate, not checked against a report"};
 /* Daily averages from the Cabinet's IDSC price portal, November 2026 (reported by Arab Finance). */
-/* December 2026: white chicken, average shop price for consumers (EGP/kg), from Sada Elbalad's daily poultry
-   reports (1, 3, 6, 7, 13 Dec) and Cairo24 (16 Dec). The government portal's December figures weren't available. */
-const DAILY_DEC = {
-  days: [1, 3, 6, 7, 13, 16],
-  series: [
-    {id:"chicken", name:"Chicken (kg)", v:[72, 73, 76, 76.5, 76, 76]}
-  ]
-};
 const DAILY = {
   days: [4, 5, 8, 9, 10, 12, 17, 19],
   series: [
@@ -31,12 +23,12 @@ const DAILY = {
     {id:"eggs",    name:"Eggs (tray of 30)",   v:[121.3, 120.7, null, 119, null, 117, null, 114.8]}
   ]
 };
-/* Obour wholesale price ranges (EGP/kg), December 2026: [low, high] per day (Banker, 3, 8 and 9 Dec). */
+/* Obour wholesale price ranges (EGP/kg), November 2026: [low, high] per day. */
 const WHOLESALE = {
-  days: [3, 8, 9],
+  days: [1, 6, 9, 15, 19],
   series: [
-    {id:"tomatoes", name:"Tomatoes", v:[[7,15],[6,14],[12,18]]},
-    {id:"potatoes", name:"Potatoes", v:[[20,27],[23,29],[14,20]]}
+    {id:"tomatoes", name:"Tomatoes", v:[[7,18],[10,20],[10,18],[12.5,17.5],[10,15]]},
+    {id:"potatoes", name:"Potatoes", v:[[12,20],[15,21],[16,22],[12,22],[14,22]]}
   ]
 };
 const YEARS = [2022, 2023, 2024, 2025, 2026];
@@ -49,8 +41,8 @@ const ITEMS = [
   {id:"tilapia",  name:"Tilapia fish",      ar:"سمك بلطي",     cat:"Protein",          unit:"kg", price:71,  src:"r", d:"14 Dec", note:"Small tilapia; Aswani tilapia ≈ 89 EGP"},
   {id:"liver",    name:"Beef liver",        ar:"كبدة",         cat:"Protein",          unit:"kg", price:465,   src:"r", d:"16 Dec", note:"450–480 EGP at the butcher"},
   {id:"sardines", name:"Sardines",          ar:"سردين",        cat:"Protein",          unit:"kg", price:90,    src:"r", d:"12 Dec", note:"Fresh; frozen ≈ 106 EGP"},
-  {id:"tuna",     name:"Tuna, shredded (140 g can)", ar:"تونة مفتتة (علبة 140 جم)", cat:"Protein", unit:"pc", g:140, best:"tunasolid", price:37, src:"s", d:"16 Dec", note:"Dolphin or Mario shredded; 36.99–39.99 EGP at Carrefour. Used when you choose “Save”"},
-  {id:"tunasolid",name:"Tuna, solid piece (185 g can)", ar:"تونة قطعة واحدة (علبة 185 جم)", cat:"Protein", unit:"pc", g:185, price:78, src:"s", d:"16 Dec", note:"Sunshine solid tuna 77.99 EGP at Carrefour (Tolido and California Garden solid 79.99–81.99). Used when you choose “Best food”"},
+  {id:"tuna",     name:"Tuna, shredded (140 g can)", ar:"تونة مفتتة (علبة 140 جم)", cat:"Protein", unit:"pc", g:140, best:"tunasolid", price:35, src:"s", d:"4 Dec", note:"Dolphin or Mario shredded; 32–37 EGP at Carrefour. Used when you choose “Save”"},
+  {id:"tunasolid",name:"Tuna, solid piece (185 g can)", ar:"تونة قطعة واحدة (علبة 185 جم)", cat:"Protein", unit:"pc", g:185, price:72.5, src:"s", d:"4 Dec", note:"Sunshine solid tuna 72.50 EGP at Carrefour (Tunato and Dolphin solid 71–94). Used when you choose “Best food”"},
   {id:"ful",      name:"Fava beans (ful)",  ar:"فول",          cat:"Grains & legumes", unit:"kg", price:64.95,    src:"p", d:"14 Dec", hist:[20,40,55,55,62]},
   {id:"lentils",  name:"Lentils",           ar:"عدس",          cat:"Grains & legumes", unit:"kg", price:72.72,    src:"p", d:"14 Dec", hist:[30,50,60,62,69]},
   {id:"chickpeas",name:"Chickpeas",         ar:"حمص",          cat:"Grains & legumes", unit:"kg", price:60,    src:"r", d:"6 Nov", note:"50–70 EGP a kilo (Kafr El Sheikh supply directorate)"},
@@ -293,22 +285,22 @@ const STORES = [
 ];
 const STORE_PRICES = [
   {id:"rice", short:"rice", name:"Egyptian rice, 1 kg", ar:"أرز",
-   p:{talabat:[35.90,37.95], carrefour:[24.99,27.99], portal:[34.70]},
+   p:{talabat:[35.90,37.95], carrefour:[24.99,27.99], portal:[34.7]},
    what:{talabat:"talabat Premium Egyptian Rice", carrefour:"Darahem, Almazag, Ahl Alqema"}},
   {id:"sugar", short:"sugar", name:"White sugar, 1 kg", ar:"سكر",
-   p:{talabat:[32.68,36.25], carrefour:[27.99,32.99], portal:[33.74]},
+   p:{talabat:[32.68,36.25], carrefour:[27.99,32.99], portal:[35.76]},
    what:{talabat:"talabat White Sugar", carrefour:"Akwam, Ahla Mazaq, El Mazag"}},
   {id:"flour", short:"flour", name:"White flour, 1 kg", ar:"دقيق",
-   p:{talabat:[37.95,37.95], carrefour:[19.99,19.99], portal:[27.81]},
+   p:{talabat:[37.95,37.95], carrefour:[19.99,19.99], portal:[29.62]},
    what:{talabat:"Shahy Premium Flour", carrefour:"Ahla Mazaq White Flour"}},
   {id:"pasta", short:"pasta", name:"Pasta, 1 kg", ar:"مكرونة",
-   p:{talabat:[36.95,37.00], portal:[27.89]},
+   p:{talabat:[36.95,37.00], portal:[30.72]},
    what:{talabat:"Lametna, El Maleka"}},
   {id:"oil", short:"cooking oil", name:"Mixed cooking oil, per litre", ar:"زيت خليط",
    p:{talabat:[81.54,95.71], carrefour:[81.44,89.99]},
    what:{talabat:"Helwa 4.5 L, Hanady 700 ml", carrefour:"Qaleya 4.5 L, Zaza 700 ml"}},
   {id:"eggs", short:"eggs", name:"Eggs, tray of 30", ar:"بيض ٣٠",
-   p:{talabat:[125.71,174.95], carrefour:[135.99,153.99], portal:[122.4]},
+   p:{talabat:[125.71,174.95], carrefour:[135.99,153.99], portal:[122.35]},
    what:{talabat:"Happy Egg, talabat Fresh, Egyptian Growers", carrefour:"Healthy Choice, Premium, Royal"}}
 ];
 

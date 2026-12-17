@@ -149,3 +149,18 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   new MutationObserver(go).observe(document.documentElement, { subtree: true, childList: true, attributeFilter: ["lang", "dir"] });
   if (document.fonts) document.fonts.ready.then(go);
 })();
+
+/* ---------- "Edited by Faris", small, on the right just under the menu bar ---------- */
+{
+  const nav = document.querySelector("nav.top");
+  if (nav && !document.querySelector(".mzBy")) {
+    const L = typeof LANG === "string" ? LANG : "en";
+    const by = document.createElement("div");
+    by.className = "mzBy"; by.setAttribute("data-notr", "");
+    by.innerHTML = `<div class="wrap">${L === "ar" ? "تعديل: فارس" : L === "fr" ? "Modifié par Faris" : "Edited by Faris"}</div>`;
+    const css = document.createElement("style");
+    css.textContent = ".mzBy{position:relative;z-index:1}.mzBy .wrap{display:block;text-align:right;padding-top:6px;padding-bottom:2px;font-size:13px;font-weight:500;line-height:1.4;color:var(--muted)}@media print{.mzBy{display:none}}";
+    document.head.appendChild(css);
+    nav.after(by);
+  }
+}

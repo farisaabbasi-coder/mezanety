@@ -38,7 +38,7 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script
 .bill button.on{background:var(--ink);color:var(--bg)}
 .bill .save{margin-inline-start:6px;font-size:12px;color:var(--green);font-weight:700}
 .bill button.on .save{color:var(--gold)}
-.plans{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin-top:22px}
+.plans{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;margin-top:22px;max-width:880px;margin-inline:auto}
 .plan{display:flex;flex-direction:column;gap:14px;position:relative}
 .plan h2{margin:0;font-size:28px}
 .plan .ar-name{font:600 22px "Reem Kufi",sans-serif;color:var(--red);margin-top:-6px}
@@ -88,6 +88,7 @@ html .plan.best li.lead,html .plan.super li.lead{color:#f6d27a;opacity:1}
 .plan.super .btn:hover{filter:brightness(1.06)}
 .plan.super :focus-visible{outline-color:#f6d27a}
 .plan.super .curtag{color:#f6d27a}
+.plan .trialtag:not([hidden]){display:block;margin-top:6px}
 .plan li.star.book::before{background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b1d14' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z'/%3E%3Cpath d='M4 19V5'/%3E%3C/svg%3E") center/15px no-repeat}
 @media (prefers-reduced-motion:reduce){.plan.super::after{animation:none;display:none}}
 .ribbon{position:absolute;top:-13px;inset-inline-start:22px;background:var(--gold);color:#14231b;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
@@ -126,7 +127,7 @@ html .plan.best li.lead,html .plan.super li.lead{color:#f6d27a;opacity:1}
   <div>
   <span class="eyebrow">Mezanety Plus</span>
   <h1>Plan more, worry less</h1>
-  <p>Start free with one short plan a week. Plus plans your whole month, sends it to WhatsApp and answers 10 kitchen questions a day. Family adds the AI helper without limits, a diet planner and 400+ recipes from around the world. Every paid plan starts with 14 days free.</p>
+  <p>Everyone gets Plus free for 14 days from their first visit. Plus plans your whole month, sends it to WhatsApp and answers 10 kitchen questions a day. Family adds the AI helper without limits and 400+ recipes from around the world.</p>
   </div>
   <div class="head-word" aria-hidden="true"><span data-notr data-en="Subscribe" data-ar="اشترك" data-fr="Abonnez-vous">Subscribe</span></div>
 </div></header>
@@ -137,23 +138,13 @@ html .plan.best li.lead,html .plan.super li.lead{color:#f6d27a;opacity:1}
   </div>
 
   <div class="plans">
-    <section class="card plan" aria-labelledby="p-free">
-      <h2 id="p-free">Free</h2><div class="ar-name" data-notr data-en="Free">مجاني</div>
-      <p class="for">A taste of Mezanety: a short plan each week to see how it works.</p>
-      <div class="price"><b class="num">0</b><span>EGP</span></div><div class="price-note" data-m="Free forever" data-y="Free forever">Free forever</div><span class="curtag">Your plan ✓</span>
-      <ul>
-        <li>1 meal plan a week, up to 3 days long</li><li>10 recipes</li><li>Today's food prices</li><li>Food survey for allergies and tastes</li><li>Save 1 plan</li>
-      </ul>
-      <a class="btn ghost" href="planner.html" data-cur="free">Start planning free</a>
-    </section>
-
     <section class="card plan best" aria-labelledby="p-plus">
       <span class="ribbon">Most popular</span>
       <h2 id="p-plus">Plus</h2><div class="ar-name" data-notr data-en="Plus">بلس</div>
       <p class="for">Plan as much as you like, cook all 59 dishes, then print your plan or send it to WhatsApp.</p>
       <div class="price"><s class="was num" data-m="499" data-y="4,990" aria-label="Regular price">499</s><b class="num" data-m="199" data-y="1,990">199</b><span class="per" data-m="EGP a month" data-y="EGP a year">EGP a month</span></div><div class="price-note" data-m="Launch price · about 7 EGP a day" data-y="Launch price · about 166 EGP a month, 2 months free">Launch price · about 7 EGP a day</div>
       <ul>
-        <li class="lead">Everything in Free, and:</li>
+        <li class="lead">Everything you need to plan:</li>
         <li class="star week">Unlimited meal plans, any day you like, up to 30 days at a time</li>
         <li class="star book">All 59 recipes with every ingredient and step, and new dishes every month</li>
         <li>Shuffle a plan as often as you like, and save every plan on any device</li>
@@ -170,19 +161,19 @@ html .plan.best li.lead,html .plan.super li.lead{color:#f6d27a;opacity:1}
         <li>Step-by-step cooking videos</li>
         <li>No ads</li>
       </ul>
-      <button class="btn" type="button" data-plan="plus">Try Plus free for 14 days</button>
+      <span class="curtag trialtag" data-notr></span>
+      <button class="btn" type="button" data-plan="plus">Choose Plus</button>
     </section>
 
     <section class="card plan super" aria-labelledby="p-family">
       <span class="ribbon alt"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg> The super plan</span>
       <h2 id="p-family">Family</h2><div class="ar-name" data-notr data-en="Family">العيلة</div>
-      <p class="for">Everything in Plus, with the AI helper without limits, a diet planner and 400+ recipes from around the world.</p>
+      <p class="for">Everything in Plus, with the AI helper without limits and 400+ recipes from around the world.</p>
       <div class="price"><s class="was num" data-m="899" data-y="8,990" aria-label="Regular price">899</s><b class="num" data-m="499" data-y="4,990">499</b><span class="per" data-m="EGP a month" data-y="EGP a year">EGP a month</span></div><div class="price-note" data-m="Launch price · about 17 EGP a day" data-y="Launch price · about 416 EGP a month, 2 months free">Launch price · about 17 EGP a day</div>
       <ul>
         <li class="lead">Everything in Plus, and the super features:</li>
         <li class="star ai">AI kitchen helper with no daily limit: ask anything, like “what can I cook tonight with 3 eggs, rice and 100 EGP?”</li>
         <li class="star book">400+ recipes from around the world, from Italy and India to Jordan and Mexico. An option you turn on; Egyptian dishes stay first</li>
-        <li class="star diet">Diet planner: your calories, protein, BMI and water from your height, weight, age and activity, with meals and portions to match, inside your budget</li>
         <li class="star">Add your whole shopping list to your Talabat Mart cart in one tap, and get it delivered</li>
         <li>Auto-order: your usual staples go into the Talabat Mart cart every week</li>
         <li>Cheapest-shop finder: see which shop is cheaper for your list before you order</li>
@@ -195,45 +186,44 @@ html .plan.best li.lead,html .plan.super li.lead{color:#f6d27a;opacity:1}
         <li>Priority help on WhatsApp, 7 days a week</li>
         <li>Early access to every new feature</li>
       </ul>
-      <button class="btn" type="button" data-plan="family">Try Family free for 14 days</button>
+      <button class="btn" type="button" data-plan="family">Choose Family</button>
     </section>
   </div>
 
-  <div class="honest"><b>Payments aren't open yet.</b> Every paid plan starts with a 14-day free trial, and nobody is charged. Join the list below to hear when payments open.</div>
+  <div class="honest"><b>Payments aren't open yet.</b> Everyone gets Plus free for 14 days from their first visit, and nobody is charged. Join the list below to hear when payments open.</div>
 
   <section class="sec" aria-labelledby="cmp">
     <h2 id="cmp">Compare the plans</h2>
     <div class="scroll"><table class="compare">
-      <thead><tr><th>Feature</th><th>Free</th><th>Plus</th><th>Family</th></tr></thead>
+      <thead><tr><th>Feature</th><th>Plus</th><th>Family</th></tr></thead>
       <tbody>
-        <tr><td>New meal plans</td><td>1 a week</td><td>Unlimited</td><td>Unlimited</td></tr>
-        <tr><td>Longest meal plan</td><td>3 days</td><td>30 days</td><td>30 days</td></tr>
-        <tr><td>Egyptian recipes</td><td>10</td><td>All 59</td><td>All 59</td></tr>
-        <tr><td>Recipes from around the world (optional)</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td>400+</td></tr>
-        <tr><td>Saved plans</td><td>1</td><td>Unlimited</td><td>Unlimited</td></tr>
-        <tr><td>Today's food prices</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Shuffle meals</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Price history and shop comparison</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Print plan and shopping list</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Send plan and list to WhatsApp</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Plan and list on WhatsApp every Friday</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Pantry mode and leftover plans</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Spending tracker</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Price alerts</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Ramadan, Eid and lunchbox menus</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Cooking videos</td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Households</td><td>1</td><td>1</td><td>6</td></tr>
-        <tr><td>AI kitchen helper</td><td><span class="n">–</span></td><td>10 a day</td><td>Unlimited</td></tr>
-        <tr><td>Diet planner: calories, protein and BMI</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Monthly nutritionist call</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Health plans</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Add the list to your Talabat Mart cart</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Weekly auto-order of your staples</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Cheapest-shop finder</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Party and gathering planner</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Monthly savings report</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Early access to new features</td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
-        <tr><td>Ads</td><td>Some</td><td>None</td><td>None</td></tr>
+        <tr><td>New meal plans</td><td>Unlimited</td><td>Unlimited</td></tr>
+        <tr><td>Longest meal plan</td><td>30 days</td><td>30 days</td></tr>
+        <tr><td>Egyptian recipes</td><td>All 59</td><td>All 59</td></tr>
+        <tr><td>Recipes from around the world (optional)</td><td><span class="n">–</span></td><td>400+</td></tr>
+        <tr><td>Saved plans</td><td>Unlimited</td><td>Unlimited</td></tr>
+        <tr><td>Today's food prices</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Shuffle meals</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Price history and shop comparison</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Print plan and shopping list</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Send plan and list to WhatsApp</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Plan and list on WhatsApp every Friday</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Pantry mode and leftover plans</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Spending tracker</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Price alerts</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Ramadan, Eid and lunchbox menus</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Cooking videos</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Households</td><td>1</td><td>6</td></tr>
+        <tr><td>AI kitchen helper</td><td>10 a day</td><td>Unlimited</td></tr>
+        <tr><td>Monthly nutritionist call</td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Health plans</td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Add the list to your Talabat Mart cart</td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Weekly auto-order of your staples</td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Cheapest-shop finder</td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Party and gathering planner</td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Monthly savings report</td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Early access to new features</td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Ads</td><td>None</td><td>None</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -260,24 +250,24 @@ html .plan.best li.lead,html .plan.super li.lead{color:#f6d27a;opacity:1}
   <section class="sec" aria-labelledby="faqT">
     <h2 id="faqT">Questions</h2>
     <div class="faq">
-      <details><summary>Will the free plan stay free?</summary><p>Yes. One meal plan a week of up to 3 days, 10 recipes, the food survey and today's prices will always be free. Plus adds unlimited plans, all the Egyptian recipes, printing, WhatsApp and 10 AI questions a day, and Family adds the AI helper without limits, the diet planner and recipes from around the world.</p></details>
-      <details><summary>How does the free trial work?</summary><p>Create a free account and press “Try Plus free” or “Try Family free”. Everything unlocks straight away for 14 days. Nothing is charged, and you go back to Free by yourself when it ends.</p></details>
+      <details><summary>How does the free trial work?</summary><p>You don't need to do anything. The first time you open Mezanety, Plus unlocks for 14 days. No account and no card needed.</p></details>
+      <details><summary>What happens after the 14 days?</summary><p>The meal planner, the recipes and the AI helper lock until you choose Plus or Family. Today's prices, About and Contact stay open for everyone.</p></details>
       <details><summary>How will I pay?</summary><p>When payments open you'll be able to pay by bank card, Fawry or mobile wallet. Until then nobody is charged.</p></details>
       <details><summary>Is it worth the price?</summary><p>Plus costs about 7 EGP a day at the launch price. If the plans, alerts and leftover ideas stop you throwing away one meal or buying one thing you didn't need each day, it pays for itself.</p></details>
       <details><summary>Can I cancel?</summary><p>Yes, any time. You keep your extras until the end of the month or year you paid for.</p></details>
-      <details><summary>What's the difference between Plus and Family?</summary><p>Plus does the planning for one household: unlimited plans, all 59 Egyptian recipes, printing, sending your plan to WhatsApp, and the AI kitchen helper for 10 questions a day. Family takes the limit off the AI helper and adds a diet planner that works out your calories, protein and BMI, plus 400+ recipes from around the world that you can switch on. It also adds one-tap Talabat Mart ordering, up to 6 households, a nutritionist call, health plans and a savings report.</p></details>
+      <details><summary>What's the difference between Plus and Family?</summary><p>Plus does the planning for one household: unlimited plans, all 59 Egyptian recipes, printing, sending your plan to WhatsApp, and the AI kitchen helper for 10 questions a day. Family takes the limit off the AI helper and adds 400+ recipes from around the world that you can switch on. It also adds one-tap Talabat Mart ordering, up to 6 households, a nutritionist call, health plans and a savings report.</p></details>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="diet.html">Diet planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
 <script src="data.js?v=210"></script>
-<script src="api.js?v=210"></script>
-<script src="account.js?v=210"></script>
-<script src="helper.js?v=210"></script>
+<script src="api.js?v=211"></script>
+<script src="account.js?v=211"></script>
+<script src="helper.js?v=211"></script>
 <script src="motion.js?v=210"></script>
-<script src="common.js?v=211"></script>
+<script src="common.js?v=213"></script>
 <script src="app.js?v=210"></script>
-<script src="search.js?v=210"></script>
+<script src="search.js?v=211"></script>
 <script>
 MZ.ready(() => {
   const $ = id => document.getElementById(id);
@@ -294,20 +284,22 @@ MZ.ready(() => {
     $("jb").value = b;
   }
   document.querySelector(".bill").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setBill(b.dataset.bill); });
-  // the plan buttons start a real 14-day trial on your account
-  document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", async () => {
-    const u = MZ.state.user;
-    if (u && u.plan === b.dataset.plan) return toast(t("This is already your plan"));
-    b.classList.add("busy"); await Account.trial(b.dataset.plan, bill); b.classList.remove("busy");
+  // payments aren't open yet: the plan buttons take you to the list with that plan picked
+  document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => {
+    $("jp").value = b.dataset.plan; $("jb").value = bill;
+    $("join").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+    setTimeout(() => $("jn").focus({preventScroll: true}), 450);
   }));
   function current(){
-    const p = MZ.plan();
+    const p = MZ.plan(), paidOn = !!MZ.state.user && MZ.state.user.plan && MZ.state.user.plan !== "free";
     document.querySelectorAll(".plan").forEach(card => {
-      const id = card.querySelector("[data-plan]")?.dataset.plan || "free", on = !!MZ.state.user && id === p;
+      const id = card.querySelector("[data-plan]")?.dataset.plan, on = paidOn && id === p;
       card.classList.toggle("current", on);
       const btn = card.querySelector("[data-plan]");
-      if (btn) btn.textContent = on ? t("Your plan ✓") : t(id === "plus" ? "Try Plus free for 14 days" : "Try Family free for 14 days");
+      if (btn) btn.textContent = on ? t("Your plan ✓") : t(id === "plus" ? "Choose Plus" : "Choose Family");
     });
+    const tag = document.querySelector(".trialtag");
+    if (tag) { const n = MZ.trial.daysLeft(); tag.hidden = !MZ.onTrial(); tag.textContent = t(n <= 1 ? "Free for you: last day" : "Free for you: {n} days left", {n}); }
   }
   current(); MZ.onUser(current);
   // phones: long feature lists show the first 5, with a button for the rest

@@ -147,10 +147,10 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
   const KEY = "mezanety-helper";
   const saved = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   const keep = msgs => { try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-30))); } catch (e) {} };
-  const isFamily = () => { const u = MZ.state.user; return MZ.open || (!!u && (u.plan === "family" || u.role === "admin")); };
+  const isFamily = () => MZ.isFamily();
   // Plus gets 10 questions a day, Family has no limit, Free has the sample only
   const PLUS_DAILY = 10;
-  const isPlus = () => !isFamily() && !!MZ.state.user && MZ.state.user.plan === "plus";
+  const isPlus = () => !isFamily() && MZ.plan() === "plus";
   const canAsk = () => isFamily() || isPlus();
   const dayKey = () => "mezanety-ai-" + ((MZ.state.user && MZ.state.user.email) || "") + "-" + new Date().toDateString();
   const usedToday = () => { try { return +localStorage.getItem(dayKey()) || 0; } catch (e) { return 0; } };

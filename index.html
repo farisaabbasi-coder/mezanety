@@ -293,15 +293,15 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script
   <a class="btn" href="planner.html">Open the meal planner</a>
 </div></section>
 </main>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="diet.html">Diet planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
 <script src="data.js?v=210"></script>
-<script src="api.js?v=210"></script>
-<script src="account.js?v=210"></script>
-<script src="helper.js?v=210"></script>
+<script src="api.js?v=211"></script>
+<script src="account.js?v=211"></script>
+<script src="helper.js?v=211"></script>
 <script src="motion.js?v=210"></script>
-<script src="common.js?v=211"></script>
+<script src="common.js?v=213"></script>
 <script src="app.js?v=210"></script>
-<script src="search.js?v=210"></script>
+<script src="search.js?v=211"></script>
 <script>
 MZ.ready(() => {
   const $ = id => document.getElementById(id);
@@ -336,7 +336,10 @@ MZ.ready(() => {
     else { fits.textContent = t("Even the cheapest day is {x} over your budget",{x:egp(total-daily)}); fits.className = "rfit over"; }
   }
   // your own plan: if you made one in the planner, the receipt shows its day 1 and the form shows your numbers
+  // your plan only shows on the home page after you make one in this visit; a fresh visit starts with the welcome
+  const plannedNow = (() => { try { return sessionStorage.getItem("mz-planned") === "1"; } catch (e) { return false; } })();
   function savedReceipt(){
+    if (!plannedNow) return false;
     const s = store("today"), pl = store("plan");
     if (!s || !s.meals || !s.meals.length) return false;
     if (pl){ $("qb").value = pl.budget; $("qper").value = pl.per || "day"; $("qp").value = (+pl.adults||0) + (+pl.kids||0) || s.people; }
@@ -368,7 +371,7 @@ MZ.ready(() => {
   /* ---------- your week: a dashboard once you've made a plan ---------- */
   function dash(){
     const s = store("today"), box = $("dash");
-    if (!s || !s.meals || !s.meals.length) return;
+    if (!plannedNow || !s || !s.meals || !s.meals.length) return;
     const hr = new Date().getHours(), u = MZ.state.user;
     const hi = t(hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening");
     const name = u && u.name ? u.name.trim().split(" ")[0] : "";

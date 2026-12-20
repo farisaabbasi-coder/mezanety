@@ -93,15 +93,18 @@ const Account = (() => {
         finally { sub.disabled = false; sub.classList.remove("busy"); }
       });
     } else {
-      const paid = u.plan !== "free";
+      const plan = MZ.plan(), paid = plan !== "free", onTrial = MZ.onTrial();
+      const note = onTrial ? t("Free trial until {d}", { d: fmtDate(new Date(MZ.trial.end).toISOString()) })
+        : paid && u.planUntil ? t("Free trial until {d}", { d: fmtDate(u.planUntil) })
+        : paid ? t("Unlimited plans · all 59 recipes") : t("Your free trial has ended");
       dlg.innerHTML = `<div class="ac-in">
         <button class="sv-x" type="button" data-x aria-label="${esc(t("Close"))}">×</button>
         <div class="ac-head"><span class="av big" aria-hidden="true">${esc(u.name.trim()[0] || "?").toUpperCase()}</span>
           <div><h2 id="acTitle">${esc(u.name)}</h2><p class="muted" style="margin:0" dir="ltr">${esc(MZ.shown(u.email))}</p></div></div>
         <div class="ac-plan ${paid ? "paid" : ""}">
-          <div><span class="muted small">${esc(t("Your plan"))}</span><b>${esc(planName(u.plan))}</b>
-          ${paid && u.planUntil ? `<span class="small">${esc(t("Free trial until {d}", { d: fmtDate(u.planUntil) }))}</span>` : `<span class="small">${esc(u.plan === "free" ? t("1 plan a week · up to 3 days · 10 recipes") : t("Unlimited plans · all 59 recipes"))}</span>`}</div>
-          ${paid ? `<button class="btn ghost small" type="button" data-free>${esc(t("Back to Free"))}</button>` : `<button class="btn small" type="button" data-trial>${esc(t("Try Plus free"))}</button>`}
+          <div><span class="muted small">${esc(t("Your plan"))}</span><b>${esc(paid ? planName(plan) : t("No plan yet"))}</b>
+          <span class="small">${esc(note)}</span></div>
+          ${plan === "family" ? "" : `<a class="btn small" href="subscribe.html">${esc(t(paid ? "Compare plans" : "Choose a plan"))}</a>`}
         </div>
         <ul class="ac-links">
           <li><a href="planner.html#saved">${esc(t("My saved plans"))} <span class="tag grey">${u.saved}</span></a></li>

@@ -45,7 +45,7 @@ const QuickSearch = (() => {
   function index(){
     if (all) return all;
     const pages = [
-      ["index.html", "Home"], ["planner.html", "Meal Planner"], ["diet.html", "Diet planner"], ["prices.html", "Prices"], ["recipes.html", "Recipes"],
+      ["index.html", "Home"], ["planner.html", "Meal Planner"], ["prices.html", "Prices"], ["recipes.html", "Recipes"],
       ["about.html", "About"], ["contact.html", "Contact"]
     ].map(([href, n]) => ({g: "Pages", icon: "page", title: t(n), href, keys: n + " " + t(n)}));
     const recipes = (typeof RECIPES !== "undefined" ? RECIPES.concat(typeof MZ !== "undefined" && MZ.worldOn && MZ.worldOn() ? WORLD : []) : []).map(r => ({g: "Recipes", icon: "bowl", title: r.name, ar: LANG !== "ar" ? r.ar : "", sub: r.time ? r.time + " " + t("min") : "",
@@ -56,7 +56,6 @@ const QuickSearch = (() => {
     const lang = l => () => { if (window.MZLang) MZLang.set(l); else try { localStorage.setItem("mezanety-lang", l); } catch (e) {} const u = new URL(location.href); u.searchParams.set("mzl", l); if (document.documentElement.dataset.theme) u.searchParams.set("mzt", document.documentElement.dataset.theme); (typeof Splash !== "undefined" ? Splash.cover() : Promise.resolve()).then(() => location.replace(u.href)); };
     const actions = [
       {g: "Actions", icon: "bolt", title: t("Plan my meals"), href: "planner.html", keys: "plan make meals week خطة"},
-      {g: "Actions", icon: "bolt", title: t("Work out my calories"), href: "diet.html", keys: "diet calories protein bmi weight دايت سعرات بروتين وزن régime calories poids"},
       {g: "Actions", icon: "spark", title: t("Ask the kitchen helper"), run: () => document.querySelector(".aiFab")?.click(), keys: "ai helper ask chat مساعد"},
       {g: "Actions", icon: "moon", title: () => t(dark() ? "Switch to light mode" : "Switch to dark mode"), run: () => document.querySelector(".themeBtn")?.click(), keys: "dark light theme mode غامق فاتح sombre clair"},
       ...[["ar", "Arabic"], ["en", "English"], ["fr", "French"]].filter(([l]) => l !== LANG)

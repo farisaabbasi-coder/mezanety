@@ -30,6 +30,16 @@ const WEEK = 7 * 864e5;
    Leave url empty to run without it (then the site works as before: server.js, or the demo in this browser). */
 const CLOUD = { url: "https://ogtmztwoxequcncpfcxm.supabase.co", key: "sb_publishable_IcWT3IfwFMJYs4FcXwKQ6w_D_lcONEu", ai: true };
 const TRIAL_DAYS = 14;
+/* The free trial: everyone gets Plus free for 14 days, counted from the first time this browser opens the site.
+   No account needed. When it ends, the planner, recipes and AI helper lock until the person picks Plus or Family. */
+const TRIAL = (() => {
+  const day = 864e5; let start = Date.now();
+  try { const s = +localStorage.getItem("mezanety-trial-start"); if (s > 0 && s <= Date.now()) start = s; else localStorage.setItem("mezanety-trial-start", String(start)); } catch (e) {}
+  const end = start + TRIAL_DAYS * day;
+  return { start, end, on: () => Date.now() < end, daysLeft: () => Math.max(0, Math.ceil((end - Date.now()) / day)) };
+})();
+/* the plan that counts right now: a paid plan on the account, else the free Plus trial, else "free" (locked) */
+const effPlan = u => OPEN_ACCESS ? "family" : (u && u.plan && u.plan !== "free") ? u.plan : TRIAL.on() ? "plus" : "free";
 
 const MZ = (() => {
   const state = { mode: "offline", source: "built-in", updated: "", user: null };
@@ -206,9 +216,12 @@ const MZ = (() => {
     ready: fn => ready.then(fn).catch(e => { console.error(e); }),
     state, onUser: f => listeners.push(f),
     open: OPEN_ACCESS,
-    plan: () => (OPEN_ACCESS ? "family" : state.user ? state.user.plan : "free"),
-    limits: () => LIMITS[OPEN_ACCESS ? "family" : state.user ? state.user.plan : "free"],
-    isPaid: () => OPEN_ACCESS || (!!state.user && state.user.plan !== "free"),
+    plan: () => effPlan(state.user),
+    limits: () => LIMITS[effPlan(state.user)],
+    isPaid: () => effPlan(state.user) !== "free",
+    trial: TRIAL,
+    onTrial: () => !OPEN_ACCESS && !(state.user && state.user.plan && state.user.plan !== "free") && TRIAL.on(),
+    locked: () => effPlan(state.user) === "free",
     toLogin, shown,
     isDemo: () => !!state.user && /-demo@mezanety\.example$/.test(state.user.email || ""),
 
@@ -352,7 +365,7 @@ const MZ = (() => {
       },
       async save(title, options, summary) {
         if (!state.user) throw new Error(t("Please sign in to save plans"));
-        const lim = LIMITS[state.user.plan];
+        const lim = LIMITS[effPlan(state.user)];
         if (state.mode === "server") await call("POST", "api/plans", { title, options, summary });
         else if (state.mode === "cloud") {
           if (!OPEN_ACCESS && options.days > lim.days) throw new Error(t("Plans longer than {n} days are part of Plus", { n: lim.days }));
@@ -380,7 +393,7 @@ const MZ = (() => {
       return this.worldOn() ? base.concat(WORLD) : base;
     },
     // Family only: the AI helper without a limit, the diet planner and 400+ dishes from around the world
-    isFamily: () => OPEN_ACCESS || (!!state.user && (state.user.plan === "family" || state.user.role === "admin")),
+    isFamily: () => OPEN_ACCESS || effPlan(state.user) === "family" || (!!state.user && state.user.role === "admin"),
     // dishes from around the world are an option (Mezanety stays Egyptian first): off until a Family member turns them on
     worldOn() { return typeof WORLD !== "undefined" && this.isFamily() && store("world") === true; },
     recipeOpen(r) { return r.world ? this.isFamily() : this.isPaid() || FREE_RECIPES.has(r.id); },

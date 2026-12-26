@@ -246,7 +246,7 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
 <script src="app.js?v=231"></script>
 <script src="search.js?v=220"></script>
 <script src="recipe.js?v=100"></script>
-<script src="cook.js?v=101"></script>
+<script src="cook.js?v=102"></script>
 <script src="spend.js?v=100"></script>
 <script>
 MZ.ready(() => {
@@ -316,8 +316,10 @@ MZ.ready(() => {
     swapDlg.querySelector(".sw-opt")?.focus({preventScroll: true});
   }
   // pictures of the dishes and the shopping items. Dishes from other countries have none yet, so they keep their icon
-  const dishPic = r => r.world ? "" : `<img class="mpic" src="food/${r.id}.webp" alt="" width="400" height="300" loading="lazy" decoding="async" onerror="this.remove()">`;
-  const itemPic = id => `<img class="ipic" src="food/i-${id}.webp" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()">`;
+  // the pictures sit next to the pages; if they are in the food folder instead, they are found there
+  window.picGone = i => { if (i.dataset.f) return i.remove(); i.dataset.f = 1; i.src = "food/" + i.getAttribute("src"); };
+  const dishPic = r => r.world ? "" : `<img class="mpic" src="${r.id}.webp" alt="" width="400" height="300" loading="lazy" decoding="async" onerror="picGone(this)">`;
+  const itemPic = id => `<img class="ipic" src="i-${id}.webp" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="picGone(this)">`;
   let swappedKey = null;
   function render(o, quiet = false){
     lastO = o;

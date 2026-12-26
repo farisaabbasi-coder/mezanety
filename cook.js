@@ -15,7 +15,7 @@ const Cook = (() => {
     const items = [...new Set([...ing, ...FILL])].slice(0, 7), el = document.createElement("div");
     el.className = "ck"; el.setAttribute("role", "status");
     el.innerHTML = `<div class="ck-st" aria-hidden="true"><div class="ck-arch"></div><div class="ck-pot"><i class="ck-g"></i>${BACK}${
-      items.map(i => `<img class="ck-i" src="food/i-${i}.webp" alt="" width="62" height="62">`).join("")}${dishes.map(d => `<img class="ck-d" src="food/${d}.webp" alt="" width="124" height="93">`).join("")}${FRONT}${LID}</div>${FIRE}</div>
+      items.map(i => `<img class="ck-i" src="i-${i}.webp" onerror="picGone(this)" alt="" width="62" height="62">`).join("")}${dishes.map(d => `<img class="ck-d" src="${d}.webp" onerror="picGone(this)" alt="" width="124" height="93">`).join("")}${FRONT}${LID}</div>${FIRE}</div>
       <p class="ck-t"></p>`;
     document.body.appendChild(el);
     const $ = s => el.querySelector(s), all = s => [...el.querySelectorAll(s)], pot = $(".ck-pot"), say = $(".ck-t");

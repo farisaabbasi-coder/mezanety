@@ -20,19 +20,54 @@ const PlanCore = (() => {
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
 
   /* What to buy for a plan: quantities added up across all meals, then rounded up to what a shop sells.
-     Pieces round up to whole pieces; weights to 50 g under half a kilo and to 250 g above. */
-  function shoppingList(days, eq, p, extra = {}) {
+     Packaged food (packOf in data.js) is bought and paid for in whole packs: 0.2 L of oil means one bottle.
+     Pieces round up to whole pieces; loose food to 50 g under half a kilo and to 250 g above. */
+  function lineOf(id, q, p) {
+    const it = ITEM[id], piece = it.unit === "pc", need = piece ? q : q / 1000;
+    const pack = packOf(id, p && p.grade);
+    if (pack) { const packs = Math.max(1, Math.ceil(need / pack.size - 1e-6)); return { it, need, pack, packs, buy: +(packs * pack.size).toFixed(3), cost: packs * pack.price }; }
+    let buy;
+    if (piece) buy = Math.ceil(q - 1e-9);
+    else { const step = need < 0.5 ? 0.05 : 0.25; buy = +(Math.ceil(need / step - 1e-9) * step).toFixed(2); }
+    return { it, need, pack: null, packs: 0, buy, cost: buy * it.price };
+  }
+  function needsOf(days, eq, p, extra) {
     const need = {};
     for (const day of days) for (const m of day.meals) for (const [id, q] of Object.entries(ingFor(m.r, p))) need[id] = (need[id] || 0) + q * eq;
     // ingredients added from the recipes page: the same item is merged into one line, never listed twice
     for (const [id, q] of Object.entries(extra || {})) if (ITEM[id] && q > 0) need[id] = (need[id] || 0) + q;
-    return Object.entries(need).map(([id, q]) => {
-      const it = ITEM[id];
-      let buy;
-      if (it.unit === "pc") buy = Math.ceil(q - 1e-9);
-      else { const kg = q / 1000, step = kg < 0.5 ? 0.05 : 0.25; buy = +(Math.ceil(kg / step - 1e-9) * step).toFixed(2); }
-      return { it, need: it.unit === "pc" ? q : q / 1000, buy, cost: buy * it.price };
-    }).sort((a, b) => a.it.cat.localeCompare(b.it.cat) || b.cost - a.cost);
+    return need;
+  }
+  function shoppingList(days, eq, p, extra = {}) {
+    return Object.entries(needsOf(days, eq, p, extra)).map(([id, q]) => lineOf(id, q, p))
+      .sort((a, b) => a.it.cat.localeCompare(b.it.cat) || b.cost - a.cost);
+  }
+  // the part of the total that stays in the packs for next time
+  const leftInPacks = list => list.reduce((s, x) => s + (x.pack ? x.cost * Math.max(0, 1 - x.need / x.buy) : 0), 0);
+  /* The shop total, kept up to date while the planner tries swaps. change(out, in) says how much the total
+     would move if one dish left the plan and another joined, without adding up the whole list again. */
+  function tally(days, eq, p, extra) {
+    const idx = {}, need = [], costs = [], rule = [], delta = [], ings = new Map(), touched = [];
+    const at = id => { let i = idx[id]; if (i === undefined) { i = idx[id] = need.length; need.push(0); costs.push(0); delta.push(0);
+      const it = ITEM[id], k = packOf(id, p && p.grade); rule.push({ piece: it.unit === "pc", size: k ? k.size : 0, price: k ? k.price : it.price }); } return i; };
+    // the same rounding as lineOf, without building a line (it runs thousands of times)
+    const costOf = (i, q) => {
+      if (q <= 1e-6) return 0; const r = rule[i], n = r.piece ? q : q / 1000;
+      if (r.size) return Math.max(1, Math.ceil(n / r.size - 1e-6)) * r.price;
+      if (r.piece) return Math.ceil(q - 1e-9) * r.price;
+      const step = n < 0.5 ? 0.05 : 0.25; return Math.ceil(n / step - 1e-9) * step * r.price;
+    };
+    const ing = r => { let x = ings.get(r); if (!x) ings.set(r, x = Object.entries(ingFor(r, p)).map(([id, q]) => [at(id), q * eq])); return x; };
+    let cost = 0;
+    for (const [id, q] of Object.entries(needsOf(days, eq, p, extra))) { const i = at(id); need[i] = q; cost += costs[i] = costOf(i, q); }
+    const move = (out, inn, keep) => {
+      let s = 0; touched.length = 0;
+      if (out) for (const [i, q] of ing(out)) { delta[i] = -q; touched.push(i); }
+      if (inn) for (const [i, q] of ing(inn)) { if (!touched.includes(i)) { touched.push(i); delta[i] = 0; } delta[i] += q; }
+      for (const i of touched) { const c = costOf(i, need[i] + delta[i]); s += c - costs[i]; if (keep) { need[i] += delta[i]; costs[i] = c; } }
+      return s;
+    };
+    return { get cost() { return cost; }, change: (out, inn) => move(out, inn, false), apply(out, inn) { cost += move(out, inn, true); } };
   }
   const listTotal = list => list.reduce((s, x) => s + x.cost, 0);
 
@@ -86,38 +121,73 @@ const PlanCore = (() => {
   }
 
   /* Never hand over a plan that costs more than the budget without trying first:
-     1. drop snacks (most expensive first), 2. swap the meal that saves the most for a cheaper dish of the
-     same meal, until the shopping list fits or nothing cheaper is left. What's paid at the shop (rounded-up
-     list) is what is checked, not the per-portion estimate. */
-  function fitBudget(days, budget, o, eq, p, recipes) {
-    const total = () => listTotal(shoppingList(days, eq, p, o.extra));   // o.extra: ingredients you added from recipes count too
-    let cost = total(), changed = 0;
-    for (let guard = 0; cost > budget + 1e-6 && guard < 400; guard++) {
-      // 1. snacks first
+     1. drop snacks (most expensive first), 2. swap the meal that saves the most at the shop for a cheaper dish
+     of the same meal, until the shopping list fits. What's paid at the shop (whole packs, rounded-up amounts) is
+     what is checked. Sometimes no single swap makes the bill smaller but two do (they empty a pack together), so
+     when it gets stuck it moves on to dishes with cheaper portions, and keeps the cheapest plan it saw. */
+  function fitBudget(days, budget, o, eq, p, recipes, tiers = [2, 1, 0]) {
+    const tl = tally(days, eq, p, o.extra);   // o.extra: ingredients you added from recipes count too
+    const pool = recipes.filter(r => auto(r) && allowed(r, o, p)).map(r => ({ r, c: costPerServing(r, p) * eq }));
+    const maxUse = Math.max(1, Math.ceil(days.length / 3));
+    const uses = id => days.reduce((k, x) => k + x.meals.filter(m => m.r.id === id).length, 0);
+    const fits = () => tl.cost <= budget + 1e-6;
+    let changed = 0;
+    // 1. snacks first
+    while (!fits()) {
       let best = null;
       days.forEach((day, d) => day.meals.forEach((m, j) => { if (m.slot === "snack" && (!best || m.c > best.c)) best = { d, j, c: m.c }; }));
-      if (best) { days[best.d].meals.splice(best.j, 1); cost = total(); changed++; continue; }
-      // 2. the swap that saves the most per-portion money, keeping variety when it can
-      //    (a dish at most once every 3 days, not on two days running); repeats only when nothing else fits
-      const maxUse = Math.max(1, Math.ceil(days.length / 3));
-      const uses = id => days.reduce((k, x) => k + x.meals.filter(m => m.r.id === id).length, 0);
-      const find = varied => {
-        let swap = null;
-        days.forEach((day, d) => day.meals.forEach((m, j) => {
-          const ok = recipes.filter(r => auto(r) && r.meals.includes(m.slot) && allowed(r, o, p) && r.id !== m.r.id && !day.meals.some(x => x.r.id === r.id)
-            && (!varied || (uses(r.id) < maxUse && ![days[d - 1], days[d + 1]].some(x => x && x.meals.some(y => y.r.id === r.id)))))
-            .map(r => ({ r, c: costPerServing(r, p) * eq })).filter(x => x.c < m.c - 0.01).sort((a, b) => a.c - b.c)[0];
-          if (ok && (!swap || m.c - ok.c > swap.save)) swap = { d, j, x: ok, save: m.c - ok.c };
-        }));
-        return swap;
-      };
-      const swap = find(true) || find(false);
+      if (!best) break;
+      const [m] = days[best.d].meals.splice(best.j, 1); tl.apply(m.r, null); changed++;
+    }
+    // 2. swaps, keeping variety when it can. Tier 2: a dish at most once every 3 days, not on two days running.
+    //    Tier 1: at most 3 times a week. Tier 0: anything, only when nothing else fits.
+    const weekUse = Math.max(1, Math.floor(days.length * 3 / 7));
+    const find = (tier, atShop) => {
+      let swap = null;
+      const count = {}; for (const { r } of pool) count[r.id] = uses(r.id);
+      days.forEach((day, d) => day.meals.forEach((m, j) => {
+        for (const x of pool) {
+          if (x.r.id === m.r.id || !x.r.meals.includes(m.slot) || day.meals.some(y => y.r.id === x.r.id)) continue;
+          if (tier && count[x.r.id] >= (tier === 2 ? maxUse : weekUse)) continue;
+          if (tier === 2 && ( [days[d - 1], days[d + 1]].some(z => z && z.meals.some(y => y.r.id === x.r.id)))) continue;
+          const save = atShop ? -tl.change(m.r, x.r) : m.c - x.c;
+          if (save > 0.01 && (!swap || save > swap.save)) swap = { d, j, x, save };
+        }
+      }));
+      return swap;
+    };
+    let low = null;
+    const remember = () => { if (!low || tl.cost < low.cost - 0.01) low = { cost: tl.cost, meals: days.map(d => d.meals.slice()), changed }; };
+    const run = (tier, atShop) => {
+      for (let guard = 0; !fits() && guard < 400; guard++) {
+        const s = find(tier, atShop); if (!s) return;
+        const m = days[s.d].meals[s.j]; tl.apply(m.r, s.x.r);
+        days[s.d].meals[s.j] = { ...m, r: s.x.r, c: s.x.c, cut: true }; changed++; remember();
+      }
+    };
+    if (!fits()) {
+      remember();
+      for (const tier of tiers) { run(tier, true); if (!fits()) { run(tier, false); run(tier, true); } if (fits()) break; }
+      if (!fits() && low) { days.forEach((d, i) => { d.meals = low.meals[i]; }); changed = low.changed; }
+    }
+    // 3. if a dish now comes up more than 3 times a week, trade the extra ones for other dishes while the money allows
+    for (let guard = 0; changed && fits() && guard < 200; guard++) {
+      let swap = null; const n = {};
+      for (const d of days) for (const m of d.meals) n[m.r.id] = (n[m.r.id] || 0) + 1;
+      if (Object.values(n).every(k => k <= weekUse)) break;
+      days.forEach((day, d) => day.meals.forEach((m, j) => {
+        if (n[m.r.id] <= weekUse) return;
+        for (const x of pool) {
+          if (!x.r.meals.includes(m.slot) || day.meals.some(y => y.r.id === x.r.id) || (n[x.r.id] || 0) >= weekUse) continue;
+          const add = tl.change(m.r, x.r);
+          if (tl.cost + add <= budget + 1e-6 && (!swap || add < swap.add)) swap = { d, j, x, add };
+        }
+      }));
       if (!swap) break;
-      days[swap.d].meals[swap.j] = { ...days[swap.d].meals[swap.j], r: swap.x.r, c: swap.x.c, cut: true };
-      cost = total(); changed++;
+      const m = days[swap.d].meals[swap.j]; tl.apply(m.r, swap.x.r); days[swap.d].meals[swap.j] = { ...m, r: swap.x.r, c: swap.x.c, cut: true };
     }
     for (const day of days) day.cost = day.meals.reduce((s, m) => s + m.c, 0);
-    return { cost, changed };
+    return { cost: listTotal(shoppingList(days, eq, p, o.extra)), changed };
   }
 
   /* "Best food for my money" spends the budget: while there's room, the meal that can be upgraded the most
@@ -126,16 +196,15 @@ const PlanCore = (() => {
      Only "Save as much as possible" keeps money back. The shop total (rounded list) is what's checked. */
   function useBudget(days, budget, o, eq, p, recipes) {
     if (o.goal === "save") return 0;
-    const total = () => listTotal(shoppingList(days, eq, p, o.extra));   // o.extra: ingredients you added from recipes count too
-    let cost = total(), n = 0;
-    const banned = new Set(), maxUse = Math.max(1, Math.ceil(days.length / 3));
+    const tl = tally(days, eq, p, o.extra); let n = 0;   // o.extra: ingredients you added from recipes count too
+    const maxUse = Math.max(1, Math.ceil(days.length / 3));
     const count = new Map(); for (const d of days) for (const m of d.meals) count.set(m.r.id, (count.get(m.r.id) || 0) + 1);
     const uses = id => count.get(id) || 0;
     const pool = recipes.filter(r => auto(r) && allowed(r, o, p)).map(r => ({ r, c: costPerServing(r, p) * eq }));
     // world dishes (an option) stay a minority: spending the leftover budget never takes them past WORLD_MAX of the meals
     const worldFull = add => { let w = add, all = 0; for (const d of days) for (const m of d.meals) { all++; if (m.r.world) w++; } return w > WORLD_MAX * all; };
     for (let guard = 0; guard < 600; guard++) {
-      const room = budget - cost;
+      const room = budget - tl.cost;
       if (room < Math.max(5, budget * 0.005)) break;   // within half a percent: done
       let best = null;
       days.forEach((day, d) => {
@@ -143,18 +212,16 @@ const PlanCore = (() => {
         if (day.meals.filter(m => m.slot === "snack").length < 2) {
           for (const { r, c } of pool) {
             if (!r.meals.includes("snack") || day.meals.some(m => m.r.id === r.id) || uses(r.id) >= maxUse || (r.world && worldFull(1))) continue;
-            const key = d + "+" + r.id;
-            if (c <= room && !banned.has(key) && (!best || c > best.gain)) best = { d, j: -1, r, c, gain: c, key };
+            if ((!best || c > best.gain) && tl.change(null, r) <= room) best = { d, j: -1, r, c, gain: c };
           }
         }
         day.meals.forEach((m, j) => {
           for (const { r, c } of pool) {
             const gain = c - m.c;
-            if (gain <= 0.5 || gain > room || r.id === m.r.id || !r.meals.includes(m.slot) || uses(r.id) >= maxUse || day.meals.some(x => x.r.id === r.id)) continue;
+            if (gain <= 0.5 || (best && gain <= best.gain) || r.id === m.r.id || !r.meals.includes(m.slot) || uses(r.id) >= maxUse || day.meals.some(x => x.r.id === r.id)) continue;
             if (r.world && !m.r.world && worldFull(1)) continue;
             if ([days[d - 1], days[d + 1]].some(x => x && x.meals.some(y => y.r.id === r.id))) continue;
-            const key = d + ":" + j + ":" + r.id;
-            if (gain > 0.5 && gain <= room && !banned.has(key) && (!best || gain > best.gain)) best = { d, j, r, c, gain, key };
+            if (tl.change(m.r, r) <= room) best = { d, j, r, c, gain };   // what it really adds at the shop, whole packs included
           }
         });
       });
@@ -162,9 +229,7 @@ const PlanCore = (() => {
       const day = days[best.d], before = best.j < 0 ? null : day.meals[best.j];
       if (best.j < 0) day.meals.push({ slot: "snack", r: best.r, c: best.c });
       else day.meals[best.j] = { ...before, r: best.r, c: best.c, cut: false };
-      const next = total();
-      if (next > budget + 1e-6) { if (best.j < 0) day.meals.pop(); else day.meals[best.j] = before; banned.add(best.key); continue; }   // rounding pushed it over: undo
-      cost = next; n++;
+      tl.apply(before && before.r, best.r); n++;
       count.set(best.r.id, uses(best.r.id) + 1); if (before) count.set(before.r.id, uses(before.r.id) - 1);
     }
     for (const day of days) day.cost = day.meals.reduce((s, m) => s + m.c, 0);
@@ -174,23 +239,44 @@ const PlanCore = (() => {
   /* The whole plan. o = {budget, per, adults, kids, days, diet, time, goal}. Returns days, the list,
      the total, the budget, whether the plan had to be made cheaper, and, when it still doesn't fit,
      the lowest budget that would. */
+  // true when a dish comes up more than 3 times a week
+  const repeats = days => { const n = {}, top = Math.max(1, Math.floor(days.length * 3 / 7)); let bad = false; for (const d of days) for (const m of d.meals) if ((n[m.r.id] = (n[m.r.id] || 0) + 1) > top) bad = true; return bad; };
+  const SAVE_AIM = 0.9;          // "Save as much as possible" tries to keep at least a tenth of the budget
   function make(o, p, recipes, seed = 1) {
     const eq = equivalents(o.adults, o.kids), daily = dailyBudget(o), budget = daily * o.days;
-    const res = pickDays(daily, o, eq, p, seed, recipes);
-    const fit = fitBudget(res.days, budget, o, eq, p, recipes);
+    let res = pickDays(daily, o, eq, p, seed, recipes);
+    let fit = fitBudget(res.days, budget, o, eq, p, recipes);
+    if (o.goal === "save" && fit.cost > budget * SAVE_AIM) { const more = fitBudget(res.days, budget * SAVE_AIM, o, eq, p, recipes, [2, 1]); fit = { cost: more.cost, changed: fit.changed + more.changed }; }
+    if (fit.cost > budget + 1e-6) {   // still over: start again from the cheapest plan there is
+      const low = cheapest(o, p, recipes, o.extra);
+      if (low.cost < fit.cost) { res = { days: low.days, missing: res.missing }; fit = { cost: low.cost, changed: 1 }; for (const day of res.days) for (const m of day.meals) m.cut = true; }
+    }
+    // the same dish most days, or "Save" kept too little back? Try a few other cheap plans and take the best one that fits
+    const aim = o.goal === "save" ? budget * SAVE_AIM : budget, dull = repeats(res.days);
+    if (fit.cost <= budget + 1e-6 && (dull || fit.cost > aim + 1e-6)) {
+      let best = null;
+      for (let k = 0; k < (o.days > 14 ? 3 : o.days > 7 ? 8 : 40); k++) {
+        const alt = pickDays(1e9, { ...o, goal: "save" }, eq, p, seed + 101 * (k + 1), recipes);
+        const f = fitBudget(alt.days, aim, o, eq, p, recipes, [2, 1]);
+        if (f.cost > budget + 1e-6 || repeats(alt.days) || (best && f.cost >= best.cost)) continue;
+        best = { days: alt.days, cost: f.cost }; if (f.cost <= aim + 1e-6 || k > 9) break;
+      }
+      if (best && (dull || best.cost < fit.cost)) { res = { days: best.days, missing: res.missing }; fit = { cost: best.cost, changed: 1 }; }
+    }
     const upgraded = useBudget(res.days, budget, o, eq, p, recipes);   // after a fit too: it never goes over
     return { ...res, eq, daily, budget, adjusted: fit.changed > 0, upgraded };
   }
-  // the cheapest plan these choices allow, as a daily amount: what to tell someone whose budget is too small
-  function minimumDaily(o, p, recipes) {
-    const cheap = { ...o, days: Math.min(o.days, 7), goal: "save" };
-    const eq = equivalents(o.adults, o.kids);
+  // the cheapest plan these choices allow
+  function cheapest(o, p, recipes, extra) {
+    const cheap = { ...o, goal: "save", extra }, eq = equivalents(o.adults, o.kids);
     const res = pickDays(1e9, cheap, eq, p, 7, recipes);
     for (const day of res.days) day.meals = day.meals.filter(m => m.slot !== "snack");
-    fitBudget(res.days, 0, cheap, eq, p, recipes);
-    return listTotal(shoppingList(res.days, eq, p)) / cheap.days;
+    const { cost } = fitBudget(res.days, 0, cheap, eq, p, recipes);
+    return { days: res.days, cost };
   }
+  // ...as a daily amount: what to tell someone whose budget is too small
+  const minimumDaily = (o, p, recipes) => cheapest(o, p, recipes).cost / o.days;
 
-  return { auto, useBudget, KID, RESERVE, SLOTS, equivalents, dailyBudget, allowed, loves, dietOk, shoppingList, listTotal, pickDays, fitBudget, make, minimumDaily };
+  return { auto, useBudget, KID, RESERVE, SLOTS, equivalents, dailyBudget, allowed, loves, dietOk, shoppingList, lineOf, leftInPacks, listTotal, pickDays, fitBudget, make, minimumDaily };
 })();
 if (typeof module !== "undefined") module.exports = PlanCore;

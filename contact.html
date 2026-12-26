@@ -6,24 +6,29 @@
 <meta name="theme-color" content="#d93d22" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111814" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mezanety – Contact</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=210">
-<script src="i18n.js?v=210"></script>
+<title>Contact us | Mezanety</title>
+
+<link rel="stylesheet" href="style.css?v=232">
+<script src="i18n.js?v=221"></script>
 <script>/* the Arabic or French words load only for people reading in that language */
-if (LANG === "ar") document.write('<script src="i18n-ar.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');
-else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');</script>
-<script src="a11y.js?v=1"></script>
+if (LANG === "ar") document.write('<script src="i18n-ar.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');
+else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');</script>
+<script src="a11y.js?v=3"></script>
 <script src="splash.js?v=210"></script>
-<meta property="og:title" content="Mezanety – Contact">
+<meta property="og:title" content="Contact us | Mezanety">
 <meta property="og:description" content="Report a price, suggest a recipe or send feedback to Mezanety.">
-<meta property="og:type" content="website">
 <link rel="canonical" href="https://farisaabbasi-coder.github.io/mezanety/contact.html">
+<link rel="alternate" hreflang="en" href="https://farisaabbasi-coder.github.io/mezanety/contact.html">
+<link rel="alternate" hreflang="ar" href="https://farisaabbasi-coder.github.io/mezanety/contact.html?mzl=ar">
+<link rel="alternate" hreflang="fr" href="https://farisaabbasi-coder.github.io/mezanety/contact.html?mzl=fr">
+<link rel="alternate" hreflang="x-default" href="https://farisaabbasi-coder.github.io/mezanety/contact.html">
 <meta property="og:url" content="https://farisaabbasi-coder.github.io/mezanety/contact.html">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/logo-icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Mezanety ميزانيتي">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="expect" href="#mz-end" blocking="render">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -63,6 +68,7 @@ textarea{resize:vertical;min-height:120px}
   .faq summary{font-size:15.5px;padding:12px 0}
 }
 </style>
+<link rel="stylesheet" href="tidy.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -102,32 +108,32 @@ textarea{resize:vertical;min-height:120px}
     <aside class="cside">
       <div class="card"><h3>Prices change fast</h3><p class="muted">If your shop's price is different, tell us. We check reports like yours and update the Prices API, so every family sees the new price.</p></div>
       <div class="card"><h3>We read everything</h3><p class="muted">Messages go straight into our database. We usually answer within 2 days.</p></div>
-    </aside>
-  </div>
-  <section class="quick-a" aria-labelledby="qaT">
+      <section class="quick-a" aria-labelledby="qaT">
     <h2 id="qaT">Quick answers</h2>
     <div class="faq">
       <details><summary>Where do the prices come from?</summary><p data-tr>From the government price portal, the Obour wholesale market, the Ministry of Supply, news reports and the shops' websites. Every price shows its source and date on the <a href="prices.html">Prices page</a>.</p></details>
-      <details><summary>Is Mezanety free?</summary><p>You get Plus free for 14 days from your first visit. After that, choose Plus or Family to keep the planner, recipes and AI helper open.</p></details>
+      <details><summary>Is Mezanety free?</summary><p class="oa-only">Yes. Until payments open, every feature that's ready is free for everyone. No account and no card needed.</p><p class="paid-only">You get Plus free for 14 days from your first visit. After that, choose Plus or Family to keep the planner, recipes and AI helper open.</p></details>
       <details><summary>Can I suggest a dish?</summary><p>Yes, please do. Choose “Suggest a recipe” in the form above and tell us how your family makes it.</p></details>
       <details><summary>Is my password safe?</summary><p>Passwords are never stored as you type them. The server keeps only a scrambled version (a hash) that can't be turned back into your password.</p></details>
     </div>
   </section>
+    </aside>
+  </div>
 
   <section class="inbox" id="inbox" hidden aria-labelledby="ibT">
     <h2 id="ibT">Inbox (admin)</h2>
     <div id="inboxList"></div>
   </section>
 </main>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
-<script src="data.js?v=210"></script>
-<script src="api.js?v=211"></script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan meals</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Mezanety</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=251"></script>
+<script src="api.js?v=231"></script>
 <script src="account.js?v=211"></script>
-<script src="helper.js?v=211"></script>
-<script src="motion.js?v=210"></script>
-<script src="common.js?v=213"></script>
-<script src="app.js?v=210"></script>
-<script src="search.js?v=211"></script>
+<script src="helper.js?v=231"></script>
+<script src="motion.js?v=220"></script>
+<script src="common.js?v=260"></script>
+<script src="app.js?v=231"></script>
+<script src="search.js?v=220"></script>
 <script>
 MZ.ready(() => {
   const $ = id => document.getElementById(id);

@@ -13,7 +13,7 @@ grant usage on all sequences in schema public to anon, authenticated;
 grant select on public.prices, public.price_history to anon, authenticated;
 grant update (price, src, d, note) on public.prices to authenticated;            -- only admins pass the rule below
 grant select on public.profiles to authenticated;
-grant update (name, prefs, plan) on public.profiles to authenticated;            -- never role or trial_used
+grant update (name, prefs) on public.profiles to authenticated;                  -- never plan, role or trial_used
 grant select, insert, delete on public.plans to authenticated;
 grant insert on public.messages, public.waitlist to anon, authenticated;
 grant select on public.messages, public.waitlist to authenticated;               -- only admins pass the rule below

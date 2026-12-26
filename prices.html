@@ -2,28 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="What 49 everyday foods cost in Egypt now, where each price comes from, and how prices moved this month and since 2022.">
+<meta name="description" content="What 50 everyday foods cost in Egypt now, where each price comes from, and how prices moved this month and since 2022.">
 <meta name="theme-color" content="#d93d22" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111814" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mezanety – Food Prices</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=210">
-<script src="i18n.js?v=210"></script>
+<title>Food prices in Egypt: eggs, chicken, rice and more | Mezanety</title>
+
+<link rel="stylesheet" href="style.css?v=232">
+<script src="i18n.js?v=221"></script>
 <script>/* the Arabic or French words load only for people reading in that language */
-if (LANG === "ar") document.write('<script src="i18n-ar.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');
-else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');</script>
-<script src="a11y.js?v=1"></script>
+if (LANG === "ar") document.write('<script src="i18n-ar.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');
+else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');</script>
+<script src="a11y.js?v=3"></script>
 <script src="splash.js?v=210"></script>
-<meta property="og:title" content="Mezanety – Food Prices">
-<meta property="og:description" content="What 49 everyday foods cost in Egypt now, where each price comes from, and how prices moved this month and since 2022.">
-<meta property="og:type" content="website">
+<meta property="og:title" content="Food prices in Egypt: eggs, chicken, rice and more | Mezanety">
+<meta property="og:description" content="What 50 everyday foods cost in Egypt now, where each price comes from, and how prices moved this month and since 2022.">
 <link rel="canonical" href="https://farisaabbasi-coder.github.io/mezanety/prices.html">
+<link rel="alternate" hreflang="en" href="https://farisaabbasi-coder.github.io/mezanety/prices.html">
+<link rel="alternate" hreflang="ar" href="https://farisaabbasi-coder.github.io/mezanety/prices.html?mzl=ar">
+<link rel="alternate" hreflang="fr" href="https://farisaabbasi-coder.github.io/mezanety/prices.html?mzl=fr">
+<link rel="alternate" hreflang="x-default" href="https://farisaabbasi-coder.github.io/mezanety/prices.html">
 <meta property="og:url" content="https://farisaabbasi-coder.github.io/mezanety/prices.html">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/logo-icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Mezanety ميزانيتي">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="expect" href="#mz-end" blocking="render">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -72,8 +77,8 @@ td .nt{display:block;color:var(--muted);font-size:12px}
 .srcs{font-size:14px;columns:2 280px;column-gap:28px;padding-inline-start:18px}.srcs li{margin-bottom:6px;break-inside:avoid}
 .honest{background:var(--surface);border-radius:16px;padding:14px 16px;font-size:14px;margin-bottom:28px}
 .shoptbl td,.shoptbl th{vertical-align:top}
-.sp b{font-weight:600}.sp small{display:block;color:var(--muted);font-size:12px}
-.sp.best b{color:var(--green)}.sp.best::after{content:"Cheapest";display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;background:var(--greenbg);color:var(--green);font-size:11px;font-weight:600}
+.shp b{font-weight:600}.shp small{display:block;color:var(--muted);font-size:12px}
+.shp.best b{color:var(--green)}.shp.best::after{content:attr(data-best);display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;background:var(--greenbg);color:var(--green);font-size:11px;font-weight:600}
 .basket{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:6px 0 16px}
 .bk{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}
 .bk.win{border-color:var(--green);background:var(--greenbg)}
@@ -97,6 +102,7 @@ td .nt{display:block;color:var(--muted);font-size:12px}
   .apiurl code{font-size:12px}
 }
 </style>
+<link rel="stylesheet" href="tidy.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,7 +111,7 @@ td .nt{display:block;color:var(--muted);font-size:12px}
   <div>
   <span class="eyebrow" id="eyebrow">Last checked 17/12/2026</span>
   <h1>Food prices in Egypt</h1>
-  <p>What 49 everyday foods cost right now, where each price comes from, and how prices moved this month and since 2022.</p>
+  <p>What 50 everyday foods cost right now, where each price comes from, and how prices moved this month and since 2022.</p>
   </div>
   <div class="head-word" aria-hidden="true"><span data-notr data-en="Prices" data-ar="الأسعار" data-fr="Prix">Prices</span></div>
 </div></header>
@@ -114,9 +120,34 @@ td .nt{display:block;color:var(--muted);font-size:12px}
   <div class="adminbar" id="admin" hidden><b>Admin mode.</b> <span>Press “Edit” next to any price in the table below. The change is saved in the database and every visitor sees it within 20 seconds.</span></div>
   <div class="stats" id="stats"></div>
 
-  <div class="honest"><b>How do the prices get here?</b> We collect the latest published prices (the government price portal, the Obour market, the news and the shops' websites) and enter them into the Mezanety database. This page reads them from our Prices API and refreshes by itself when a price changes. Every price below says where it came from.</div>
+  <section class="psec" id="all" aria-labelledby="allT">
+    <div class="seclead"><div><h2 id="allT">All prices</h2><p class="muted" id="tCount"></p></div></div>
+    <div class="tfilters">
+      <div><label for="q">Search</label><input id="q" type="search" placeholder="e.g. rice, فراخ, okra"></div>
+      <div><label for="src">Source</label><select id="src"><option value="">All sources</option></select></div>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="Category"></div>
+    <div class="scroll"><table class="stack compact list4"><thead><tr><th>Item</th><th class="r">Price</th><th>Source</th><th>Date</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <button type="button" class="btn ghost" id="moreRows" hidden></button>
+  </section>
 
-  <section class="story" id="story" aria-labelledby="storyT">
+  <section class="psec" aria-labelledby="beamT">
+    <h2 id="beamT">How Mezanety gets its prices</h2>
+    <p class="muted secp">49 of our 50 prices come from published reports. We check each one and write down its source and date, then your plan is worked out from them. <a href="#srcT">See the reports</a></p>
+    <div data-beam></div>
+  </section>
+
+  <section class="psec" aria-labelledby="shops">
+    <div class="seclead"><div><h2 id="shops">Compare shops</h2><p class="muted">Prices on Talabat Mart and Carrefour's websites for the same staples, seen 30 November 2026. Prices change by branch, area and offer, so we show the lowest and highest we found.</p><p class="muted small">Market average: the Cabinet's IDSC price portal, 8–14 December 2026.</p></div></div>
+    <div id="shopBox">
+    <div class="chips" id="shopChips" role="group" aria-label="Choose shops to compare"></div>
+    <div id="basket"></div>
+    <div class="scroll"><table class="stack shoptbl"><thead id="shopHead"></thead><tbody id="shopRows"></tbody></table></div>
+    </div>
+    <p class="cap">“Market average” is the Cabinet price portal's average for that item, not a shop. Other shops (Breadfast, Spinneys, Hyper One, BIM, Kazyon) aren't included yet.</p>
+  </section>
+
+  <section class="psec story" id="story" aria-labelledby="storyT">
     <div class="seclead"><div><h2 id="storyT">The story of prices, <em>2022 to 2026</em></h2><p class="muted">The same week of staples for a family of five: 1 tray of eggs, 2 kg chicken, 1 kg beef, 1 kg fava beans, 1 kg lentils, 3 kg rice, 5 L milk and 1 kg sugar. Drag the year, or press play.</p></div></div>
     <div class="st-grid">
       <div><div class="st-bars" id="stBars"></div>
@@ -127,7 +158,8 @@ td .nt{display:block;color:var(--muted);font-size:12px}
         <p class="muted small">Yearly averages from the IDSC price portal and shop prices reported in the news. Only the 8 staples with a full 2022–2026 record are used.</p></div>
     </div>
   </section>
-  <section>
+
+  <section class="psec">
     <div class="seclead"><div><h2>Day by day</h2><p class="muted" id="dLead"></p></div></div>
     <div class="chartcard">
       <div class="chips" id="dMonth" role="group" aria-label="Choose a month"></div>
@@ -138,7 +170,7 @@ td .nt{display:block;color:var(--muted);font-size:12px}
     </div>
   </section>
 
-  <section class="twocol">
+  <section class="psec twocol">
     <div>
       <div class="seclead"><div><h2>Vegetables at the wholesale market</h2><p class="muted">Lowest to highest price per kg at Obour market. Shops usually add 3–7 EGP.</p></div></div>
       <div class="chartcard">
@@ -157,30 +189,10 @@ td .nt{display:block;color:var(--muted);font-size:12px}
     </div>
   </section>
 
-
-  <section style="margin-bottom:34px">
-    <div class="seclead"><div><h2>Compare shops</h2><p class="muted">Prices on Talabat Mart and Carrefour's websites for the same staples, seen 30 November 2026. Prices change by branch, area and offer, so we show the lowest and highest we found.</p><p class="muted small">Market average: the Cabinet's IDSC price portal, 8–14 December 2026.</p></div></div>
-    <div id="shopBox">
-    <div class="chips" id="shopChips" role="group" aria-label="Choose shops to compare"></div>
-    <div id="basket"></div>
-    <div class="scroll"><table class="stack shoptbl"><thead id="shopHead"></thead><tbody id="shopRows"></tbody></table></div>
-    </div>
-    <p class="cap">“Market average” is the Cabinet price portal's average for that item, not a shop. Other shops (Breadfast, Spinneys, Hyper One, BIM, Kazyon) aren't included yet.</p>
-  </section>
-  <section>
-    <div class="seclead"><div><h2>All prices</h2><p class="muted" id="tCount"></p></div></div>
-    <div class="tfilters">
-      <div><label for="q">Search</label><input id="q" type="search" placeholder="e.g. rice, فراخ, okra"></div>
-      <div><label for="src">Source</label><select id="src"><option value="">All sources</option></select></div>
-    </div>
-    <div class="chips" id="cats" role="group" aria-label="Category"></div>
-    <div class="scroll"><table class="stack compact list4"><thead><tr><th>Item</th><th class="r">Price</th><th>Source</th><th>Date</th></tr></thead><tbody id="rows"></tbody></table></div>
-  </section>
-
   <section class="apistudio" id="api" aria-labelledby="apiT" hidden></section>
 
-  <section style="margin-top:34px">
-    <h2>Where the prices come from</h2>
+  <section class="psec">
+    <h2 id="srcT">Where the prices come from</h2>
     <ul class="srcs" id="srcList">
       <li data-tr><b>Price portal:</b> daily averages from the Cabinet's IDSC local and global price portal, as reported by <a href="https://elbalad.news/7216722">Sada Elbalad (14 Dec)</a>, <a href="https://elbalad.news/7213284">Sada Elbalad (11 Dec)</a>, <a href="https://khalfelhadth.com/170996">Khalf Elhadth (11 Dec)</a> and <a href="https://masrawy.com/news/news_economy/details/2026/12/16/3094933/">Masrawy (16 Dec)</a>.</li>
       <li data-tr><b>Shop averages:</b> meat, chicken, liver and fish prices from <a href="https://www.altreeq.com/553591">Altreeq (16 Dec)</a>, <a href="https://www.altreeq.com/553260">Altreeq (12 Dec)</a>, <a href="https://elbalad.news/7216721">Sada Elbalad fish (14 Dec)</a>, <a href="https://akhbarelyom.com/news/NewDetails/4922459/1">Akhbar Elyom (13 Dec)</a> and <a href="https://www.ahdath-alyom.com/67466/">Ahdath Alyom (16 Dec)</a>.</li>
@@ -193,16 +205,17 @@ td .nt{display:block;color:var(--muted);font-size:12px}
     </ul>
   </section>
 </main>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
-<script src="data.js?v=210"></script>
-<script src="api.js?v=211"></script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan meals</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Mezanety</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=251"></script>
+<script src="api.js?v=231"></script>
 <script src="account.js?v=211"></script>
-<script src="helper.js?v=211"></script>
-<script src="motion.js?v=210"></script>
-<script src="common.js?v=213"></script>
-<script src="app.js?v=210"></script>
+<script src="helper.js?v=231"></script>
+<script src="motion.js?v=220"></script>
+<script src="common.js?v=260"></script>
+<script src="app.js?v=231"></script>
 <script src="story.js?v=210"></script>
-<script src="search.js?v=211"></script>
+<script src="search.js?v=220"></script>
+<script src="beam.js?v=100"></script>
 <script src="api-studio.js?v=210"></script>
 <script>
 MZ.ready(() => {
@@ -221,14 +234,16 @@ MZ.ready(() => {
       const small = W < 420, padL = small ? 38 : 48, padR = 14, padT = 14, padB = 26;
       const flat = vals.flatMap(v => v == null ? [] : Array.isArray(v) ? v : [v]);
       let lo = Math.min(...flat), hi = Math.max(...flat); const span = (hi-lo) || hi*0.1 || 1;
-      lo = Math.max(0, lo - span*0.25); hi = hi + span*0.2;
+      // round steps on the side (70, 72, 74…), so the numbers are easy to read
+      const raw = span * 1.35 / 4, mag = 10 ** Math.floor(Math.log10(raw)), stepV = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw * .98);
+      lo = Math.max(0, Math.floor((lo - span * .12) / stepV) * stepV); hi = Math.ceil((hi + span * .08) / stepV) * stepV;
       const x = i => padL + (W-padL-padR) * (labels.length===1 ? .5 : i/(labels.length-1));
       const y = v => padT + (H-padT-padB) * (1 - (v-lo)/(hi-lo));
-      const ticks = 4; let g = "";
-      for (let k = 0; k <= ticks; k++){ const v = lo + (hi-lo)*k/ticks, yy = y(v);
-        g += `<line class="grid" x1="${padL}" x2="${W-padR}" y1="${yy}" y2="${yy}"/><text class="axis" x="${padL-6}" y="${yy+4}" text-anchor="end">${Math.round(v)}</text>`; }
-      const step = small && labels.length > 6 ? 2 : 1;
-      labels.forEach((l,i) => { if ((i % step === 0 && !(step > 1 && i === labels.length-2)) || i === labels.length-1) g += `<text class="axis" x="${x(i)}" y="${H-6}" text-anchor="${i===0?"start":i===labels.length-1?"end":"middle"}">${l}</text>`; });
+      let g = "";
+      for (let v = lo; v <= hi + stepV / 1e3; v += stepV) { const yy = y(v);
+        g += `<line class="grid" x1="${padL}" x2="${W-padR}" y1="${yy}" y2="${yy}"/><text class="axis" x="${padL-7}" y="${yy+4}" text-anchor="end">${+v.toFixed(2)}</text>`; }
+      const n1 = labels.length - 1, wide = Math.max(...labels.map(l => l.length)) * 7 + 12, every = Math.max(1, Math.ceil(n1 / Math.max(1, Math.floor((W - padL - padR) / wide))));
+      labels.forEach((l,i) => { if (i === n1 || (i % every === 0 && (n1 - i) * (W-padL-padR) / Math.max(1, n1) >= wide * .92)) g += `<text class="axis" x="${x(i)}" y="${H-6}" text-anchor="${i===0?"start":i===n1?"end":"middle"}">${l}</text>`; });
       const pts = vals.map((v,i) => v == null ? null : [x(i), Array.isArray(v) ? v : y(v), i]).filter(Boolean);
       if (opts.band){
         const top = pts.map(p => `${p[0]},${y(p[1][1])}`).join(" "), bot = pts.slice().reverse().map(p => `${p[0]},${y(p[1][0])}`).join(" ");
@@ -240,7 +255,7 @@ MZ.ready(() => {
         g += `<path class="area" d="${d} L${pts[pts.length-1][0]} ${H-padB} L${pts[0][0]} ${H-padB}Z"/><path class="ln" pathLength="1" d="${d}"/>`;
         g += pts.map((p,k) => `<circle class="pt" style="--k:${k}" cx="${p[0]}" cy="${p[1]}" r="4.5"/>`).join("");
       }
-      g += `<line class="guide" id="gd" x1="-10" x2="-10" y1="${padT}" y2="${H-padB}"/><rect class="hit" x="0" y="0" width="${W}" height="${H}"/>`;
+      g += `<line class="guide" x1="-10" x2="-10" y1="${padT}" y2="${H-padB}"/><rect class="hit" x="0" y="0" width="${W}" height="${H}"/>`;
       svg.innerHTML = g;
       svg.classList.toggle("anim", anim);
       const show = e => {
@@ -248,12 +263,12 @@ MZ.ready(() => {
         let best = null; for (const p of pts) if (!best || Math.abs(p[0]-mx) < Math.abs(best[0]-mx)) best = p;
         if (!best) return;
         const v = vals[best[2]], ty = opts.band ? y((v[0]+v[1])/2) : best[1];
-        svg.querySelector("#gd").setAttribute("x1", best[0]); svg.querySelector("#gd").setAttribute("x2", best[0]);
+        const gd = svg.querySelector(".guide"); gd.setAttribute("x1", best[0]); gd.setAttribute("x2", best[0]);
         tip.textContent = (opts.tipLabel ? opts.tipLabel(labels[best[2]]) : labels[best[2]]) + ": " + (opts.band ? t("{a}–{b} EGP",{a:short(v[0]),b:short(v[1])}) : t("{a} EGP",{a:short(v)}));
         tip.style.left = Math.min(Math.max(best[0], 70), W-70) + "px"; tip.style.top = ty + "px"; tip.classList.add("on");
       };
       svg.onpointermove = show; svg.onpointerdown = show;
-      svg.onpointerleave = () => { tip.classList.remove("on"); svg.querySelector("#gd").setAttribute("x1",-10); svg.querySelector("#gd").setAttribute("x2",-10); };
+      svg.onpointerleave = () => { tip.classList.remove("on"); const gd = svg.querySelector(".guide"); if (gd) { gd.setAttribute("x1", -10); gd.setAttribute("x2", -10); } };
     };
     const ro = new ResizeObserver(draw); ro.observe(svg);
     // the line draws itself the first time you scroll to it, and again when you pick another item
@@ -270,11 +285,14 @@ MZ.ready(() => {
   const sourced = ITEMS.filter(i => i.src !== "e").length;
   const withHist = ITEMS.filter(i => i.hist);
   const top = withHist.map(i => ({i, x: i.hist[i.hist.length-1]/i.hist[0]})).sort((a,b) => b.x-a.x)[0];
-  $("stats").innerHTML = `
-    <div class="stat"><span>Prices checked</span><b class="num">${t("17/12/2026")}</b></div>
-    <div class="stat"><span>From published reports</span><b class="num">${t("{a} of {b}",{a:sourced,b:ITEMS.length})}</b></div>
-    <div class="stat"><span>Chicken this month</span><b class="num">${pctTxt(DAILY_DEC.series[0].v[0], DAILY_DEC.series[0].v.at(-1))}</b></div>
-    <div class="stat"><span>Biggest rise since 2022</span><b class="num">${esc(top.i.name)} ×${top.x.toFixed(1)}</b></div>`;
+  const stats = () => {
+    $("stats").innerHTML = `
+      <div class="stat"><span>Tray of 30 eggs</span><b class="num">${egp(ITEM.eggs.price * 30)}</b></div>
+      <div class="stat"><span>From published reports</span><b class="num">${t("{a} of {b}",{a:sourced,b:ITEMS.length})}</b></div>
+      <div class="stat"><span>Chicken this month</span><b class="num">${pctTxt(DAILY_DEC.series[0].v[0], DAILY_DEC.series[0].v.at(-1))}</b></div>
+      <div class="stat"><span>Biggest rise since 2022</span><b class="num">${esc(top.i.name.replace(/ \(.*\)/, ""))} ×${top.x.toFixed(1)}</b></div>`;
+  };
+  stats();
 
   /* ---------- daily chart (December: chicken from news reports; November: 5 items from the IDSC portal) ---------- */
   const MONTHS = {
@@ -323,30 +341,42 @@ MZ.ready(() => {
   /* ---------- compare shops ---------- */
   let shops = new Set(STORES.map(s => s.id));
   const sName = id => STORES.find(s => s.id===id).name;
-  $("shopChips").innerHTML = STORES.map(s => `<button type="button" data-id="${s.id}" class="on" aria-pressed="true">${esc(s.name)}</button>`).join("");
+  $("shopChips").innerHTML = STORES.map(s => `<button type="button" data-id="${s.id}" class="on" aria-pressed="true">${shopLogo(s, 24)}${esc(s.name)}</button>`).join("");
   $("shopChips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
     if (shops.has(b.dataset.id) && shops.size === 1) return;            // keep at least one shop
     shops.has(b.dataset.id) ? shops.delete(b.dataset.id) : shops.add(b.dataset.id);
     b.classList.toggle("on", shops.has(b.dataset.id)); b.setAttribute("aria-pressed", shops.has(b.dataset.id)); shopTable(); });
   function shopTable(){
     const cols = STORES.filter(s => shops.has(s.id));
-    $("shopHead").innerHTML = `<tr><th>${t("Item")}</th>${cols.map(s => `<th>${esc(s.name)}</th>`).join("")}</tr>`;
+    $("shopHead").innerHTML = `<tr><th>${t("Item")}</th>${cols.map(s => `<th><span class="shopth">${shopLogo(s, 32)}${esc(s.name)}</span></th>`).join("")}</tr>`;
     $("shopRows").innerHTML = STORE_PRICES.map(it => {
       const mins = cols.map(s => it.p[s.id] && s.id !== "portal" ? it.p[s.id][0] : Infinity), best = Math.min(...mins);
       const multi = mins.filter(m => m < Infinity).length > 1;
-      return `<tr><td>${esc(it.name)}<span class="ar" data-notr>${it.ar}</span></td>${cols.map((s,k) => { const v = it.p[s.id];
-        if (!v) return `<td class="sp"><span class="muted">${t("Not found")}</span></td>`;
-        const range = v.length > 1 && v[1] !== v[0] ? `${egp(v[0])} – ${egp(v[1])}` : egp(v[0]);
-        return `<td class="sp${multi && mins[k]===best ? " best" : ""}"><b class="num">${range}</b>${it.what && it.what[s.id] ? `<small>${esc(it.what[s.id])}</small>` : ""}</td>`; }).join("")}</tr>`;
+      return `<tr><td>${esc(it.name)}<span class="ar" data-notr lang="${LANG === "ar" ? "en" : "ar"}">${it.ar}</span></td>${cols.map((s,k) => { const v = it.p[s.id];
+        if (!v) return `<td class="shp" data-l="${esc(s.name)}"><span class="muted">${t("Not found")}</span></td>`;
+        const two = nf(LANG === "fr" ? "fr-FR" : "en-US", 2), range = v.length > 1 && v[1] !== v[0] ? esc(t("{a}–{b} EGP", {a: two.format(v[0]), b: two.format(v[1])})) : egp(v[0]);
+        return `<td class="shp${multi && mins[k]===best ? " best" : ""}" data-best="${esc(t("Cheapest"))}" data-l="${esc(s.name)}"><b class="num">${range}</b>${it.what && it.what[s.id] ? `<small>${esc(it.what[s.id])}</small>` : ""}</td>`; }).join("")}</tr>`;
     }).join("");
     // basket: items both real shops sell, using the lowest price we saw
     const real = cols.filter(s => s.id !== "portal");
     const items = STORE_PRICES.filter(it => real.every(s => it.p[s.id]));
     if (real.length < 2 || !items.length){ $("basket").innerHTML = ""; return; }
-    const tot = real.map(s => ({s, lo: items.reduce((a,it) => a + it.p[s.id][0], 0), hi: items.reduce((a,it) => a + (it.p[s.id][1] ?? it.p[s.id][0]), 0)}));
-    const min = Math.min(...tot.map(x => x.lo)), max = Math.max(...tot.map(x => x.lo));
-    $("basket").innerHTML = `<p class="small muted" style="margin:0 0 6px">${t("Basket of {n} staples ({x}) at the lowest prices we found:",{n:items.length,x:items.map(i => i.short).join(t(", "))})}</p><div class="basket">${
-      tot.map(x => `<div class="bk${x.lo===min ? " win" : ""}"><span>${esc(x.s.name)}</span><b class="num">${egp(x.lo)}</b><span>${t("Up to {x} without offers",{x:egp(x.hi)})}</span><div class="bar"><i style="width:${(x.lo/max*100).toFixed(1)}%"></i></div></div>`).join("")}</div>`;
+    basket(items, real);
+  }
+  // your own amounts: the totals and the answer change as you tap
+  function basket(items, real){
+    const q = Object.fromEntries(items.map(i => [i.id, (store("basket") || {})[i.id] ?? 1])), loc = LANG === "fr" ? "fr-FR" : "en-US";
+    $("basket").innerHTML = `<div class="bkt"><div class="bkq"><h3>${t("Your weekly basket")}</h3><p class="small muted">${t("Set how many you buy. Totals use the lowest price we found in each shop.")}</p>${
+      items.map(i => `<div class="bkr"><span>${esc(i.name)}</span><div class="rcp-n"><button type="button" data-bk="${i.id}" data-d="-1" aria-label="${esc(t("Fewer"))}: ${esc(i.name)}">−</button><span class="num" aria-live="polite"></span><button type="button" data-bk="${i.id}" data-d="1" aria-label="${esc(t("More"))}: ${esc(i.name)}">+</button></div></div>`).join("")}</div>
+      <div class="bks"><div class="basket">${real.map(x => `<div class="bk" data-s="${x.id}"><span class="shopth">${shopLogo(x, 48)}${esc(x.name)}</span><b class="num"></b><span></span><div class="bar"><i></i></div></div>`).join("")}</div><p class="bkv" aria-live="polite"></p></div></div>`;
+    const paint = () => {
+      const tot = real.map(s => ({s, lo: items.reduce((a, i) => a + i.p[s.id][0] * q[i.id], 0), hi: items.reduce((a, i) => a + (i.p[s.id][1] ?? i.p[s.id][0]) * q[i.id], 0)})).sort((a, b) => a.lo - b.lo), max = tot.at(-1).lo, gap = max - tot[0].lo;
+      items.forEach((i, k) => { const r = $("basket").querySelectorAll(".bkr")[k]; r.querySelector(".num").textContent = nf(loc, 0).format(q[i.id]); r.classList.toggle("off", !q[i.id]); r.querySelector("[data-d='-1']").disabled = !q[i.id]; });
+      tot.forEach(x => { const c = $("basket").querySelector(`[data-s="${x.s.id}"]`); c.classList.toggle("win", gap >= .5 && x === tot[0]); c.children[1].textContent = egp(x.lo); c.children[2].textContent = t("Up to {x} without offers", {x: egp(x.hi)}); c.querySelector("i").style.width = (max ? x.lo / max * 100 : 0).toFixed(1) + "%"; });
+      $("basket").querySelector(".bkv").textContent = !max ? t("Add something to compare.") : gap < .5 ? t("Both shops cost the same for this basket.") : t("{s} is {x} cheaper for this basket.", {s: tot[0].s.name, x: egp(gap)});
+    };
+    $("basket").onclick = e => { const b = e.target.closest("[data-bk]"); if (!b) return; q[b.dataset.bk] = Math.max(0, Math.min(20, q[b.dataset.bk] + +b.dataset.d)); store("basket", {...store("basket"), ...q}); paint(); };
+    paint();
   }
   shopTable();
 
@@ -356,11 +386,18 @@ MZ.ready(() => {
   $("cats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c;
     $("cats").querySelectorAll("button").forEach(x => { x.classList.toggle("on", x===b); x.setAttribute("aria-pressed", x===b); }); table(); });
   $("src").innerHTML += Object.entries(SRC).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
+  const TOP = ["eggs","chicken","beef","rice","pasta","bread","milk","cheese","oil","sugar","tomatoes","potatoes","onions","ful"];
+  let everything = /^#item=/.test(location.hash) || !!(MZ.state.user && MZ.state.user.role === "admin");
+  $("moreRows").addEventListener("click", () => { everything = !everything; table(); if (!everything) $("all").scrollIntoView({block: "start"}); });
+  const keys = new Map(), keyOf = i => keys.get(i.id) || keys.set(i.id, searchKey(i.name, i.ar, i.cat, ALSO[i.id])).get(i.id);
   let table = function(){
-    const q = $("q").value.trim().toLowerCase(), s = $("src").value;
-    const list = ITEMS.filter(i => (cat===ALL || i.cat===cat) && (!s || i.src===s) && (!q || i.name.toLowerCase().includes(q) || i.ar.includes(q)));
+    const q = $("q").value.trim(), s = $("src").value;
+    let list = ITEMS.filter(i => (cat===ALL || i.cat===cat) && (!s || i.src===s) && (!q || searchHit(keyOf(i), q)));
     $("tCount").textContent = t(list.length===1 ? "{n} item · {s} of {all} prices come from published reports" : "{n} items · {s} of {all} prices come from published reports",{n:list.length,s:ITEMS.filter(i => i.src!=="e").length,all:ITEMS.length});
-    $("rows").innerHTML = list.map(i => `<tr data-id="${i.id}"><td>${esc(i.name)}<span class="ar" data-notr>${i.ar}</span>${i.note ? `<span class="nt">${esc(i.note)}</span>` : ""}</td>
+    const plain = cat === ALL && !s && !q;   // nothing chosen yet
+    if (plain && !everything) list = TOP.map(id => ITEM[id]).filter(Boolean);
+    $("moreRows").hidden = !plain; $("moreRows").textContent = everything ? t("Show fewer") : t("Show all {n} prices", {n: ITEMS.length});
+    $("rows").innerHTML = list.map(i => `<tr data-id="${i.id}"><td>${esc(i.name)}<span class="ar" data-notr lang="${LANG === "ar" ? "en" : "ar"}">${i.ar}</span>${i.note ? `<span class="nt">${esc(i.note)}</span>` : ""}</td>
       <td class="r num">${egp(i.price)} <span class="muted small">/ ${unitLabel(i)}</span></td>
       <td><span class="srctag s-${i.src}" title="${esc(SRC_LONG[i.src])}">${SRC[i.src]}</span></td>
       <td class="num">${esc(i.d || "")}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">${t("No items match.")}</td></tr>`;
@@ -376,7 +413,7 @@ MZ.ready(() => {
   function liveChip(){
     const c = $("live"), st = MZ.state;
     const was = c.textContent;
-    c.className = "livechip" + (st.source === "api" ? " api" : "");
+    c.className = "livechip" + (st.source === "api" ? " api" : ""); c.parentNode.hidden = st.source !== "api";   // the date is at the top of the page already
     c.textContent = st.source === "api" ? t("Live from the Mezanety API · updated {d}", {d: when(st.updated)})
       : st.source === "copy" ? t("Prices last checked {d}", {d: t("17/12/2026")})
       : t("Built-in prices");
@@ -429,7 +466,7 @@ MZ.ready(() => {
   adminUi();
   // the API explorer is for developers: only the admin, or someone who opens prices.html#api, sees it
   const apiBox = () => {};
-  const toItem = () => { const m = location.hash.match(/^#item=([\w-]+)/); if (!m) return; const tr = document.querySelector(`#rows tr[data-id="${m[1]}"]`); if (!tr) return;
+  const toItem = () => { const m = location.hash.match(/^#item=([\w-]+)/); if (!m) return; if (!everything) { everything = true; table(); } const tr = document.querySelector(`#rows tr[data-id="${m[1]}"]`); if (!tr) return;
     tr.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"}); setTimeout(() => flashRow(m[1]), 350); };
   addEventListener("hashchange", () => { if (location.hash === "#api") $("api").scrollIntoView({behavior:"smooth"}); toItem(); });
   setTimeout(toItem, 400);
@@ -437,9 +474,11 @@ MZ.ready(() => {
   MZ.onUser(() => { locks(); adminUi(); apiBox(); });
   if (location.hash === "#admin" && !isAdmin()) Account.open(t("Sign in with the admin account to edit prices."));
 
+  // the online prices came in after the page was drawn
+  document.addEventListener("mz-online", e => { liveChip(); if (e.detail.prices) { stats(); shopTable(); table(); } });
   /* ---------- the page checks the API every 20 seconds and updates by itself ---------- */
-  if (MZ.online()) setInterval(async () => {
-    if (document.hidden || document.querySelector(".editf")) return;
+  setInterval(async () => {
+    if (!MZ.online() || document.hidden || document.querySelector(".editf")) return;
     try {
       const d = await MZ.raw("api/prices"), changed = [];
       for (const n of d.items) { const it = ITEM[n.id]; if (it && it.price !== n.price) { it.price = n.price; it.d = locDate(n.d); changed.push(it); } }

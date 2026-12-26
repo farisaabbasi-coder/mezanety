@@ -495,7 +495,7 @@ route("GET", "/api/admin/messages", (req, res) => {
 });
 
 /* ---------- the website's own files ---------- */
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json" };
 // only the website's own files are served: an allow list of types, no dotfiles, no server code, database, docs or tests
 const PRIVATE = /^(server\.js|package(-lock)?\.json|admin-password\.txt|README\.md|PROGRESS\.md|DEPLOY\.md|mezanety\.db.*)$|^(tests|node_modules)\//;
 const SECURITY_HEADERS = {

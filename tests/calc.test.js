@@ -61,15 +61,28 @@ test("the shopping list rounds up to what a shop sells, and never below what the
   for (const x of list) {
     assert.ok(x.buy + 1e-9 >= x.need, `${x.it.id}: buy ${x.buy} ≥ need ${x.need}`);
     if (x.it.unit === "pc") assert.equal(x.buy, Math.round(x.buy), `${x.it.id} whole pieces`);
-    else {
+    else if (x.pack) {
+      assert.ok(x.packs >= 1 && Number.isInteger(x.packs), `${x.it.id} whole packs`);
+      assert.ok(x.buy - x.need < x.pack.size + 1e-6, `${x.it.id}: not more than one pack over`);
+    } else {
       const step = x.need < 0.5 ? 0.05 : 0.25;
       assert.ok(Math.abs(x.buy / step - Math.round(x.buy / step)) < 1e-6 || x.buy < 0.5, `${x.it.id} ${x.buy} in steps of ${step}`);
       assert.ok(x.buy - x.need < 0.25 + 1e-9, `${x.it.id}: not more than one step over`);
     }
-    assert.ok(Math.abs(x.cost - x.buy * x.it.price) < 1e-9, `${x.it.id} cost = amount × price`);
+    assert.ok(Math.abs(x.cost - (x.pack ? x.packs * x.pack.price : x.buy * x.it.price)) < 1e-9, `${x.it.id} cost = amount × price`);
   }
   // the same ingredient in many dishes is added up once (no duplicate lines)
   assert.equal(new Set(list.map(x => x.it.id)).size, list.length);
+});
+
+test("packaged food is paid for in whole packs", () => {
+  const best = { ...none, grade: "best" }, save = { ...none, grade: "save" };
+  const oil = PlanCore.lineOf("oil", 200, best); assert.equal(oil.packs, 1); assert.equal(oil.buy, 1); assert.equal(oil.cost, 116);   // 1 L, 108–124 EGP
+  const cheese = PlanCore.lineOf("cheese", 460, best); assert.equal(cheese.packs, 2); assert.equal(cheese.cost, 244);                  // 450 g, 122 EGP
+  assert.equal(PlanCore.lineOf("cheese", 450, best).packs, 1, "exactly one pack is one pack");
+  assert.equal(PlanCore.lineOf("oil", 200, save).buy, 0.7, "Save buys the cheaper brand's bottle");
+  assert.equal(PlanCore.lineOf("tomatoes", 300, best).pack, null, "loose food has no pack");
+  assert.equal(PlanCore.lineOf("eggs", 8, best).buy, 8, "eggs are sold one by one");
 });
 
 test("plans never go over budget when a cheaper plan would fit", () => {
@@ -180,4 +193,18 @@ test("recipes you add yourself count: the plan fits around them and stays within
   const tot = PlanCore.listTotal(PlanCore.shoppingList(plan.days, plan.eq, none, extra));
   assert.ok(tot <= plan.budget + 1e-6, `${tot} > ${plan.budget}`);
   assert.ok(tot >= plan.budget * 0.95);
+});
+
+test("the world dishes file holds what the switch on the page says, and every dish is complete", () => {
+  const says = /WORLD_HAS = \{n: (\d+), c: (\d+)\}/.exec(fs.readFileSync(path.join(ROOT, "recipe.js"), "utf8"));
+  const w = { console, t: s => s, LANG: "en", localStorage: undefined };
+  vm.createContext(w);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "data.js"), "utf8") + fs.readFileSync(path.join(ROOT, "world.js"), "utf8") + "\n;this.WORLD=WORLD;this.CUISINES=CUISINES;this.ITEM=ITEM;", w);
+  assert.equal(w.WORLD.length, +says[1], "number of dishes");
+  assert.equal(Object.keys(w.CUISINES).length, +says[2], "number of cuisines");
+  assert.equal(new Set(w.WORLD.map(r => r.id)).size, w.WORLD.length, "no two dishes share an id");
+  for (const r of w.WORLD) {
+    assert.ok(r.id.startsWith("w-") && r.name && r.ar && r.fr && r.steps.length, `${r.id} is complete`);
+    for (const id of Object.keys(r.ing)) assert.ok(w.ITEM[id], `${r.id}: ingredient ${id} has a price`);
+  }
 });

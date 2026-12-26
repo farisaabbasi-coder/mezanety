@@ -3,9 +3,10 @@
      for the next visit (so a page change takes effect after one more click or refresh; Ctrl+Shift+R gets it at once).
    - Files with a version in their address (style.css?v=130, app.js?v=124, the Supabase library) never change,
      so they come from the saved copy without asking the internet at all.
-   - The Google fonts are saved too, because every page waits for them before it shows.
+   - The fonts are saved too: the site's own (fonts folder, they have a version in their address) and Google's, which the
+     accessibility tools use.
    - Accounts, Supabase data and /api/ requests are never saved here. */
-const CACHE = "mezanety-v18";
+const CACHE = "mezanety-v24";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => {

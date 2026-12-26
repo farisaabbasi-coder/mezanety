@@ -109,7 +109,7 @@ GET  /api/stores                 Talabat Mart and Carrefour prices
 ```
 
 The private **API Studio** on the Prices page (a request builder with code samples, JSON/table/chart views) only appears
-for the owner (open the site once with `?me=faris`; `?me=off` hides it) or a signed-in admin. The prices themselves are
+for a signed-in admin or the owner's own browser. The prices themselves are
 public on purpose: the site needs them.
 
 ## Tests
@@ -142,5 +142,6 @@ npm test
 | `tests/` | Automated tests |
 | `PROGRESS.md` | V6 audit checklist and work log |
 
-The subscription is switched off for now (`FREE_FOR_ALL = true` in `api.js`; the server's `OPEN_ACCESS`). Payments are not
+Everything is free until payments open (`FREE_FOR_ALL = true` in `api.js`; the server's `OPEN_ACCESS`). Set it to `false`
+only when people can really pay: with `false`, the planner locks 14 days after someone's first visit. Payments are not
 taken anywhere: paid plans can only start as a 14-day trial, once per account.

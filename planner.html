@@ -6,24 +6,29 @@
 <meta name="theme-color" content="#d93d22" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111814" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mezanety – Meal Planner</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=210">
-<script src="i18n.js?v=210"></script>
+<title>Meal planner that fits your budget | Mezanety</title>
+
+<link rel="stylesheet" href="style.css?v=232">
+<script src="i18n.js?v=221"></script>
 <script>/* the Arabic or French words load only for people reading in that language */
-if (LANG === "ar") document.write('<script src="i18n-ar.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');
-else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');</script>
-<script src="a11y.js?v=1"></script>
+if (LANG === "ar") document.write('<script src="i18n-ar.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');
+else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');</script>
+<script src="a11y.js?v=3"></script>
 <script src="splash.js?v=210"></script>
-<meta property="og:title" content="Mezanety – Meal Planner">
+<meta property="og:title" content="Meal planner that fits your budget | Mezanety">
 <meta property="og:description" content="Enter your budget and family size and get a full Egyptian meal plan and shopping list that fits.">
-<meta property="og:type" content="website">
 <link rel="canonical" href="https://farisaabbasi-coder.github.io/mezanety/planner.html">
+<link rel="alternate" hreflang="en" href="https://farisaabbasi-coder.github.io/mezanety/planner.html">
+<link rel="alternate" hreflang="ar" href="https://farisaabbasi-coder.github.io/mezanety/planner.html?mzl=ar">
+<link rel="alternate" hreflang="fr" href="https://farisaabbasi-coder.github.io/mezanety/planner.html?mzl=fr">
+<link rel="alternate" hreflang="x-default" href="https://farisaabbasi-coder.github.io/mezanety/planner.html">
 <meta property="og:url" content="https://farisaabbasi-coder.github.io/mezanety/planner.html">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/logo-icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Mezanety ميزانيتي">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="expect" href="#mz-end" blocking="render">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -78,16 +83,16 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
 .allg input{width:18px;height:18px;accent-color:var(--red)}
 .trow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
 .trow .nm{font-weight:500;font-size:15px}.trow .nm span{display:block;color:var(--muted);font-size:13px;font-weight:400}
-.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-shrink:0}
-.seg label{display:flex;align-items:center;gap:4px;min-height:34px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;color:var(--muted);transition:background .2s,color .2s}
-.seg label{position:relative}.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
-.seg label:has(input:focus-visible){outline:2px solid var(--green);outline-offset:1px}
-.seg label.lv:has(input:checked){background:var(--green);color:#fff}
-.seg label.ok:has(input:checked){background:var(--line);color:var(--ink)}
-.seg label.ht:has(input:checked){background:var(--red);color:#fff}
+.tseg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-shrink:0}
+.tseg label{display:flex;align-items:center;gap:4px;min-height:34px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;color:var(--muted);transition:background .2s,color .2s}
+.tseg label{position:relative}.tseg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.tseg label:has(input:focus-visible){outline:2px solid var(--green);outline-offset:1px}
+.tseg label.lv:has(input:checked){background:var(--green);color:#fff}
+.tseg label.ok:has(input:checked){background:var(--line);color:var(--ink)}
+.tseg label.ht:has(input:checked){background:var(--red);color:#fff}
 .sv-sum{display:grid;gap:12px}.sv-sum .card{padding:14px 16px}
 .bigcount{font:800 40px Cairo,sans-serif;color:var(--green);line-height:1}
-.trow{flex-wrap:wrap}@media(max-width:520px){.trow .nm{font-size:14px}.seg label{padding:0 9px}.sv-top,.sv-body,.sv-foot{padding-inline:16px}}
+.trow{flex-wrap:wrap}@media(max-width:520px){.trow .nm{font-size:14px}.tseg label{padding:0 9px}.sv-top,.sv-body,.sv-foot{padding-inline:16px}}
 @media(max-width:900px){.planner{grid-template-columns:minmax(0,1fr)}#f{position:static}}
 @media(max-width:600px){.cat td{padding-inline-start:0}.cat td::before{display:none}}
 .resbtns{display:flex;gap:8px;flex-wrap:wrap}
@@ -118,6 +123,15 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
   .resbar h2{font-size:21px}
   .weeklock{padding:18px;border-radius:16px}.weeklock h2{font-size:21px}
 }
+.packnote{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--greenbg);color:var(--ink)}
+</style>
+<link rel="stylesheet" href="tidy.css?v=13">
+<style>
+/* pictures of the food (food/): on each meal, in the swap window and in the shopping list */
+.mpic{flex:none;width:68px;height:51px;object-fit:contain;margin:-4px 0}
+.ipic{flex:none;width:40px;height:40px;object-fit:contain}
+.sl-i.got .ipic{opacity:.45}
+.sw-opt .sw-n{flex:1;text-align:start}
 </style>
 </head>
 <body>
@@ -146,14 +160,17 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
       <div><label for="days">Plan for</label><select id="days"><option value="1">1 day</option><option value="3" selected>3 days</option><option value="7">7 days · Plus</option><option value="14">14 days · Plus</option><option value="30">30 days · Plus</option></select></div>
       <div><label for="diet">Food</label><select id="diet"><option value="all">Everything</option><option value="nobeef">No beef</option><option value="veg">Vegetarian</option></select></div>
     </div>
-    <div class="field"><label for="time">Cooking time</label><select id="time"><option value="999">Any time</option><option value="30">Quick meals (30 min or less)</option><option value="60">Up to 1 hour</option></select></div>
-    <div class="field" id="worldBox"></div>
     <div class="tastebox"><div><b>Tastes &amp; allergies</b><p class="muted" id="tasteSum">Not set yet</p></div><button type="button" class="btn ghost small" id="openSurvey">Take survey</button></div>
+    <details class="moreopt" id="moreOpt"><summary><span><b>More options</b><small id="moreSum"></small></span></summary>
+    <div class="moreopt-in">
     <fieldset>
       <legend>Goal</legend>
       <label class="choice"><input type="radio" name="goal" value="best" checked> Best food for my money</label>
       <label class="choice"><input type="radio" name="goal" value="save"> Save as much as possible</label>
     </fieldset>
+    <div class="field"><label for="time">Cooking time</label><select id="time"><option value="999">Any time</option><option value="30">Quick meals (30 min or less)</option><option value="60">Up to 1 hour</option></select></div>
+    <div class="field" id="worldBox"></div>
+    </div></details>
     <div class="err" id="err"></div>
     <button class="btn" type="submit" style="width:100%">Make my plan</button>
   </form>
@@ -161,7 +178,7 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
   <section id="out" aria-live="polite">
     <div class="empty">
       <h2>Your week, planned in seconds</h2>
-      <p class="muted">Fill in your budget and family on the left. You'll get:</p>
+      <p class="muted">Enter your budget and your family. You'll get:</p>
       <ul class="what">
         <li><b>Every meal for every day</b><span>Breakfast, lunch, dinner and snacks, picked to fit your budget.</span></li>
         <li><b>One shopping list</b><span>Rounded up to what you can actually buy, with this month's prices.</span></li>
@@ -176,6 +193,11 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
     </div>
   </section>
 </div>
+  <section class="sec-spend" id="spend" aria-labelledby="spT">
+    <h2 id="spT">What you really spent</h2>
+    <p class="muted">Write down what you pay at the market or the shop, and see it next to your budget. It stays on this device.</p>
+    <div class="spd" id="spendBox"></div>
+  </section>
   <section class="sec-saved" id="saved" aria-labelledby="savedT">
     <h2 id="savedT">My saved plans</h2>
     <div id="savedList" aria-live="polite"></div>
@@ -212,17 +234,20 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
     </div>
   </form>
 </dialog>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
-<script src="data.js?v=210"></script>
-<script src="planner-core.js?v=210"></script>
-<script src="world.js?v=210"></script>
-<script src="api.js?v=211"></script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan meals</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Mezanety</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=251"></script>
+<script src="planner-core.js?v=220"></script>
+<script>if (worldNeeded()) document.write('<script src="world.js?v=220"><\/script>');</script>
+<script src="api.js?v=231"></script>
 <script src="account.js?v=211"></script>
-<script src="helper.js?v=211"></script>
-<script src="motion.js?v=210"></script>
-<script src="common.js?v=213"></script>
-<script src="app.js?v=210"></script>
-<script src="search.js?v=211"></script>
+<script src="helper.js?v=231"></script>
+<script src="motion.js?v=220"></script>
+<script src="common.js?v=260"></script>
+<script src="app.js?v=231"></script>
+<script src="search.js?v=220"></script>
+<script src="recipe.js?v=100"></script>
+<script src="cook.js?v=101"></script>
+<script src="spend.js?v=100"></script>
 <script>
 MZ.ready(() => {
   const $ = id => document.getElementById(id);
@@ -231,12 +256,14 @@ MZ.ready(() => {
   // a shop-style label for what to buy: "12 eggs", "1.25 kg", "0.5 kg (about 1–2 fish)"
   const buyLabel = x => {
     const it = x.it;
+    if (x.pack) return `${x.buy} × ${x.pack.label}`;   // whole packs: "2 × 450 g"
     if (it.unit === "pc") return x.buy + t(it.id==="eggs" ? " eggs" : it.id==="bread" ? " loaves" : " pcs");
     let l = (+x.buy.toFixed(2)) + t(it.unit==="L" ? " L" : " kg");
     if (it.id === "tilapia") { const a = Math.max(1, Math.floor(x.buy / 0.4)), b = Math.max(a, Math.ceil(x.buy / 0.3 - 1e-9)); l += " " + t("(about {n} fish)", {n: a === b ? a : a + "–" + b}); }
     return l;
   };
-  const stepOf = it => it.unit === "pc" ? 1 : 0.25;
+  const stepOf = x => x.pack || x.it.unit === "pc" ? 1 : 0.25;
+  const amountOf = x => x.pack ? x.packs : x.buy;   // packaged food is counted in packs, the rest in kg, litres or pieces
 
   let lastO = null, lastStats = [];
   const ic = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -267,8 +294,8 @@ MZ.ready(() => {
       <button class="sw-x" type="button" aria-label="${esc(t("Close"))}">×</button>
       <span class="eyebrow">${esc(dayName)} · ${esc(t(slot))}</span>
       <h2 id="swT">${t("Swap this meal")}</h2>
-      <div class="sw-now"><span class="mi s-${slot}" aria-hidden="true">${SLOT_ICON[slot]}</span><div><small>${t("Now")}</small><b>${nm(cur.r)}</b></div><span class="num">${egp(cur.c)}</span></div>
-      ${alts.length ? `<div class="sw-list">${alts.map((a, k) => `<button type="button" class="sw-opt" data-id="${a.r.id}" style="--k:${k}">
+      <div class="sw-now">${dishPic(cur.r) || `<span class="mi s-${slot}" aria-hidden="true">${SLOT_ICON[slot]}</span>`}<div><small>${t("Now")}</small><b>${nm(cur.r)}</b></div><span class="num">${egp(cur.c)}</span></div>
+      ${alts.length ? `<div class="sw-list">${alts.map((a, k) => `<button type="button" class="sw-opt" data-id="${a.r.id}" style="--k:${k}">${dishPic(a.r)}
           <span class="sw-n"><b>${nm(a.r)}</b><small>${t("{n} min", {n: a.r.time})}${loves(a.r, p) ? " · ♥" : ""}</small></span>
           <span class="sw-c"><b class="num">${egp(a.c)}</b>${diff(a.c)}</span></button>`).join("")}</div>`
         : `<p class="muted">${t("No other dishes fit here. Try changing your tastes or cooking time.")}</p>`}
@@ -288,6 +315,9 @@ MZ.ready(() => {
     swapDlg.showModal();
     swapDlg.querySelector(".sw-opt")?.focus({preventScroll: true});
   }
+  // pictures of the dishes and the shopping items. Dishes from other countries have none yet, so they keep their icon
+  const dishPic = r => r.world ? "" : `<img class="mpic" src="food/${r.id}.webp" alt="" width="400" height="300" loading="lazy" decoding="async" onerror="this.remove()">`;
+  const itemPic = id => `<img class="ipic" src="food/i-${id}.webp" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()">`;
   let swappedKey = null;
   function render(o, quiet = false){
     lastO = o;
@@ -305,18 +335,18 @@ MZ.ready(() => {
     }
     for (const day of plan) day.cost = day.meals.reduce((s, m) => s + m.c, 0);
     const base = PlanCore.shoppingList(plan, eq, p, extras.items);
-    const tickKey = planKey(o) + "|" + base.map(x => x.it.id + x.buy).join(",");
+    const tickKey = planKey(o) + "|" + base.map(x => x.it.id + (x.pack ? x.packs + "p" : x.buy)).join(",");
     // the shopping list you edit: bought ticks, changed amounts, things you already have, your own items
     const SK = "shop";
     let sh = store(SK); if (!sh || sh.key !== tickKey) sh = {key: tickKey, got: [], qty: {}, have: [], custom: []};
     const old = store("ticks"); if (old && old.key === tickKey && !sh.got.length) sh.got = old.ids || [];   // V5 ticks carry over
     const saveSh = () => store(SK, sh);
     const rowsOf = () => base.map(x => {
-      const buy = sh.qty[x.it.id] ?? x.buy, have = sh.have.includes(x.it.id);
-      return {id: x.it.id, it: x.it, buy, label: buyLabel({it: x.it, buy}), cost: have ? 0 : buy * x.it.price, have, edited: sh.qty[x.it.id] != null && sh.qty[x.it.id] !== x.buy};
+      const plan = amountOf(x), buy = sh.qty[x.it.id] ?? plan, have = sh.have.includes(x.it.id);
+      return {id: x.it.id, it: x.it, pack: x.pack, buy, label: buyLabel({it: x.it, buy, pack: x.pack}), cost: have ? 0 : buy * (x.pack ? x.pack.price : x.it.price), have, edited: buy !== plan};
     });
     const totalOf = rows => rows.reduce((s, x) => s + x.cost, 0) + sh.custom.reduce((s, c) => s + (+c.price || 0), 0);
-    const total = PlanCore.listTotal(base), left = budget - total;
+    const total = PlanCore.listTotal(base), left = budget - total, inPacks = PlanCore.leftInPacks(base);
     store("today", {people, daily, per:o.per, budget:o.budget, meals: plan[0].meals.map(m => ({slot:m.slot, id:m.r.id, c:m.c})), total: plan[0].cost,
       planTotal: total, planBudget: budget, days: o.days, items: base.length, tickKey});
     const ok = recipes.filter(r => allowed(r, o, p)).length;
@@ -328,7 +358,8 @@ MZ.ready(() => {
       const canFit = minDay * o.days <= budget + 0.5;
       msg = `<div class="warn over"><b>${t("This plan is over your budget by {over}.", {over: egp(-left)})}</b> ${
         canFit ? t("Your own swaps or the recipes you added made it more expensive. Undo them, or pick cheaper dishes.")
-               : t("We already chose the cheapest dishes that fit your family's choices. The lowest budget that works is about {min} {per}.", {min: egp(minAsk), per: t(o.per === "week" ? "a week" : "a day")})}
+               : t("We already chose the cheapest dishes that fit your family's choices. The lowest budget that works is about {min} {per}.", {min: egp(minAsk), per: t(o.per === "week" ? "a week" : "a day")})}${
+        !canFit && total - inPacks <= budget ? " " + t("Shops sell full packs, so a first shop costs more: about {x} of this stays in the packs for next time. If you already have things like oil, sugar or rice, tap “I have it” on the list.", {x: egp(inPacks)}) : ""}
         <div class="resbtns">${o.swaps && Object.keys(o.swaps).length ? `<button class="btn small" type="button" data-fix="unswap">${t("Undo my swaps")}</button>` : ""}${!canFit ? `<button class="btn small" type="button" data-fix="budget" data-v="${Math.ceil(minAsk / 10) * 10}">${t("Use {x}", {x: egp(Math.ceil(minAsk / 10) * 10)})}</button>` : ""}${o.days > 1 ? `<button class="btn ghost small" type="button" data-fix="days">${t("Plan fewer days")}</button>` : ""}</div></div>`;
     } else msg = `<div class="okay">${t(o.goal==="save" ? "<b>You're within budget.</b> You'll have <b>{left}</b> left over — put it aside or buy in bulk next time." : (left > budget * 0.03 ? "<b>We used what we could.</b> Even with the best everyday dishes, the food costs {total}, so <b>{left}</b> is left. Choose “Save as much as possible” to keep more back." : "<b>Your whole budget goes on food.</b> We picked the best dishes it can buy; about <b>{left}</b> is left from rounding."),{left:egp(left), total:egp(total)})}</div>`;
     if (res.adjusted && left >= 0) msg += `<div class="info">${t("To stay within your budget we left out some snacks or picked cheaper dishes. They're marked “cheaper pick”.")}</div>`;
@@ -339,12 +370,13 @@ MZ.ready(() => {
       p.hate.length ? `<span class="tag grey">${t("No {x}",{x:nm(TASTES, p.hate).map(s => s.toLowerCase()).join(t(", "))})}</span>` : "",
       p.love.length ? `<span class="tag">${t("More {x}",{x:nm(TASTES, p.love).map(s => s.toLowerCase()).join(t(", "))})}</span>` : ""].join("");
     const prefLine = `<div class="prefline"><span class="muted">${t("{ok} of {all} dishes fit your family.",{ok,all:recipes.length})}</span>${prefBits}</div>
-      <p class="muted small portions">${t("Meal prices are for your whole family.")} ${t("Portions per adult: about 250 g chicken, 300 g meat or 1–2 fish at lunch. Children under 12 get about 60%.")}</p>`;
+      <details class="why portions"><summary>${t("Meal prices are for your whole family.")}</summary><p>${t("Portions per adult: about 250 g chicken, 300 g meat or 1–2 fish at lunch. Children under 12 get about 60%.")}</p></details>`;
     if (res.missing.length) msg += `<div class="warn">${t("<b>No {meals} dishes fit all your choices.</b> Your allergies, dislikes or cooking time rule them all out, so we left that meal empty. Try “Any time” or change your tastes.",{meals:res.missing.map(m => t(m)).join(t(" or "))})}</div>`;
     const days = plan.map((d,i) => `<article class="day" style="--i:${i}"><h3><span class="dn">${o.days===1 ? t("Today") : t("Day {n}",{n:i+1})}</span><span class="num">${egp(d.cost)}</span></h3>${
-      d.meals.map((m, j) => `<div class="meal${swappedKey === i + "-" + j ? " swapped" : ""}" style="--j:${j}"><span class="mi s-${m.slot}" aria-hidden="true">${SLOT_ICON[m.slot] || ""}</span><div class="mt"><span class="slot s-${m.slot}">${t(m.slot)}${m.cut ? ` <span class="cutpick">${t("cheaper pick")}</span>` : ""}</span><a href="recipes.html#${m.r.id}">${esc(m.r.name.replace(/ (with|&) bread$/,""))}${m.r.opt && m.r.opt.some(i => !(i in ingFor(m.r, p))) ? ` <span class="muted small">${t("(no {x})",{x:m.r.opt.map(i => i==="bread" ? t("bread") : ITEM[i].name.toLowerCase()).join(t(", "))})}</span>` : ""}</a></div><span class="num small muted mc">${egp(m.c)}</span><button class="swapb" type="button" data-d="${i}" data-j="${j}" aria-label="${esc(t("Swap {meal}", {meal: m.r.name}))}" title="${esc(t("Swap"))}">${SWAP_ICON}</button></div>`).join("")
+      d.meals.map((m, j) => `<div class="meal${swappedKey === i + "-" + j ? " swapped" : ""}" style="--j:${j}">${dishPic(m.r) || `<span class="mi s-${m.slot}" aria-hidden="true">${SLOT_ICON[m.slot] || ""}</span>`}<div class="mt"><span class="slot s-${m.slot}">${t(m.slot)}${m.cut ? ` <span class="cutpick">${t("cheaper pick")}</span>` : ""}</span><a href="recipes.html#${m.r.id}">${esc(m.r.name.replace(/ (with|&) bread$/,""))}${m.r.opt && m.r.opt.some(i => !(i in ingFor(m.r, p))) ? ` <span class="muted small">${t("(no {x})",{x:m.r.opt.map(i => i==="bread" ? t("bread") : ITEM[i].name.toLowerCase()).join(t(", "))})}</span>` : ""}</a></div><span class="num small muted mc">${egp(m.c)}</span><button class="swapb" type="button" data-d="${i}" data-j="${j}" aria-label="${esc(t("Swap {meal}", {meal: m.r.name}))}" title="${esc(t("Swap"))}">${SWAP_ICON}</button></div>`).join("")
     }</article>`).join("");
     const pct = budget > 0 ? Math.round(total / budget * 100) : 0;
+    const weekCard = o.days > 1 && o.days < 7 && o.days % 2 && lim >= 7 ? `<button class="day weekcard" type="button" data-fix="week"><span class="wk7" aria-hidden="true">${[1,2,3,4,5,6,7].map(n => `<i${n <= o.days ? ' class="on"' : ""}></i>`).join("")}</span><b>${t("Plan the whole week")}</b><small>${t("7 days of meals and one shopping list")}</small></button>` : "";
 
     const upsell = asked > lim ? `<div class="lockbar"><span class="plusbadge">Plus</span><p>${t("Showing {n} days. Plans for {m} days are part of Plus.",{n:lim,m:asked})}</p><button class="btn small" type="button" data-trial>${t("Try Plus free for 14 days")}</button></div>` : "";
     $("out").innerHTML = `
@@ -355,7 +387,7 @@ MZ.ready(() => {
           <div class="stat main"><span>${t("Shopping total")}</span><b class="num" data-to="${total}">${egp(total)}</b></div>
           <div class="rh-row">
             <div class="stat"><span>${t(o.days>1 ? "Your budget ({n} days)" : "Your budget ({n} day)",{n:o.days})}</span><b class="num" data-to="${budget}">${egp(budget)}</b></div>
-            <div class="stat"><span>${t("Left over")}</span><b class="num ${left<0?"up":"good"}" data-to="${left}">${egp(left)}</b></div>
+            <div class="stat"><span>${t(left < 0 ? "Over budget by" : "Left over")}</span><b class="num ${left<0?"up":"good"}" data-to="${Math.abs(left)}">${egp(Math.abs(left))}</b></div>
             <div class="stat"><span>${t("Per person per day")}</span><b class="num" data-to="${perPerson}">${egp(perPerson)}</b></div>
           </div>
         </div>
@@ -363,12 +395,15 @@ MZ.ready(() => {
       </section>
       ${msg}
       <div class="resbar"><h2 style="margin:0">${t("Your meal plan")}</h2><div class="resbtns"><button class="btn ghost small" type="button" id="shuffle">${t("Shuffle meals")}</button><button class="btn small" type="button" id="savePlan">${t("Save plan")}</button></div></div>
+      <div class="tweaks" role="group" aria-label="${esc(t("Change the whole plan"))}"><span>${t("Change the whole plan")}</span>${[["goal", o.goal === "save", "Make it cheaper"], ["time", +o.time === 30, "Quicker to cook"], ["diet", o.diet === "veg", "No meat"]].map(([k, on, x]) => `<button type="button" class="tw" data-tw="${k}" aria-pressed="${on}">${t(x)}</button>`).join("")}</div>
       ${prefLine}
-      <div class="days" id="days">${days}</div>${o.days > 1 ? `<div class="daydots" aria-hidden="true">${plan.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : ""}
+      <div class="days" id="dayCards">${days}${weekCard}</div>${o.days > 1 ? `<div class="daydots" aria-hidden="true">${plan.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>` : ""}
       <section class="shop" id="list" aria-labelledby="listT">
         <div class="listhead"><h2 id="listT" style="margin:0">${t("Shopping list")}</h2>
-          <div class="resbtns"><button class="btn ghost small" type="button" id="shopMode" aria-pressed="false">${t("Shopping mode")}</button><button class="btn ghost small" type="button" id="share">${t("Share")}${MZ.isPaid() ? "" : ' <span class="plusbadge sm">Plus</span>'}</button><button class="btn ghost small wa" type="button" id="wa">${t("WhatsApp")}${MZ.isPaid() ? "" : ' <span class="plusbadge sm">Plus</span>'}</button><button class="btn ghost small tbBtn" type="button" id="talabat">${t("Shop on Talabat")}</button><button class="btn ghost small" type="button" id="copy">${t("Copy")}</button><button class="btn ghost small" type="button" id="printList">${t("Print")}${MZ.isPaid() ? "" : ' <span class="plusbadge sm">Plus</span>'}</button></div></div>
-        <p class="muted small">${t("Amounts are rounded up to what you can buy. Prices were last checked on 17/12/2026; your shop may differ a little.")} ${t("Tick items as you shop. Your list stays on this phone.")}</p>
+          <div class="resbtns"><button class="btn ghost small" type="button" id="shopMode" aria-pressed="false">${t("Shopping mode")}</button><button class="btn ghost small" type="button" id="share">${t("Share")}${MZ.isPaid() ? "" : ' <span class="plusbadge sm">Plus</span>'}</button><button class="btn ghost small wa" type="button" id="wa">${t("WhatsApp")}${MZ.isPaid() ? "" : ' <span class="plusbadge sm">Plus</span>'}</button><button class="btn ghost small tbBtn" type="button" id="talabat"><img class="shoplogo" src="shop-talabat.webp" width="22" height="22" alt="">${t("Shop on Talabat")}</button><button class="btn ghost small" type="button" id="copy">${t("Copy")}</button><button class="btn ghost small" type="button" id="printList">${t("Print")}${MZ.isPaid() ? "" : ' <span class="plusbadge sm">Plus</span>'}</button></div></div>
+        <p class="muted small sl-say">${t("Tick items as you shop. Your list stays on this device.")}</p>
+        <details class="why"><summary>${t("How we count packs and prices")}</summary><p>${t("Packaged food is counted in full packs (pack prices from 4 December), and loose food is rounded up to what shops sell. Other prices were last checked on 17/12/2026; your shop may differ a little.")}</p></details>
+        ${inPacks >= 5 ? `<p class="packnote small">${t("About {x} of this total is food left in the packs for next time. Already have something at home? Tap “I have it”.", {x: `<b class="num">${egp(inPacks)}</b>`})}</p>` : ""}
         ${extras.recipes.length ? `<div class="sl-extra"><span>${t("Also on this list: ingredients for {x}.", {x: extras.recipes.map(r => { const x = recipes.find(y => y.id === r.id) || recipeById(r.id); return x ? esc(x.name.replace(/ (with|&) bread$/, "")) + " (" + t("{n} servings", {n: r.n}) + ")" : ""; }).filter(Boolean).join(t(", "))})}</span><button class="btn ghost small" type="button" id="clearExtras">${t("Take them off")}</button></div>` : ""}
         <div class="shopbar" id="shopbar" aria-live="polite"></div>
         <div class="sl" id="sl"></div>
@@ -381,15 +416,16 @@ MZ.ready(() => {
     /* ---------- the shopping list ---------- */
     const sl = $("sl");
     function paintList(){
-      const rows = rowsOf(), got = new Set(sh.got);
+      const rows = rowsOf(), got = new Set(sh.got), whereOf = x => x.id === "eggs" && x.buy < 30 ? t("By the egg, from the grocer") : buyLine(x.id, p.grade), same = {};
+      for (const x of rows) { const w = whereOf(x), c = x.it.cat; same[c] = !(c in same) || same[c] === w ? w : false; }
       let html = "", cat = "";
       for (const x of rows) {
-        if (x.it.cat !== cat) { if (cat) html += `</ul>`; cat = x.it.cat; html += `<h3 class="sl-cat">${esc(t(cat))}</h3><ul class="sl-ul">`; }
+        if (x.it.cat !== cat) { if (cat) html += `</ul>`; cat = x.it.cat; html += `<h3 class="sl-cat">${esc(t(cat))}${same[cat] ? ` <small data-notr>${esc(same[cat])}</small>` : ""}</h3><ul class="sl-ul">`; }
         const g = got.has(x.id);
         html += `<li class="sl-i${g ? " got" : ""}${x.have ? " have" : ""}" data-id="${x.id}">
-          <label class="sl-tick"><input type="checkbox" data-tick="${x.id}"${g ? " checked" : ""}${x.have ? " disabled" : ""}><span class="sl-box" aria-hidden="true"></span>
-            <span class="sl-n"><b>${esc(x.it.name)}</b><span class="ar" data-notr lang="ar">${esc(x.it.ar)}</span><span class="sl-buy" data-notr>${esc(buyLine(x.id, p.grade))}</span></span></label>
-          <div class="sl-q"><button type="button" class="sl-step" data-step="-1" data-id="${x.id}" aria-label="${esc(t("Less {x}", {x: x.it.name}))}"${x.have || x.buy <= stepOf(x.it) ? " disabled" : ""}>−</button><span class="num${x.edited ? " ed" : ""}">${esc(x.label)}</span><button type="button" class="sl-step" data-step="1" data-id="${x.id}" aria-label="${esc(t("More {x}", {x: x.it.name}))}"${x.have ? " disabled" : ""}>+</button></div>
+          <label class="sl-tick"><input type="checkbox" data-tick="${x.id}"${g ? " checked" : ""}${x.have ? " disabled" : ""}><span class="sl-box" aria-hidden="true"></span>${itemPic(x.id)}
+            <span class="sl-n"><b>${esc(x.it.name)}</b><span class="ar" data-notr lang="${LANG === "ar" ? "en" : "ar"}">${esc(x.it.ar)}</span>${same[cat] ? "" : `<span class="sl-buy" data-notr>${esc(whereOf(x))}</span>`}</span></label>
+          <div class="sl-q"><button type="button" class="sl-step" data-step="-1" data-id="${x.id}" aria-label="${esc(t("Less {x}", {x: x.it.name}))}"${x.have || x.buy <= stepOf(x) ? " disabled" : ""}>−</button><span class="num${x.edited ? " ed" : ""}">${esc(x.label)}</span><button type="button" class="sl-step" data-step="1" data-id="${x.id}" aria-label="${esc(t("More {x}", {x: x.it.name}))}"${x.have ? " disabled" : ""}>+</button></div>
           <span class="sl-c num">${x.have ? t("Have it") : egp(x.cost)}</span>
           <button type="button" class="sl-have" data-have="${x.id}" aria-pressed="${x.have}">${t(x.have ? "Need it" : "I have it")}</button></li>`;
       }
@@ -412,13 +448,14 @@ MZ.ready(() => {
       bar.innerHTML = `<div class="sb-top"><span><b class="num">${d}</b> ${t("of {n} bought", {n})}</span>${n && d === n ? `<b>${t("All bought. Enjoy!")}</b>` : `<span>${t("Still to buy")} <b class="num">${egp(toBuy)}</b></span>`}</div>
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-label="${esc(t("Bought"))}"><i style="width:${n ? d/n*100 : 0}%"></i></div>
         <div class="sb-bot"><span>${t("List total")} <b class="num">${egp(listTot)}</b></span><span class="${after < 0 ? "up" : "good"}">${t(after < 0 ? "Over budget by" : "Budget left after shopping")} <b class="num">${egp(Math.abs(after))}</b></span>${d || sh.have.length || Object.keys(sh.qty).length ? `<button class="btn ghost small" type="button" id="clearTicks">${t("Reset list")}</button>` : ""}</div>`;
+      document.dispatchEvent(new CustomEvent("mz-list", {detail: {key: tickKey, got: d > 0, a: Math.round((d ? listTot - toBuy : listTot) * 100) / 100}}));   // for "What you really spent"
       $("clearTicks")?.addEventListener("click", () => { sh = {key: tickKey, got: [], qty: {}, have: [], custom: sh.custom}; saveSh(); paintList(); });
     }
     sl.addEventListener("change", e => { const id = e.target.dataset.tick; if (!id) return; const g = new Set(sh.got); e.target.checked ? g.add(id) : g.delete(id); sh.got = [...g]; saveSh(); paintList(); });
     sl.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
-      if (b.dataset.step) { const x = base.find(y => y.it.id === b.dataset.id), st = stepOf(x.it), cur = sh.qty[x.it.id] ?? x.buy;
-        const v = +Math.max(st, Math.round((cur + st * +b.dataset.step) / st) * st).toFixed(2); if (v === x.buy) delete sh.qty[x.it.id]; else sh.qty[x.it.id] = v; }
+      if (b.dataset.step) { const x = base.find(y => y.it.id === b.dataset.id), st = stepOf(x), cur = sh.qty[x.it.id] ?? amountOf(x);
+        const v = +Math.max(st, Math.round((cur + st * +b.dataset.step) / st) * st).toFixed(2); if (v === amountOf(x)) delete sh.qty[x.it.id]; else sh.qty[x.it.id] = v; }
       else if (b.dataset.have) { const h = new Set(sh.have); h.has(b.dataset.have) ? h.delete(b.dataset.have) : h.add(b.dataset.have); sh.have = [...h]; sh.got = sh.got.filter(i => i !== b.dataset.have); }
       else if (b.dataset.del) { sh.custom = sh.custom.filter(c => c.id !== b.dataset.del); sh.got = sh.got.filter(i => i !== b.dataset.del); }
       else return;
@@ -580,7 +617,7 @@ MZ.ready(() => {
       const dlg = document.getElementById("tbDlg"), all = tbItems(), got = new Set(sh.got);
       const left = all.filter(x => !got.has(x.id)), cur = left.find(x => !tbSkip.includes(x.id));
       const done = all.length - left.length;
-      const head = `<div class="tb-top"><h2 id="tbT">${esc(t("Shop on Talabat"))}</h2><button type="button" class="tb-x" data-tb="close" aria-label="${esc(t("Close"))}">×</button></div>
+      const head = `<div class="tb-top"><h2 id="tbT"><img class="shoplogo" src="shop-talabat.webp" width="36" height="36" alt="">${esc(t("Shop on Talabat"))}</h2><button type="button" class="tb-x" data-tb="close" aria-label="${esc(t("Close"))}">×</button></div>
         <div class="tb-prog"><span>${esc(t("{d} of {n} added", {d: done, n: all.length}))}</span><div class="bar"><i style="width:${all.length ? done / all.length * 100 : 0}%"></i></div></div>`;
       if (!cur) {
         dlg.innerHTML = head + `<div class="tb-card tb-end"><b>${esc(left.length ? t("Only skipped items are left") : t("All added. Check out in Talabat!"))}</b>
@@ -610,6 +647,7 @@ MZ.ready(() => {
     $("out").querySelectorAll("[data-fix]").forEach(b => b.addEventListener("click", () => {
       const f = b.dataset.fix;
       if (f === "unswap") { const n = {...lastO, swaps: undefined}; store("plan", n); render(n, true); }
+      else if (f === "week") { $("days").value = "7"; $("days").dispatchEvent(new Event("change", {bubbles: true})); newPlan({...read(), seed: lastO.seed}).then(() => $("out").scrollIntoView({behavior: Motion.calm ? "auto" : "smooth", block: "start"})); }
       else if (f === "budget") { $("budget").value = b.dataset.v; App.sync && App.sync(); newPlan({...read(), seed: lastO.seed}); }
       else if (f === "days") { const opts = [...$("days").options].map(x => +x.value).filter(n => n < o.days); $("days").value = String(opts.length ? Math.max(...opts) : 1); App.sync && App.sync(); newPlan({...read(), seed: lastO.seed}); }
     }));
@@ -619,19 +657,27 @@ MZ.ready(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => { fg.style.strokeDashoffset = 1 - Math.min(pct, 100) / 100; }));
     if (!quiet && left >= 0 && !Motion.calm) setTimeout(() => { const b = hero.querySelector(".rh-ring").getBoundingClientRect(); if (b.top < innerHeight && b.bottom > 0) Motion.burst(b.left + b.width / 2, b.top + b.height / 2); }, 650);
     $("out").classList.toggle("quiet", quiet);
+    $("out").querySelectorAll(".meal .mt a").forEach(a => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+      if (RecipeView.open(a.hash.slice(1), {n: eq, fam: true, add: false, hash: false})) { e.preventDefault(); e.stopPropagation(); } }));
     $("out").querySelectorAll(".swapb").forEach(b => b.addEventListener("click", () => openSwap(o, plan, +b.dataset.d, +b.dataset.j, eq, p)));
-    const dots = $("out").querySelectorAll(".daydots i");
+    const dots = $("out").querySelectorAll(".daydots i");   // which day is on screen while you swipe
     if (dots.length) {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .6) { const k = [...e.target.parentNode.children].indexOf(e.target); dots.forEach((d, x) => d.classList.toggle("on", x === k)); } }), {root: $("days"), threshold: [.6]});
-      $("days").querySelectorAll(".day").forEach(d => io.observe(d));
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .6) { const k = [...e.target.parentNode.children].indexOf(e.target); dots.forEach((d, x) => d.classList.toggle("on", x === k)); } }), {root: $("dayCards"), threshold: [.6]});
+      $("dayCards").querySelectorAll(".day:not(.weekcard)").forEach(d => io.observe(d));
     }
-    if (swappedKey) { const el = $("out").querySelector(".meal.swapped"); swappedKey = null; if (el) { const dd = el.closest(".day"); if (dd && $("days").scrollWidth > $("days").clientWidth) $("days").scrollTo({left: dd.offsetLeft - 16, behavior: "auto"}); } }
+    if (swappedKey) { const el = $("out").querySelector(".meal.swapped"); swappedKey = null; if (el) { const dd = el.closest(".day"); if (dd && $("dayCards").scrollWidth > $("dayCards").clientWidth) $("dayCards").scrollTo({left: dd.offsetLeft - 16, behavior: "auto"}); } }
     $("out").querySelectorAll(".stat b[data-to]").forEach((el, i) => { el.dataset.v = lastStats[i] ?? 0; countTo(el, +el.dataset.to, egp); });
-    lastStats = [total, budget, left, perPerson];
+    lastStats = [total, budget, Math.abs(left), perPerson];
     $("shuffle").addEventListener("click", () => {
       $("out").classList.add("swapping");
       setTimeout(() => { $("out").classList.remove("swapping"); newPlan({...lastO, swaps: undefined, seed: Math.floor(Math.random()*1e9)}); }, Motion.calm ? 0 : 130);
     });
+    // one tap changes the matching choice in the form too, and tapping again puts it back
+    $("out").querySelectorAll("[data-tw]").forEach(b => b.addEventListener("click", () => {
+      const k = b.dataset.tw, on = b.getAttribute("aria-pressed") !== "true", next = {...lastO, swaps: undefined};
+      next[k] = {goal: ["best", "save"], time: [999, 30], diet: ["all", "veg"]}[k][+on];
+      fill(next); newPlan(next).then(() => $("out").querySelector(`[data-tw="${k}"]`)?.focus({preventScroll: true}));
+    }));
     $("savePlan").addEventListener("click", async e => {
       if (!MZ.state.user) return Account.open(t("Sign in or create a free account to save this plan."), "up");
       const b = e.currentTarget; b.classList.add("busy");
@@ -649,7 +695,7 @@ MZ.ready(() => {
   async function newPlan(o){
     let r = {ok: true};
     try { r = await MZ.usePlan(planKey(o)); } catch (e) {}
-    if (r.ok){ store("plan", o); render(o); try { sessionStorage.setItem("mz-planned", "1"); } catch (e) {} return true; }
+    if (r.ok){ store("plan", o); render(o); Spend.paint?.(); try { sessionStorage.setItem("mz-planned", "1"); } catch (e) {} return true; }
     const week = store("plan"), same = week && planKey(week) === r.key;
     const d = new Date(r.next).toLocaleDateString(LANG === "ar" ? "ar-EG" : LANG === "fr" ? "fr-FR" : "en-GB", {weekday:"long", day:"numeric", month:"long"});
     $("out").innerHTML = `<div class="weeklock">
@@ -669,51 +715,39 @@ MZ.ready(() => {
   function fill(o){
     if (!o) return;
     for (const k of ["budget","per","adults","kids","days","diet","time"]) if (o[k] !== undefined && $(k)) $(k).value = o[k];
-    if (window.App && App.sync) App.sync();
+    if (typeof App !== "undefined" && App.sync) App.sync();
     const g = document.querySelector(`input[name=goal][value="${o.goal}"]`); if (g) g.checked = true;
+    $("moreOpt").dispatchEvent(new Event("change"));
   }
 
   $("out").addEventListener("click", e => { if (e.target.id !== "tryEx") return;
     fill({budget:1000, per:"day", adults:2, kids:3, days:MZ.isPaid() ? 7 : 3}); $("f").requestSubmit(); });
   $("out").addEventListener("click", e => { if (e.target.closest("[data-trial]")) Account.trial("plus"); });
-  /* ---------- making a plan: a little pot cooks it (under 2 seconds; skipped with reduced motion) ---------- */
-  function cookShow(){
-    if (Motion.calm) return () => {};
-    const el = document.createElement("div"); el.className = "cook"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
-    const lines = [t("Picking dishes your family will like…"), t("Checking this month's prices…"), t("Writing your shopping list…")];
-    el.innerHTML = `<div class="cook-card">
-      <svg class="cook-pot" viewBox="0 0 200 180" aria-hidden="true">
-        <g class="steam"><path d="M78 52c-8-10 8-16 0-28"/><path d="M100 46c-8-10 8-16 0-28"/><path d="M122 52c-8-10 8-16 0-28"/></g>
-        <g class="drops"><circle class="d1" cx="84" cy="0" r="8" fill="#e8402a"/><path class="d2" d="M110 -6l8 18-16 0z" fill="#f08a24"/><ellipse class="d3" cx="96" cy="0" rx="9" ry="5" fill="#3f9b5a"/><circle class="d4" cx="120" cy="0" r="6" fill="#f2d16b"/></g>
-        <g class="lid"><ellipse cx="100" cy="74" rx="62" ry="9" fill="#b3301a"/><rect x="92" y="60" width="16" height="9" rx="4" fill="#14231b"/></g>
-        <path d="M44 80h112l-8 58a12 12 0 0 1-12 10H64a12 12 0 0 1-12-10z" fill="#d93d22"/>
-        <path d="M52 92h96" stroke="#f6d27a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-        <rect x="26" y="86" width="22" height="9" rx="4.5" fill="#14231b"/><rect x="152" y="86" width="22" height="9" rx="4.5" fill="#14231b"/>
-        <g class="flame"><path d="M80 170c-7-8-2-16 4-20 0 6 6 8 6 14 0 4-4 7-10 6z" fill="#f08a24"/><path d="M100 172c-9-10-3-20 5-25 0 8 8 10 8 17 0 6-6 9-13 8z" fill="#e8402a"/><path d="M120 170c-7-8-2-16 4-20 0 6 6 8 6 14 0 4-4 7-10 6z" fill="#f08a24"/></g>
-      </svg>
-      <p class="cook-line">${esc(lines[0])}</p></div>`;
-    document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("on"));
-    let i = 0; const tick = setInterval(() => { i = (i + 1) % lines.length; const p = el.querySelector(".cook-line"); if (p) { p.classList.remove("swap"); void p.offsetWidth; p.classList.add("swap"); p.textContent = lines[i]; } }, 620);
-    return () => { clearInterval(tick); el.classList.remove("on"); el.classList.add("off"); setTimeout(() => el.remove(), 320); };
+  // the real ingredients and main dishes of the plan that is being made (same seed, so the same plan), for the cooking animation in cook.js
+  function peek(o){
+    try {
+      const p = {...getPrefs(), grade: o.goal === "save" ? "save" : "best"}, m = PlanCore.make({...o, days: Math.min(o.days, MZ.limits().days), extra: (store("extras") || {}).items || {}}, p, MZ.recipes(), o.seed || 1).days[0].meals;
+      return [[...new Set(m.flatMap(x => Object.keys(x.r.ing)))].filter(id => !ITEM[id].world && !["oil", "sugar", "tea", "flour", "semolina"].includes(id)), ["lunch", "breakfast", "dinner"].map(k => m.find(x => x.slot === k)).filter(x => x && !x.r.world).map(x => x.r.id)];
+    } catch (e) { return [[], []]; }
   }
-  worldToggle($("worldBox"), () => { if (lastO && $("out").querySelector(".reshero")) newPlan({...lastO, swaps: undefined}); });
+  worldToggle($("worldBox"), () => { moreSum(); if (lastO && $("out").querySelector(".reshero")) newPlan({...lastO, swaps: undefined}); });
   $("f").addEventListener("submit", e => {
     e.preventDefault();
+    const go = $("f").querySelector("[type=submit]"); if (go.classList.contains("busy")) return;   // already making one (a double tap)
     const o = read();
     if (!(o.budget >= 10)) return $("err").textContent = t("Please enter a budget of at least 10 EGP.");
     if (o.adults < 0 || o.kids < 0 || o.adults + o.kids < 1) return $("err").textContent = t("Add at least one person.");
     $("err").textContent = "";
     o.seed = Math.floor(Math.random()*1e9);   // a fresh mix of dishes every time
-    const go = $("f").querySelector("[type=submit]"), label = go.textContent;
+    const label = go.textContent;
     go.classList.add("busy", "cooking"); go.textContent = t("Cooking your plan…");
     // the page glides down to where the plan will appear first, so you see it pop up
     const out = $("out"), top = out.getBoundingClientRect().top + scrollY - (innerWidth <= 980 ? 70 : 90);
     out.classList.add("cooking-out");
     const travel = Math.abs(top - scrollY);
     if (travel > 40) scrollTo({top, behavior: Motion.calm ? "auto" : "smooth"});
-    const wait = Motion.calm ? 0 : 1800;   // long enough for the pot to cook, short enough not to keep anyone waiting
-    const done = cookShow();
-    new Promise(r => setTimeout(r, wait)).then(() => { out.classList.remove("cooking-out"); return newPlan(o); }).then(() => {
+    const {over, done} = Cook.play(...peek(o));
+    over.then(() => { out.classList.remove("cooking-out"); return newPlan(o); }).then(() => {
       done(); go.classList.remove("busy", "cooking"); go.textContent = label; }, () => { done(); go.classList.remove("busy", "cooking"); go.textContent = label; });
   });
 
@@ -729,12 +763,16 @@ MZ.ready(() => {
     if (p.hate.length) bits.push(t("{n} avoided",{n:p.hate.length}));
     return (bits.join(" · ") || t("No allergies or dislikes")) + " · " + t("{n} dishes fit",{n});
   };
+  const moreSum = () => { const g = document.querySelector("input[name=goal]:checked"), tm = $("time");
+    $("moreSum").textContent = [t(g.value === "save" ? "Save the most" : "Best food"), tm.selectedOptions[0].textContent, MZ.worldOn() ? t("World dishes on") : ""].filter(Boolean).join(" · "); };
+  $("moreOpt").addEventListener("change", moreSum); moreSum();
+  if (matchMedia("(min-width:901px) and (min-height:900px)").matches) $("moreOpt").open = true;   // tall screens have room for everything
   const showSum = () => { const p = getPrefs(); $("tasteSum").textContent = summary(p); $("openSurvey").textContent = p.done ? t("Edit") : t("Take survey"); };
   function buildSurvey(){
     const p = getPrefs();
     $("svAllergy").innerHTML = ALLERGENS.map(a => `<label class="choice"><input type="checkbox" value="${a.id}"${p.allergies.includes(a.id)?" checked":""}> <span>${esc(a.name)} <span class="muted small" data-notr>${a.ar}</span></span></label>`).join("");
     $("svTaste").innerHTML = TASTES.map(ta => { const v = p.love.includes(ta.id) ? "love" : p.hate.includes(ta.id) ? "hate" : "ok";
-      return `<div class="trow"><span class="nm">${esc(ta.name)}<span data-notr>${ta.ar}</span></span><span class="seg" role="radiogroup" aria-label="${esc(ta.name)}">
+      return `<div class="trow"><span class="nm">${esc(ta.name)}<span data-notr>${ta.ar}</span></span><span class="tseg" role="radiogroup" aria-label="${esc(ta.name)}">
         <label class="lv"><input type="radio" name="t-${ta.id}" value="love"${v==="love"?" checked":""}>Love</label>
         <label class="ok"><input type="radio" name="t-${ta.id}" value="ok"${v==="ok"?" checked":""}>OK</label>
         <label class="ht"><input type="radio" name="t-${ta.id}" value="hate"${v==="hate"?" checked":""}>Hate</label></span></div>`; }).join("");
@@ -820,6 +858,7 @@ MZ.ready(() => {
   $("savedList").addEventListener("click", e => { if (e.target.closest("[data-signin]")) Account.open(); });
   loadSaved();
   MZ.onUser(() => { loadSaved(); showSum(); if (lastO) render(lastO); });
+  document.addEventListener("mz-online", e => { if (e.detail.prices && lastO && $("out").querySelector(".reshero") && !document.querySelector("dialog[open]")) render(lastO, true); });   // the online prices came in after the page was drawn
   /* tab bar: "List" jumps to the shopping list, "+" to a fresh form */
   const goHash = (first) => {
     const h = location.hash;

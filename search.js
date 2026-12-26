@@ -37,10 +37,6 @@ const QuickSearch = (() => {
     spark: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>'
   };
   const svg = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-  // fold case, Arabic letter forms and accents, so "molokheya", "ملوخيه" and "Molokhia" all match
-  const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ًͯ-ْـ]/g, "")
-    .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
-
   let all = null;
   function index(){
     if (all) return all;
@@ -49,9 +45,9 @@ const QuickSearch = (() => {
       ["about.html", "About"], ["contact.html", "Contact"]
     ].map(([href, n]) => ({g: "Pages", icon: "page", title: t(n), href, keys: n + " " + t(n)}));
     const recipes = (typeof RECIPES !== "undefined" ? RECIPES.concat(typeof MZ !== "undefined" && MZ.worldOn && MZ.worldOn() ? WORLD : []) : []).map(r => ({g: "Recipes", icon: "bowl", title: r.name, ar: LANG !== "ar" ? r.ar : "", sub: r.time ? r.time + " " + t("min") : "",
-      href: "recipes.html#" + r.id, keys: [r.name, r.ar, r.id, r.type].join(" ")}));
+      href: "recipes.html#" + r.id, keys: [r.name, r.ar, r.id, r.type, ALSO[r.id]].join(" ")}));
     const prices = (typeof ITEMS !== "undefined" ? ITEMS : []).map(i => ({g: "Prices", icon: "tag", title: i.name, ar: LANG !== "ar" ? i.ar : "", sub: t(i.cat),
-      right: egp(i.price) + " / " + t(i.unit), href: "prices.html#item=" + i.id, keys: [i.name, i.ar, i.id, i.cat, t(i.cat)].join(" ")}));
+      right: egp(i.price) + " / " + t(i.unit), href: "prices.html#item=" + i.id, keys: [i.name, i.ar, i.id, i.cat, t(i.cat), ALSO[i.id]].join(" ")}));
     const dark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
     const lang = l => () => { if (window.MZLang) MZLang.set(l); else try { localStorage.setItem("mezanety-lang", l); } catch (e) {} const u = new URL(location.href); u.searchParams.set("mzl", l); if (document.documentElement.dataset.theme) u.searchParams.set("mzt", document.documentElement.dataset.theme); (typeof Splash !== "undefined" ? Splash.cover() : Promise.resolve()).then(() => location.replace(u.href)); };
     const actions = [
@@ -62,17 +58,16 @@ const QuickSearch = (() => {
         .map(([l, n]) => ({g: "Actions", icon: "globe", title: t(n), sub: t("Change language"), run: lang(l), keys: "language lang " + n + " " + t(n) + " لغة langue"}))
     ];
     all = [...actions, ...pages, ...recipes, ...prices];
-    all.forEach(x => x.k = norm(x.keys + " " + (typeof x.title === "function" ? "" : x.title)));
+    all.forEach(x => x.k = searchKey(x.keys, typeof x.title === "function" ? "" : x.title));
     return all;
   }
 
   function find(q){
-    const items = index(), n = norm(q).trim();
+    const items = index(), n = fold(q).trim();
     if (!n) return [...items.filter(x => x.g === "Actions"), ...items.filter(x => x.g === "Pages"), ...items.filter(x => x.g === "Recipes").slice(0, 4)];
-    const words = n.split(/\s+/);
     const hits = items.map(x => {
-      if (!words.every(w => x.k.includes(w))) return null;
-      const title = norm(typeof x.title === "function" ? x.title() : x.title);
+      if (!searchHit(x.k, q)) return null;
+      const title = fold(typeof x.title === "function" ? x.title() : x.title);
       const score = (title.startsWith(n) ? 0 : title.includes(n) ? 1 : 2) + {Actions: 0, Pages: .1, Recipes: .2, Prices: .3}[x.g];
       return [score, x];
     }).filter(Boolean).sort((a, b) => a[0] - b[0]).slice(0, 14).map(a => a[1]);

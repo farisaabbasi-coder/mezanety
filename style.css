@@ -3,6 +3,24 @@
    PICTURE: a live receipt of a real day's meals with this month's prices
    COLOUR & TYPE: cream paper, dark brown ink, terracotta lead, saffron and olive support; Cairo + IBM Plex Sans Arabic, Reem Kufi for big Arabic words
    LAYOUT: sticky cream nav, arched page headers, paper cards, a dark price board, stacks on phones */
+/* The fonts come from this site (fonts folder), so nothing waits for another server and they work offline.
+   Same names, weights and letters as Google Fonts, so app.js can fall back to Google's copy if the folder is missing. */
+@font-face{font-family:"Cairo";font-weight:600;font-display:swap;src:url(fonts/cairo-arabic.woff2?v=1) format("woff2");unicode-range:U+600-6FF,U+750-77F,U+870-8FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Cairo";font-weight:700;font-display:swap;src:url(fonts/cairo-arabic.woff2?v=1) format("woff2");unicode-range:U+600-6FF,U+750-77F,U+870-8FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Cairo";font-weight:800;font-display:swap;src:url(fonts/cairo-arabic.woff2?v=1) format("woff2");unicode-range:U+600-6FF,U+750-77F,U+870-8FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/plex-arabic-400.woff2?v=1) format("woff2");unicode-range:U+600-6FF,U+750-77F,U+870-8FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;font-display:swap;src:url(fonts/plex-arabic-500.woff2?v=1) format("woff2");unicode-range:U+600-6FF,U+750-77F,U+870-8FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(fonts/plex-arabic-600.woff2?v=1) format("woff2");unicode-range:U+600-6FF,U+750-77F,U+870-8FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(fonts/plex-arabic-700.woff2?v=1) format("woff2");unicode-range:U+600-6FF,U+750-77F,U+870-8FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Reem Kufi";font-weight:600;font-display:swap;src:url(fonts/reem-arabic.woff2?v=1) format("woff2");unicode-range:U+600-6FF,U+750-77F,U+870-8FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Cairo";font-weight:600;font-display:swap;src:url(fonts/cairo-latin.woff2?v=1) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cairo";font-weight:700;font-display:swap;src:url(fonts/cairo-latin.woff2?v=1) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cairo";font-weight:800;font-display:swap;src:url(fonts/cairo-latin.woff2?v=1) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/plex-latin-400.woff2?v=1) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;font-display:swap;src:url(fonts/plex-latin-500.woff2?v=1) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(fonts/plex-latin-600.woff2?v=1) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(fonts/plex-latin-700.woff2?v=1) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Reem Kufi";font-weight:600;font-display:swap;src:url(fonts/reem-latin.woff2?v=1) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;
   --bg:#f7f6f2;--surface:#efede6;--card:#ffffff;--line:#e3e0d7;
   --ink:#14231b;--muted:#4b5850;
@@ -19,7 +37,7 @@ h1{font-size:clamp(36px,5.2vw,60px)}h2{font-size:clamp(27px,3.2vw,38px)}h3{font-
 .ar-display{font-family:"Reem Kufi",Cairo,sans-serif;font-weight:600}
 p{margin:0 0 1em}
 a{color:var(--red)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:calc(1120px + 2*max(4vw,16px));margin:0 auto;padding:0 max(4vw,16px)}
 .band{padding-block:clamp(40px,6vw,88px)}
 .muted{color:var(--muted)}.small{font-size:14px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -561,7 +579,7 @@ tr.flash td{animation:flash 1.4s var(--ease-out)}
   .page-head h1{margin-bottom:6px}
 
   /* filter buttons: one row you swipe sideways */
-  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 4px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 4px;scroll-padding-inline:16px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
   .chips::-webkit-scrollbar{display:none}
   .chips button{flex:none;min-height:38px;padding:0 14px;font-size:13.5px;scroll-snap-align:start}
 
@@ -592,8 +610,6 @@ tr.flash td{animation:flash 1.4s var(--ease-out)}
   .foot{padding-block:32px 20px;gap:22px}
 }
 .aiFab{transition:transform .35s var(--spring-soft),opacity .2s var(--ease-out),box-shadow var(--d-s)}
-.aiFab.tuck{transform:translateY(90px);opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.aiFab.tuck{transform:none;opacity:0}}
 
 /* =====================================================================
    LOADING SCREEN: logo + loading ring, then zoom through the م
@@ -697,7 +713,6 @@ html.splashing body *:not(.splash,.splash *),html.splash-hold body *:not(.splash
   .tabbar.dragging .tb-bubble{border-radius:26px;box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -2px 6px -2px var(--glass-lo),0 10px 26px -8px rgba(20,35,27,.45)}
   /* the AI button and messages sit above the tab bar */
   .aiFab{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
-  .aiFab.tuck{transform:translateY(12px) scale(.8)}
   .aiPanel{bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;z-index:61}
   .toasts{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
   footer{margin-bottom:0}
@@ -1029,9 +1044,8 @@ body:has(.links.open) .aiFab,body:has(.langMenu.show) .aiFab,body:has(dialog[ope
   #out .reshero .ring .fg{transition:none}
 }
 
-/* ---------- open access (api.js OPEN_ACCESS): no subscription anywhere for now ---------- */
-html.open-access a[href^="subscribe.html"]:not(.logo),html.open-access .plusbadge,html.open-access [data-trial],html.open-access .lockbar,html.open-access .acctBtn .pb{display:none!important}
-html.open-access .foot li:has(> a[href^="subscribe.html"]){display:none}
+/* ---------- open access (api.js OPEN_ACCESS): everything is free; the Subscribe page stays for the waiting list ---------- */
+html.open-access .plusbadge,html.open-access [data-trial],html.open-access .lockbar,html.open-access .acctBtn .pb{display:none!important}
 /* while the plan cooks, the old results (or the intro) step back */
 #out.cooking-out>*{opacity:.25;transform:scale(.98);filter:none;transition:opacity .25s var(--ease-out),transform .25s var(--ease-out)}
 
@@ -1232,7 +1246,7 @@ html .cside .card::after{content:"";position:absolute;inset-inline-start:30px;to
   -webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 html .cside .card:nth-child(1){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8M21 13V7h-6'/%3E%3C/svg%3E")}
 html .cside .card:nth-child(2){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H8l-4 4z'/%3E%3C/svg%3E")}
-html .cside .card:nth-child(2)::before{background:linear-gradient(150deg,#6aa55f,var(--green));box-shadow:0 8px 16px -8px #2b4a27}
+html .cside .card:nth-child(2)::before{background:var(--greenbg)}html .cside .card:nth-child(2)::after{background:var(--green)}
 @media(max-width:600px){html .cside .card{padding-inline-start:64px}html .cside .card::before{inset-inline-start:14px;top:16px;width:36px;height:36px}html .cside .card::after{inset-inline-start:22px;top:24px}}
 html .faq{display:grid;gap:10px;max-width:none}
 html .faq details{border:1px solid var(--line-soft);border-radius:18px;background:var(--card);box-shadow:var(--sh-1);padding:2px 20px;transition:box-shadow .25s,border-color .25s}
@@ -1475,7 +1489,8 @@ html .as-filter input[type=search],html .as-filter input{border:0!important;back
 /* =====================================================================
    FINAL: quick search, page transitions, small fixes
    ===================================================================== */
-html .presets button{min-height:36px;padding:0 14px}
+html .presets{display:grid;grid-template-columns:repeat(3,minmax(max-content,1fr));gap:6px}
+html .presets button{min-height:36px;padding:0 6px;font-size:13px;text-align:center}
 /* the search button in the top bar */
 .qsBtn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 10px 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;
   transition:border-color .15s,color .15s,transform .2s var(--spring-soft)}
@@ -1643,7 +1658,7 @@ body.shopping .sl-i{min-height:70px}
 body.shopping .sl-n b{font-size:18.5px}
 body.shopping .sl-box{width:30px;height:30px}
 body.shopping .sl-q .num{font-size:16.5px}
-body.shopping #days,body.shopping .daydots,body.shopping .reshero,body.shopping .resbar,body.shopping .prefline,body.shopping .portions,body.shopping .okay,body.shopping .info,body.shopping .page-head,body.shopping #f,body.shopping #saved,body.shopping .lockbar{display:none}
+body.shopping #dayCards,body.shopping .daydots,body.shopping .reshero,body.shopping .resbar,body.shopping .prefline,body.shopping .portions,body.shopping .okay,body.shopping .info,body.shopping .page-head,body.shopping #f,body.shopping #saved,body.shopping .lockbar{display:none}
 body.shopping .planner{display:block}
 #shopMode[aria-pressed=true]{background:var(--board);color:#fff;border-color:var(--board)}
 @media print{
@@ -1718,7 +1733,7 @@ html .btn.del{background:#b02d14}
 :root[data-theme=dark] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.06;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 :root[data-theme=dark] body::after{content:"";position:fixed;width:900px;height:900px;left:-320px;top:-380px;border-radius:50%;background:#d93d22;filter:blur(140px);opacity:.16;pointer-events:none;z-index:0}
-:root[data-theme=dark] main,:root[data-theme=dark] header,:root[data-theme=dark] footer,:root[data-theme=dark] nav.top,:root[data-theme=dark] .page-head{position:relative;z-index:1}
+:root[data-theme=dark] main,:root[data-theme=dark] header,:root[data-theme=dark] footer,:root[data-theme=dark] .page-head{position:relative;z-index:1}
 :root[data-theme=dark] nav.top{z-index:20}
 /* type: same fonts as light mode; italic words in coral */
 :root[data-theme=dark] h1 em,:root[data-theme=dark] .hero h1 em{color:var(--red);font-style:italic;font-weight:600}
@@ -1754,7 +1769,7 @@ html .btn.del{background:#b02d14}
 :root:not([data-theme=light]) body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.06;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 :root:not([data-theme=light]) body::after{content:"";position:fixed;width:900px;height:900px;left:-320px;top:-380px;border-radius:50%;background:#d93d22;filter:blur(140px);opacity:.16;pointer-events:none;z-index:0}
-:root:not([data-theme=light]) main,:root:not([data-theme=light]) header,:root:not([data-theme=light]) footer,:root:not([data-theme=light]) nav.top,:root:not([data-theme=light]) .page-head{position:relative;z-index:1}
+:root:not([data-theme=light]) main,:root:not([data-theme=light]) header,:root:not([data-theme=light]) footer,:root:not([data-theme=light]) .page-head{position:relative;z-index:1}
 :root:not([data-theme=light]) nav.top{z-index:20}
 /* type: same fonts as light mode; italic words in coral */
 :root:not([data-theme=light]) h1 em,:root:not([data-theme=light]) .hero h1 em{color:var(--red);font-style:italic;font-weight:600}
@@ -2000,26 +2015,6 @@ html{overflow-x:hidden}
 .splash{overflow:hidden}
 
 /* Making a plan: the cooking pot */
-.cook{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 72%,transparent);opacity:0;transition:opacity .25s var(--ease-out)}
-.cook.on{opacity:1}.cook.off{opacity:0;transition-duration:.3s}
-.cook-card{display:grid;justify-items:center;gap:6px;padding:22px 26px 18px;border-radius:26px;background:var(--card);box-shadow:var(--sh-box-up,0 20px 40px -14px rgba(0,0,0,.35));transform:scale(.94);transition:transform .45s var(--spring-soft)}
-.cook.on .cook-card{transform:none}
-.cook-pot{width:170px;height:153px;overflow:visible}
-.cook-line{margin:0;font:600 15.5px/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);text-align:center;min-height:1.4em;max-width:250px}
-.cook-line.swap{animation:cookLine .35s var(--ease-out)}
-@keyframes cookLine{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.cook .lid{transform-box:fill-box;transform-origin:50% 100%;animation:cookLid .5s ease-in-out infinite alternate}
-@keyframes cookLid{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(3deg)}}
-.cook .steam path{fill:none;stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:5;stroke-linecap:round;opacity:0;animation:cookSteam 1.3s ease-out infinite}
-.cook .steam path:nth-child(2){animation-delay:.35s}.cook .steam path:nth-child(3){animation-delay:.7s}
-@keyframes cookSteam{0%{opacity:0;transform:translateY(12px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-14px)}}
-.cook .drops>*{opacity:0;animation:cookDrop 1.2s cubic-bezier(.5,0,.75,.4) infinite}
-.cook .d2{animation-delay:.3s!important}.cook .d3{animation-delay:.6s!important}.cook .d4{animation-delay:.9s!important}
-@keyframes cookDrop{0%{opacity:0;transform:translateY(-10px) rotate(0)}15%{opacity:1}70%{opacity:1;transform:translateY(70px) rotate(160deg)}80%,100%{opacity:0;transform:translateY(78px) rotate(200deg)}}
-.cook .flame path{transform-box:fill-box;transform-origin:50% 100%;animation:cookFlame .32s ease-in-out infinite alternate}
-.cook .flame path:nth-child(2){animation-delay:.12s}.cook .flame path:nth-child(3){animation-delay:.22s}
-@keyframes cookFlame{from{transform:scale(1,1)}to{transform:scale(.88,1.14)}}
-@media (prefers-reduced-motion:reduce){.cook{display:none}}
 
 /* Later pages of a visit open crisply: no staggered title entrance, a quicker cross-fade (the menu pill still glides) */
 html.seen .page-head .wrap>div>*,html.seen .hero>div:first-child>*,html.seen .page-head .wrap>div,html.seen .hero>div:first-child{animation:none}
@@ -2091,7 +2086,7 @@ nav.top .logo img{flex:0 0 auto;aspect-ratio:1/1;object-fit:contain;height:auto}
   nav.top .links>a.sub{margin-inline-start:6px}
 }
 @media(min-width:981px){
-  nav.top .wrap{max-width:min(1480px,calc(100% - 48px));gap:10px}
+  nav.top .wrap{gap:10px}
   nav.top .links>a{flex:0 0 auto}
   nav.top .qsBtn{width:42px;padding:0;justify-content:center;flex:0 0 auto}
   nav.top .qsBtn>:not(svg){display:none}
@@ -2102,7 +2097,7 @@ nav.top .logo img{flex:0 0 auto;aspect-ratio:1/1;object-fit:contain;height:auto}
   nav.top .acctBtn .nm{display:none}
 }
 @media(min-width:981px) and (max-width:1120px){
-  nav.top .wrap{gap:6px;max-width:calc(100% - 24px)}
+  nav.top .wrap{gap:6px}
   nav.top .links{gap:0}
   nav.top .links>a{padding-inline:7px;font-size:14px}
   nav.top .acctBtn .pb{display:none}

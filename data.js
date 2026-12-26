@@ -94,7 +94,10 @@ const ITEMS = [
   {id:"nuts",     name:"Mixed nuts",        ar:"مكسرات",       cat:"Pantry",           unit:"kg", price:400,   src:"e", d:"Nov 2026"}
 ];
 const ITEM = Object.fromEntries(ITEMS.map(i => [i.id, i]));
-// a recipe by id, Egyptian or (on pages that load world.js) from around the world
+// the dishes from around the world (world.js, a big file) are only needed when they are turned on, for a link to one of them,
+// or when the shopping list has an ingredient that only they use
+const worldNeeded = () => store("world") === true || /^#w-/.test(location.hash) || Object.keys((store("extras") || {}).items || {}).some(id => !ITEM[id]);
+// a recipe by id, Egyptian or (when world.js is loaded) from around the world
 function recipeById(id){ return RECIPES.find(r => r.id === id) || (typeof WORLD !== "undefined" ? WORLD.find(r => r.id === id) : undefined); }
 
 /* Recipes: "ing" is the amount PER ADULT SERVING — grams for kg items, ml for L items, pieces for pc items.
@@ -287,8 +290,8 @@ const RECIPES = [
 /* Shop prices seen on the shops' own websites (search listings), 30 November 2026.
    Prices change often and differ by branch, area and offer, so each is [lowest seen, highest seen]. */
 const STORES = [
-  {id:"talabat",   name:"Talabat Mart", url:"https://www.talabat.com/egypt/talabat-mart"},
-  {id:"carrefour", name:"Carrefour",    url:"https://www.carrefouregypt.com/mafegy/en/"},
+  {id:"talabat",   name:"Talabat Mart", logo:"shop-talabat.webp", url:"https://www.talabat.com/egypt/talabat-mart"},
+  {id:"carrefour", name:"Carrefour", logo:"shop-carrefour.webp",    url:"https://www.carrefouregypt.com/mafegy/en/"},
   {id:"portal",    name:"Market average", url:""}
 ];
 const STORE_PRICES = [
@@ -352,12 +355,25 @@ const BUY = {
 const WHERE = {market:"Loose, from the market or greengrocer", poultry:"From the poultry shop", butcher:"From the butcher",
   fish:"From the fish market", bakery:"Baladi bread from the bakery, 2 EGP a loaf", nuts:"Loose, from the nut shop (mahmasa)"};
 const WHERE_OF = {chicken:"poultry", chickbreast:"poultry", beef:"butcher", liver:"butcher", tilapia:"fish", sardines:"fish", bread:"bakery", nuts:"nuts"};
+/* How packaged food is sold: {size in kg or L, price of one pack, label}. The price is the middle of the brand's
+   range above, so update the ranges in BUY when prices change. null = loose food, or sold by the piece. */
+const PACKS = {};
+function packOf(id, grade){
+  const key = id + "|" + (grade || ""); if (key in PACKS) return PACKS[key];
+  const b = BUY[id], o = b && ((grade && b[grade]) || b.save || b.best), it = ITEM[id];
+  const m = o && it && it.unit !== "pc" && !/^Loose/.test(o[0]) && /^([\d.]+) (kg|g|L|ml)$/.exec(o[2]);
+  if (!m) return PACKS[key] = null;
+  const pr = o[3].split("–").map(Number);
+  return PACKS[key] = {size: +m[1] / (/^(g|ml)$/.test(m[2]) ? 1000 : 1), price: (pr[0] + pr[pr.length - 1]) / 2, label: packSize(o[2])};
+}
+function packSize(x){ const L = typeof LANG !== "undefined" ? LANG : "en";
+  return L === "ar" ? x.replace(/ kg$/, " كجم").replace(/ g$/, " جم").replace(/ ml$/, " مل").replace(/ L$/, " لتر").replace(/^30 eggs$/, "30 بيضة") : L === "fr" ? x.replace(/^30 eggs$/, "30 œufs") : x; }
 // one line: what to buy for this item. grade "save" or "best"; with no grade, both choices.
 function buyLine(id, grade){
   const L = typeof LANG !== "undefined" ? LANG : "en", tt = typeof t === "function" ? t : (x => x);
   const b = BUY[id];
   if (!b) { return tt(WHERE[WHERE_OF[id] || "market"]); }
-  const size = x => L === "ar" ? x.replace(/ kg$/, " كجم").replace(/ g$/, " جم").replace(/ ml$/, " مل").replace(/ L$/, " لتر").replace(/^30 eggs$/, "30 بيضة") : L === "fr" ? x.replace(/^30 eggs$/, "30 œufs") : x;
+  const size = packSize;
   const one = o => `${L === "ar" ? o[1] : tt(o[0])}${L === "ar" ? "، " : ", "}${size(o[2])} · ${o[3]} ${L === "ar" ? "جنيه" : "EGP"}`;
   if (grade) { const o = b[grade] || b.save || b.best; return one(o); }
   if (b.save && b.best) return `${tt("Cheaper:")} ${one(b.save)} — ${tt("Best:")} ${one(b.best)}`;
@@ -365,10 +381,12 @@ function buyLine(id, grade){
 }
 
 /* ---------- helpers shared by every page ---------- */
+// a shop's logo, next to its name (empty for the market average, which isn't a shop)
+const shopLogo = (s, px) => s.logo ? `<img class="shoplogo" src="${s.logo}" width="${px}" height="${px}" alt="">` : "";
 // number formatters are slow to create, so make each one once and reuse it
 const NF = {};
-const nf = (loc, d) => NF[loc + d] || (NF[loc + d] = new Intl.NumberFormat(loc, {maximumFractionDigits: d}));
-function egp(n){ const L = typeof LANG !== "undefined" ? LANG : "en"; const v = nf(L === "fr" ? "fr-FR" : "en-US", n < 100 ? 2 : 0).format(Math.round(n*100)/100); return L === "ar" ? v + " جنيه" : v + " EGP"; }
+const nf = (loc, d, min = 0) => NF[loc + d + min] || (NF[loc + d + min] = new Intl.NumberFormat(loc, {maximumFractionDigits: d, minimumFractionDigits: min}));
+function egp(n){ const L = typeof LANG !== "undefined" ? LANG : "en"; const x = Math.round(n * 100) / 100, small = x < 100; const v = nf(L === "fr" ? "fr-FR" : "en-US", small ? 2 : 0, small && x % 1 ? 2 : 0).format(x); return L === "ar" ? v + " جنيه" : v + " EGP"; }
 /* ingredients for this family: optional sides (like bread) are dropped if someone is allergic to them */
 function ingFor(r, p){
   let ing = r.ing;
@@ -391,6 +409,22 @@ function costPerServing(r, p){
 function unitLabel(it){ return t(it.unit==="pc" ? "piece" : it.unit==="L" ? "litre" : "kg"); }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem("mezanety-"+k)); localStorage.setItem("mezanety-"+k, JSON.stringify(v)); }catch(e){ return null; } }
+/* ---------- searching: one way to compare what people type ----------
+   Capitals, accents, Arabic letter forms (أ/ا, ة/ه, ى/ي), Arabic digits and the "ال" in front of a word don't matter, and Egyptian names
+   match however they are spelled in English letters (koshary, koshari, kochari). Used by the recipes, the prices and the quick search. */
+const fold = s => String(s ?? "").toLowerCase()
+  .replace(/[أإآٱ]/g, "ا").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه").replace(/ى/g, "ي")   // before the accents are split off
+  .normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0655\u0670\u0640]/g, "")
+  .replace(/['’‘`´]/g, "").replace(/œ/g, "oe").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const loosen = s => s.replace(/([a-z])7|7([a-z])/g, "$1h$2").replace(/([a-z])3|3([a-z])/g, "$1$2").replace(/([a-z])5|5([a-z])/g, "$1kh$2")   // ma7shi, ta3meya, fara5
+  .replace(/ch/g, "sh").replace(/ou|oo|o/g, "u").replace(/y/g, "i").replace(/e*i[ei]*|ee/g, "i").replace(/([a-z])\1/g, "$1");
+const searchKey = (...parts) => { const p = fold(parts.filter(Boolean).join(" ")); return p + " " + loosen(p); };
+const searchHit = (key, q) => fold(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean).every(w => key.includes(w) || key.includes(loosen(w)) || (/^[وبل]?ال../.test(w) && key.includes(w.replace(/^[وبل]?ال/, ""))));
+// other everyday names, so these words find the dish or the item too
+const ALSO = {koshary: "koshari kochari", taameya: "falafel فلافل ta3meya", fattah: "fatta fatteh", bamya: "bamia okra", moussaka: "mesaqaa messa2a مسقعة", "ful-medames": "foul fool", "ful-eggs": "foul fool",
+  mahshi: "ma7shi محشي كوسة", "mahshi-koromb": "ma7shi koronb", bechamel: "macarona pasta", "chicken-pane": "banee banih", "rice-pudding": "roz blaban رز بلبن", qolqas: "taro kolkas", bessara: "besara", torly: "tourly",
+  "kebab-halla": "kabab", "lesan-asfour": "لسان عصفور soup", "baba-ghanoush": "ganoug ganouj", shakshuka: "bayd beid", "potato-omelette": "ogga eggah عجة", "milk-tea": "شاي بلبن", hawawshi: "7awawshi",
+  chicken: "ferakh fara5", beef: "la7ma lahma meat", eggs: "beid bayd", rice: "roz", bread: "3eish aish", oil: "zeit", sugar: "sokkar", ful: "foul fool", lentils: "3ads", milk: "laban", cheese: "gebna"};
 
 /* ---------- allergies & tastes (used by the planner survey and the recipes filter) ---------- */
 const ALLERGENS = [

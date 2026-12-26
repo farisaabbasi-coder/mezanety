@@ -2,12 +2,12 @@
    - With the server: prices come from the Prices API, accounts and saved plans live in the database.
    - Without it (GitHub Pages, or opening the file): prices come from data/prices.json and accounts are a demo
      kept in this browser only. Every page waits for MZ.ready before drawing. */
-/* Owner mode: open https://…/mezanety/?me=faris once and this browser gets every feature and the private
-   API Studio. Everyone else never sees the API. ?me=off turns it off again. */
-/* FREE_FOR_ALL: set it to true to switch the subscription off and give everyone every feature.
-   It's false: Free, Plus and Family each get their own features (owner mode below still gets everything). */
-const FREE_FOR_ALL = false;
-/* OWNER: only this browser (after ?me=faris) sees the private tools, like the API Studio on the Prices page. */
+/* Owner mode shows the private API Studio on the Prices page in this browser. It unlocks no paid features. */
+/* FREE_FOR_ALL: true = every feature is free for everyone and nothing locks. Payments aren't open yet, so keep it true:
+   with false, people are locked out when their 14 free days end and have no way to pay.
+   Set it to false on the day payments open. */
+const FREE_FOR_ALL = true;
+/* OWNER: this browser sees the private tools, like the API Studio on the Prices page. */
 const OWNER = (() => {
   try {
     const q = new URLSearchParams(location.search).get("me");
@@ -17,7 +17,7 @@ const OWNER = (() => {
     return localStorage.getItem("mezanety-owner") === "1";
   } catch (e) { return false; }
 })();
-const OPEN_ACCESS = FREE_FOR_ALL || OWNER;
+const OPEN_ACCESS = FREE_FOR_ALL;
 if (OPEN_ACCESS) document.documentElement.classList.add("open-access");
 const LIMITS = {
   free:   { days: 3,  saved: 1,    plansPerWeek: 1,    recipes: 10 },
@@ -80,9 +80,9 @@ const MZ = (() => {
     if (typeof ITEM === "undefined") return;
     try {
       if (state.mode === "server") { applyPrices(await call("GET", "api/prices")); state.source = "api"; return; }
-      if (state.mode === "cloud") { const pr = await cloud.prices(); applyPrices(pr); state.source = "api"; snap.set("prices", pr); return; }
+      if (state.mode === "cloud") { const pr = await within(cloud.prices(), 8000); applyPrices(pr); state.source = "api"; snap.set("prices", pr); return; }
       applyPrices(await call("GET", "data/prices.json")); state.source = "copy";
-    } catch (e) { state.source = "built-in"; }
+    } catch (e) { if (state.source !== "api") state.source = "built-in"; }
   }
 
   /* ---------- the demo account kept in this browser (used only when there is no server) ---------- */
@@ -108,7 +108,8 @@ const MZ = (() => {
   const shown = e => String(e || "").endsWith(UDOM) ? "@" + e.slice(0, -UDOM.length) : e;
 
   let sb = null;   // the Supabase client, in cloud mode
-  const loadScript = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const loadScript = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); setTimeout(() => no(new Error("slow")), 8000); });
+  const within = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("slow")), ms))]);   // the internet gets a few seconds, never forever
   async function detect() {
     // the Node.js server (when it runs next to the site) wins; otherwise Supabase if it is set up
     const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
@@ -135,7 +136,7 @@ const MZ = (() => {
   }
   async function loadMe() {
     if (state.mode === "server") { try { state.user = await call("GET", "api/me"); } catch (e) { state.user = null; } }
-    else if (state.mode === "cloud") { try { state.user = await cloud.me(); snap.set("me", state.user); } catch (e) { state.user = null; } }
+    else if (state.mode === "cloud") { try { state.user = await within(cloud.me(), 8000); snap.set("me", state.user); } catch (e) { state.user = null; } }
     else state.user = demo.user(demo.get());
     // keep the food survey answers with the account, so they follow you
     if (state.user && state.user.prefs && typeof store === "function" && !store("prefs")) store("prefs", state.user.prefs);
@@ -195,24 +196,34 @@ const MZ = (() => {
     back() { const u = new URL(location.href); u.hash = ""; ["mzt", "mzl", "mzg", "mzgl", "code"].forEach(k => u.searchParams.delete(k)); return u.href; },
   };
 
+  /* The page is drawn at once with what this browser already has: the prices that came with the page (or the last ones seen here),
+     and nobody signed in (or the last account seen here). The online prices and the account are asked at the same time and put in when
+     they arrive ("mz-online"). Only a sign-in this page knows nothing about yet, or coming back from Google, has to wait. */
+  let up = Promise.resolve();   // done when the online part has answered, or has given up
+  const signedIn = () => { try { return Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch (e) { return false; } };
+  const priceKey = () => typeof ITEMS === "undefined" ? "" : ITEMS.map(i => i.price).join() + "|" + STORE_PRICES.map(x => JSON.stringify(x.p)).join();
+  async function goOnline() {
+    const was = JSON.stringify(state.user), before = priceKey();
+    up = detect(); await up; await demoLink();
+    await Promise.all([loadPrices(), loadMe()]);
+    if (JSON.stringify(state.user) !== was) changed();
+    document.dispatchEvent(new CustomEvent("mz-online", { detail: { prices: priceKey() !== before } }));
+  }
   const ready = (async () => {
-    await detect(); await demoLink();
-    if (state.mode === "cloud") {
-      const sp = snap.get("prices"), su = snap.get("me");
-      const fromLink = /[?&](code|error)=/.test(location.search) || /access_token=/.test(location.hash);   // just back from Google: ask Supabase first
-      if (sp && su && !fromLink) {
-        if (typeof ITEM !== "undefined") { applyPrices(sp.data); state.source = "api"; }
-        state.user = su.data;
-        // draw now; Supabase is asked right after, and anything that changed is drawn again
-        const was = JSON.stringify(state.user);
-        Promise.all([loadPrices(), loadMe()]).then(() => { if (JSON.stringify(state.user) !== was) changed(); });
-        return;
-      }
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname), sp = snap.get("prices"), su = snap.get("me");
+    const fromLink = /[?&](code|error)=/.test(location.search) || /access_token=/.test(location.hash);   // just back from Google: ask Supabase first
+    if (CLOUD.url && CLOUD.key && !local && location.protocol !== "file:" && !fromLink && (su || !signedIn())) {
+      state.mode = "cloud"; state.ai = !!CLOUD.ai; state.source = sp ? "api" : "copy"; state.user = su ? su.data : null;
+      if (sp) applyPrices(sp.data);
+      goOnline();
+      if (document.readyState === "loading") await new Promise(r => document.addEventListener("DOMContentLoaded", () => setTimeout(r, 0), { once: true }));   // the menu, the forms and the translations are set up first
+      return;
     }
+    await detect(); await demoLink();
     await Promise.all([loadPrices(), loadMe()]);
   })();
 
-  return {
+  const api = {
     ready: fn => ready.then(fn).catch(e => { console.error(e); }),
     state, onUser: f => listeners.push(f),
     open: OPEN_ACCESS,
@@ -315,7 +326,7 @@ const MZ = (() => {
         data = { exported: new Date().toISOString(), service: "Mezanety (kept in this browser)", account: { name: u.name, email: u.email, plan: u.plan, prefs: u.prefs || null },
                  plans: d.plans[u.email] || [] };
       }
-      const local = {}; for (const k of ["plan", "shop", "extras", "favs", "prefs", "today"]) { const v = store(k); if (v != null) local[k] = v; }
+      const local = {}; for (const k of ["plan", "shop", "extras", "favs", "prefs", "today", "spend", "basket"]) { const v = store(k); if (v != null) local[k] = v; }
       data.onThisDevice = local;
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
@@ -339,7 +350,7 @@ const MZ = (() => {
     async subscribe(plan, billing) {
       if (!state.user) throw new Error(t("Please sign in first"));
       if (state.mode === "server") state.user = await call("POST", "api/subscribe", { plan, billing });
-      else if (state.mode === "cloud") { ok(await sb.from("profiles").update({ plan }).eq("id", state.user.id)); state.user = await cloud.me(); }
+      else if (state.mode === "cloud") throw new Error(t("Payments aren't open yet."));   // the database refuses it too: a plan is only set after a real payment
       else {
         const d = demo.get(), u = d.users[d.me];
         u.plan = plan; u.billing = plan === "free" ? null : billing;
@@ -446,6 +457,9 @@ const MZ = (() => {
     },
     cloudInfo: () => state.mode === "cloud" ? { url: CLOUD.url, key: CLOUD.key } : null,
   };
+  for (const o of [api, api.plans]) for (const k of ["signup", "login", "google", "resetPassword", "logout", "rename", "changePassword", "exportData", "deleteAccount", "savePrefs", "list", "save", "remove", "waitlist", "contact", "updatePrice", "history", "raw", "raw2"])
+    if (typeof o[k] === "function") { const f = o[k]; o[k] = async function (...a) { await up; return f.apply(this, a); }; }
+  return api;
 })();
 
 /* ---------- small pop-up messages ---------- */

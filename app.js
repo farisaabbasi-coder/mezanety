@@ -272,14 +272,18 @@ const App = (() => {
   document.addEventListener("DOMContentLoaded", () => {
     themeButton(); tabBar(); langSheet(); openAccess(); enhanceForms(); family();
     // on a static copy (GitHub Pages) say plainly what needs the Node.js server
-    if (typeof MZ !== "undefined") MZ.ready(() => {
-      if (MZ.online()) return;
-      const bar = document.querySelector(".foot-bar"); if (!bar || bar.querySelector(".staticnote")) return;
+    const say = () => {
+      const old = document.querySelector(".staticnote"); if (MZ.online()) return old && old.remove();
+      const bar = document.querySelector(".foot-bar"); if (!bar || old) return;
       const n = document.createElement("p"); n.className = "staticnote";
-      n.textContent = t("This is the static demo: plans, lists and accounts stay in this browser, and prices come from the saved copy. Accounts in a database, saved plans on every device, price editing and the Claude AI helper need the Node.js server.");
+      n.textContent = t("Not connected to our server right now: your plans and lists are saved on this device only. Prices were last checked on 17/12/2026.");
       bar.after(n);
-    });
-    try { const m = sessionStorage.getItem("mz-owner-msg"); if (m) { sessionStorage.removeItem("mz-owner-msg"); setTimeout(() => toast(t(m === "on" ? "Owner mode on: every feature is unlocked in this browser" : "Owner mode off"), m === "on" ? "ok" : undefined), 600); } } catch (e) {}
+    };
+    if (typeof MZ !== "undefined") { MZ.ready(say); document.addEventListener("mz-online", say); }
+    // the fonts come from the fonts folder; if an upload left that folder out, Google's copy of the same fonts is used
+    const googleFonts = () => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap"; document.head.appendChild(l); };
+    if (document.fonts && document.fonts.load) document.fonts.load("700 20px Cairo", "A").then(f => { if (!f.length) googleFonts(); }, googleFonts);
+    try { const m = sessionStorage.getItem("mz-owner-msg"); if (m) { sessionStorage.removeItem("mz-owner-msg"); setTimeout(() => toast(t(m === "on" ? "Owner mode on: the API Studio is on the Prices page" : "Owner mode off"), m === "on" ? "ok" : undefined), 600); } } catch (e) {}
   });
   return { page, svg, sync, themeButton };
 })();

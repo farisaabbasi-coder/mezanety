@@ -2,49 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Mezanety handles your account, your plans and your privacy.">
 <meta name="theme-color" content="#d93d22" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111814" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" href="favicon.png?v=2">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy | Mezanety</title>
+
+<link rel="stylesheet" href="style.css?v=232">
+<script src="i18n.js?v=221"></script>
+<script>/* the Arabic or French words load only for people reading in that language */
+if (LANG === "ar") document.write('<script src="i18n-ar.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');
+else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');</script>
+<script src="a11y.js?v=3"></script>
+<script src="splash.js?v=210"></script>
+<meta property="og:title" content="Privacy Policy | Mezanety">
+<meta property="og:description" content="Why Mezanety was built, how the meal planner works and where the prices come from.">
+<link rel="canonical" href="https://farisaabbasi-coder.github.io/mezanety/privacy.html">
+<link rel="alternate" hreflang="en" href="https://farisaabbasi-coder.github.io/mezanety/privacy.html">
+<link rel="alternate" hreflang="ar" href="https://farisaabbasi-coder.github.io/mezanety/privacy.html?mzl=ar">
+<link rel="alternate" hreflang="fr" href="https://farisaabbasi-coder.github.io/mezanety/privacy.html?mzl=fr">
+<link rel="alternate" hreflang="x-default" href="https://farisaabbasi-coder.github.io/mezanety/privacy.html">
+<meta property="og:url" content="https://farisaabbasi-coder.github.io/mezanety/privacy.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Mezanety ميزانيتي">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="expect" href="#mz-end" blocking="render">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mezanety">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="canonical" href="https://farisaabbasi-coder.github.io/mezanety/privacy.html">
-<meta name="description" content="How Mezanety handles your account, your plans and your privacy.">
-<title>Mezanety – Privacy Policy</title>
+<link rel="icon" type="image/png" href="favicon.png?v=2">
 <style>
-  :root { color-scheme: light dark; --bg:#f7f6f2; --ink:#1d241f; --muted:#5f665f; --red:#b3301a; --line:#e3e0d7; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#111814; --ink:#ecebe6; --muted:#a9aea7; --red:#f0794a; --line:#2a332d; } }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16.5px/1.65 "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:24px 20px 64px; }
-  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
-  .home { display:inline-flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none; font-weight:700; font-size:18px; }
-  .langs { display:flex; gap:6px; }
-  .langs button { min-height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink); font:600 14px inherit; font-family:inherit; cursor:pointer; }
-  .langs button[aria-pressed=true] { background:var(--red); border-color:var(--red); color:#fff; }
-  h1 { font-size:1.9rem; line-height:1.15; margin:18px 0 4px; }
-  h2 { font-size:1.12rem; margin:28px 0 6px; }
-  .muted { color:var(--muted); font-size:.92rem; }
-  a { color:var(--red); }
-  section[hidden] { display:none; }
+.pv{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,5vw,64px);align-items:start}
+.pv section{max-width:68ch}.pv section>p:first-child{margin-bottom:18px}
+.pv h2{font-size:22px;margin:30px 0 8px}.pv li{margin-bottom:8px}.pv ul{padding-inline-start:20px;margin:0 0 14px}
+.pv-s{position:sticky;top:92px}.pv-s h2{font-size:19px;margin:0 0 12px}.pv-s ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}.pv-s li{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:15.5px;line-height:1.45}.pv-s svg{flex:none;margin-top:1px;color:var(--green)}
+@media(max-width:860px){.pv{grid-template-columns:minmax(0,1fr)}.pv-s{position:static;order:-1}}
 </style>
+<link rel="stylesheet" href="tidy.css?v=13">
 </head>
 <body>
-<main>
-  <div class="top">
-    <a class="home" href="index.html"><img src="logo-icon.png?v=3" width="36" height="36" alt="">Mezanety · ميزانيتي</a>
-    <div class="langs" role="group" aria-label="Language">
-      <button type="button" data-l="en">English</button>
-      <button type="button" data-l="ar">عربي</button>
-      <button type="button" data-l="fr">Français</button>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png?v=3" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
+<header class="page-head"><div class="wrap">
+  <div>
+  <h1>Privacy Policy</h1>
+  <p>What we keep about you, why, and how you can remove it.</p>
   </div>
-
-  <section lang="en" dir="ltr" data-l="en">
-    <h1>Privacy Policy</h1>
+  <div class="head-word" aria-hidden="true"><span data-notr data-en="Privacy" data-ar="خصوصيتك" data-fr="Vie privée" style="font-size:clamp(21px,2.1vw,28px)">Privacy</span></div>
+</div></header>
+<main id="main" class="wrap band">
+  <div class="pv">
+    <div>
+    <section lang="en" dir="ltr" data-l="en" data-notr>
     <p class="muted">Last updated: 5 December 2026</p>
     <p>Mezanety is a family food budget website. This page explains what information we keep about you, why, and how you can remove it.</p>
     <h2>What we collect</h2>
@@ -68,10 +83,8 @@
     <p>We keep your sign-in, language and saved pages in your browser so the site stays fast and works offline. We do not use tracking or advertising cookies.</p>
     <h2>Contact</h2>
     <p>Questions about your privacy? Use the <a href="contact.html">contact page</a>.</p>
-  </section>
-
-  <section lang="ar" dir="rtl" data-l="ar" hidden>
-    <h1>سياسة الخصوصية</h1>
+    </section>
+    <section lang="ar" dir="rtl" data-l="ar" data-notr hidden>
     <p class="muted">آخر تحديث: ٥ ديسمبر ٢٠٢٦</p>
     <p>ميزانيتي موقع بيساعد العيلة تخطط أكلها على قد ميزانيتها. الصفحة دي بتشرح إيه المعلومات اللي بنحتفظ بيها عنك، وليه، وإزاي تقدر تمسحها.</p>
     <h2>بنحتفظ بإيه</h2>
@@ -95,10 +108,8 @@
     <p>بنحفظ تسجيل دخولك واللغة والصفحات في المتصفح بتاعك عشان الموقع يبقى سريع ويشتغل من غير نت. مش بنستخدم كوكيز تتبع أو إعلانات.</p>
     <h2>تواصل معانا</h2>
     <p>عندك سؤال عن خصوصيتك؟ استخدم <a href="contact.html">صفحة كلّمنا</a>.</p>
-  </section>
-
-  <section lang="fr" dir="ltr" data-l="fr" hidden>
-    <h1>Politique de confidentialité</h1>
+    </section>
+    <section lang="fr" dir="ltr" data-l="fr" data-notr hidden>
     <p class="muted">Dernière mise à jour : 5 décembre 2026</p>
     <p>Mezanety est un site de budget alimentaire pour les familles. Cette page explique quelles informations nous gardons, pourquoi, et comment les supprimer.</p>
     <h2>Ce que nous collectons</h2>
@@ -122,27 +133,30 @@
     <p>Nous gardons votre connexion, votre langue et les pages enregistrées dans votre navigateur pour que le site soit rapide et fonctionne hors ligne. Nous n'utilisons pas de cookies de suivi ou de publicité.</p>
     <h2>Contact</h2>
     <p>Une question sur votre vie privée ? Utilisez la <a href="contact.html">page de contact</a>.</p>
-  </section>
+    </section>
+    </div>
+    <aside class="card pv-s" aria-labelledby="pvT"><h2 id="pvT">In short</h2>
+      <ul>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>We never sell your data</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>No ads and no tracking cookies</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Delete your account whenever you want</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Plans work without an account</span></li>
+      </ul></aside>
+  </div>
 </main>
-<script>
-{
-  const pick = l => {
-    l = l === "ar" || l === "fr" ? l : "en";
-    document.querySelectorAll("section[data-l]").forEach(s => s.hidden = s.dataset.l !== l);
-    document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
-    document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
-    document.title = { en: "Mezanety – Privacy Policy", ar: "ميزانيتي – سياسة الخصوصية", fr: "Mezanety – Confidentialité" }[l];
-    return l;
-  };
-  let l = null;
-  try { l = new URLSearchParams(location.search).get("mzl"); } catch (e) {}
-  if (!l) try { l = localStorage.getItem("mezanety-lang"); } catch (e) {}
-  pick(l);
-  document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => {
-    const v = pick(b.dataset.l); try { localStorage.setItem("mezanety-lang", v); } catch (e) {}
-  }));
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-}
-</script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan meals</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Mezanety</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=251"></script>
+<script src="api.js?v=231"></script>
+<script src="account.js?v=211"></script>
+<script src="helper.js?v=231"></script>
+<script src="motion.js?v=220"></script>
+<script src="common.js?v=260"></script>
+<script src="app.js?v=231"></script>
+<script src="search.js?v=220"></script>
+<script>/* the text in the language of the menu */
+document.querySelectorAll("section[data-l]").forEach(s => { s.hidden = s.dataset.l !== LANG; });</script>
+<script>/* finish the menu bar now, so it is complete before the page first shows (no jump) */
+try { window.MZLangMenu && MZLangMenu(); App.themeButton && App.themeButton(); QuickSearch.button && QuickSearch.button(); } catch (e) {}</script>
+<i id="mz-end" hidden></i>
 </body>
 </html>

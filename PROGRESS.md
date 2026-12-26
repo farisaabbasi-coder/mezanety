@@ -129,3 +129,20 @@ Status: [x] done and tested · [ ] still to do · [~] partly done / limitation e
   plans, prefs, export, delete, contact, waitlist, admin price edits + history, inbox. Server mode still wins on localhost.
 - Auth: Site URL + redirect https://farisaabbasi-coder.github.io/mezanety/**. Email confirmation left ON (owner's choice).
 - Still to do by the owner: Google provider (Google Cloud OAuth client), optional AI helper function + ANTHROPIC_API_KEY.
+
+## 26 Dec 2026: whole packs, free until payments open
+- Shopping list and planner count packaged food in whole packs (packOf in data.js, middle of the brand's price range in BUY;
+  update those ranges when prices change). Loose food and eggs as before. The list says how much stays in the packs for next time.
+- planner-core.js: swaps are judged by what they save at the shop; a more varied plan is tried before a dish repeats more
+  than 3 times a week; "Save" aims to keep a tenth of the budget.
+- FREE_FOR_ALL = true: nothing locks. Set it to false only when people can pay. Subscribe page: features not built yet say "Coming soon".
+- Owner mode only shows the API Studio, it no longer unlocks paid features.
+- To run once in Supabase: supabase/lock-plans.sql (people can't change their own plan).
+- Home and Prices show the same chicken change; People box visible at every width; phone buttons no longer cover the form.
+- Tests: 34 passing. Changed files are v=220.
+
+## 26 Dec 2026: clean-up and shop logos (tidy.css)
+- Same look, with flat colours instead of glows and heavy shadows. tidy.css loads last; remove its line to undo it.
+- Talabat and Carrefour logos on Home, Prices and the Talabat button. Floating price bubbles removed. Footer links readable.
+- About: "Our competitors" (checked 26 Dec 2026: Eltaybat, Fattuta, Cookpad, Mealime, Samsung Food). Re-check before presenting later.
+- Accessibility button: back to the original size and place.

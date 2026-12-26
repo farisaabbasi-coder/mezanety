@@ -9,6 +9,7 @@ const LANG = (() => { let l = null;
   if (!l) try { l = localStorage.getItem("mezanety-lang"); } catch (e) {}
   if (!l) try { l = sessionStorage.getItem("mezanety-lang"); } catch (e) {}
   if (!l) { const m = /(?:^|;)mz-lang=(en|ar|fr)/.exec(window.name || ""); if (m) l = m[1]; }
+  if (!l) { l = String((navigator.languages && navigator.languages[0]) || navigator.language || "en").slice(0, 2).toLowerCase(); if (l === "ar" || l === "fr") try { localStorage.setItem("mezanety-lang", l); } catch (e) {} }   // first visit: the language of the phone
   return l === "ar" || l === "fr" ? l : "en"; })();
 document.documentElement.lang = LANG === "ar" ? "ar-EG" : LANG;
 document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
@@ -57,6 +58,8 @@ if (DICT) {
     trNode(document.body);
     document.title = t(document.title);
     const d = document.querySelector('meta[name="description"]'); if (d) d.content = t(d.content);
+    for (const p of ["og:title", "og:description"]) { const m = document.querySelector(`meta[property="${p}"]`); if (m) m.content = t(m.content); }
+    const c = document.querySelector('link[rel="canonical"]'); if (c && window.__mzl) c.href = c.href.split("?")[0] + "?mzl=" + LANG;   // this language's own address, for search engines
   });
 }
 
@@ -67,7 +70,7 @@ function mzLangMenu() {
   const cur = LANGS.find(l => l[0] === LANG);
   const dd = document.createElement("div");
   dd.className = "langDD"; dd.setAttribute("data-notr", "");
-  dd.innerHTML = `<button type="button" class="langBtn2" aria-haspopup="menu" aria-expanded="false" aria-label="Language / اللغة / Langue">
+  dd.innerHTML = `<button type="button" class="langBtn2" aria-haspopup="menu" aria-expanded="false" aria-label="${cur[1]} ${cur[2]}: Language / اللغة / Langue">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
       <span class="full">${cur[1]}</span><span class="code">${cur[2]}</span>
       <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>

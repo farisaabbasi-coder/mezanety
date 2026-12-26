@@ -1,5 +1,6 @@
 /* Mezanety world recipes (Family plan, optional): dishes from around the world, made halal and with
-   ingredients you can buy in Egypt. Loaded after data.js, only on the pages that use recipes.
+   ingredients you can buy in Egypt. It is a big file, so it is only downloaded when somebody turns the world dishes on
+   (worldNeeded in data.js, and the switch itself in recipe.js).
    Egyptian dishes stay the default everywhere: world dishes show only when a Family member turns on
    "Dishes from around the world" (saved as store("world")).
    Amounts are per ADULT serving, like data.js: grams for kg items, ml for L items, pieces for pc items. */
@@ -64,6 +65,10 @@ if (typeof AR !== "undefined") Object.assign(AR, {
   "Obour: about 200 EGP for a 2 kg carton": "العبور: حوالي 200 جنيه للكرتونة 2 كيلو", "Parsley, coriander, dill or mint": "بقدونس أو كزبرة أو شبت أو نعناع",
   "20–25 EGP (Sohag supply directorate)": "من 20 لـ25 جنيه (مديرية تموين سوهاج)", "Cumin, pepper, paprika, curry, cinnamon and the like": "كمون وفلفل وبابريكا وكاري وقرفة وغيرهم",
 });
+if (LANG !== "en") for (const it of WORLD_ITEMS) {
+  const en = it.name; it.name = t(en); if (LANG === "ar") it.ar = en;
+  it.cat = t(it.cat); if (it.note) it.note = t(it.note); if (it.d) it.d = locDate(it.d);
+}
 /* the new items join the allergy and taste groups the food survey already uses */
 const ALG = Object.fromEntries(ALLERGENS.map(a => [a.id, a]));
 ALG.dairy.items.push("butter", "mozzarella", "roumi", "cream");
@@ -102,10 +107,9 @@ if (typeof FR !== "undefined") for (const [en, , fr] of Object.values(CUISINES))
 const WORLD = [];
 const MEALS = {b:"breakfast", l:"lunch", d:"dinner", s:"snack"};
 function W(id, name, ar, fr, c, m, type, time, ing, en, sa, sf) {
-  const r = {id: "w-" + id, name, ar, fr, cuisine: c, meals: [...m].map(x => MEALS[x]), type, time, ing, steps: en, world: true};
-  WORLD.push(r);
-  if (typeof AR !== "undefined") { AR[name] = ar; en.forEach((s, i) => { if (sa[i]) AR[s] = sa[i]; }); }
-  if (typeof FR !== "undefined") { FR[name] = fr; en.forEach((s, i) => { if (sf[i]) FR[s] = sf[i]; }); }
+  // in the page's language, the same way localizeData (i18n.js) does it for the Egyptian dishes: on Arabic pages the small second name is English
+  const A = LANG === "ar", mine = A ? sa : LANG === "fr" ? sf : en;
+  WORLD.push({id: "w-" + id, name: A ? ar : LANG === "fr" ? fr : name, ar: A ? name : ar, fr, cuisine: c, meals: [...m].map(x => MEALS[x]), type, time, ing, steps: en.map((s, i) => mine[i] || s), world: true});
 }
 /* ---------- Italian ---------- */
 W("spaghetti-pomodoro","Spaghetti pomodoro","سباجيتي بوميدورو","Spaghetti al pomodoro","it","ld","veg",25,{pasta:110,tomatoes:200,garlic:6,oil:12,herbs:.2,spices:1},
@@ -1832,21 +1836,3 @@ W("knafeh-nabulsieh","Jordanian knafeh nabulsieh","كنافة نابلسية","K
 ["Rub semolina and flour with butter and press into a tray.","Cover with sliced white and stretchy cheese.","Bake 20 minutes, turn out and pour over warm syrup."],
 ["افرك السميد والدقيق بالزبدة واكبسهم في صينية.","غطيهم بشرايح جبنة بيضا وجبنة مطاطية.","اخبزها 20 دقيقة واقلبها وصب عليها شربات دافي."],
 ["Mélangez semoule et farine au beurre et tassez dans un plat.","Couvrez de tranches de fromage blanc et filant.","Enfournez 20 minutes, démoulez et arrosez de sirop tiède."]);
-
-/* ---------- the "Dishes from around the world" switch (recipes page, meal planner, diet planner) ---------- */
-function worldToggle(box, onChange) {
-  if (!box) return;
-  const paint = () => {
-    const fam = MZ.isFamily(), on = MZ.worldOn();
-    box.innerHTML = `<label class="worldsw${on ? " on" : ""}"><input type="checkbox" ${on ? "checked" : ""}>
-      <span class="ws-track" aria-hidden="true"><span></span></span>
-      <span class="ws-text"><b>${esc(t("Dishes from around the world"))}</b><small>${esc(fam ? t("{n} more recipes from {c} cuisines. Egyptian dishes stay first.", {n: WORLD.length, c: Object.keys(CUISINES).length}) : t("{n} recipes from {c} cuisines, part of Family", {n: WORLD.length, c: Object.keys(CUISINES).length}))}</small></span>
-      ${fam ? "" : `<span class="plusbadge fam">${esc(t("Family"))}</span>`}</label>`;
-    box.querySelector("input").addEventListener("change", e => {
-      if (!MZ.isFamily()) { e.target.checked = false; toast(t("Dishes from around the world are part of Family")); return Account.trial("family"); }
-      store("world", e.target.checked); paint(); onChange && onChange(e.target.checked);
-    });
-  };
-  paint(); MZ.onUser(() => { paint(); onChange && onChange(MZ.worldOn()); });
-}
-const cuisineName = r => r.world ? t(CUISINES[r.cuisine][0]) : t("Egyptian");

@@ -6,24 +6,29 @@
 <meta name="theme-color" content="#d93d22" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111814" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mezanety – Recipes</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=210">
-<script src="i18n.js?v=210"></script>
+<title>Egyptian recipes with the cost for your family | Mezanety</title>
+
+<link rel="stylesheet" href="style.css?v=232">
+<script src="i18n.js?v=221"></script>
 <script>/* the Arabic or French words load only for people reading in that language */
-if (LANG === "ar") document.write('<script src="i18n-ar.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');
-else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');</script>
-<script src="a11y.js?v=1"></script>
+if (LANG === "ar") document.write('<script src="i18n-ar.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');
+else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');</script>
+<script src="a11y.js?v=3"></script>
 <script src="splash.js?v=210"></script>
-<meta property="og:title" content="Mezanety – Recipes">
+<meta property="og:title" content="Egyptian recipes with the cost for your family | Mezanety">
 <meta property="og:description" content="Everyday Egyptian recipes with the real cost for your family, worked out from this month's prices.">
-<meta property="og:type" content="website">
 <link rel="canonical" href="https://farisaabbasi-coder.github.io/mezanety/recipes.html">
+<link rel="alternate" hreflang="en" href="https://farisaabbasi-coder.github.io/mezanety/recipes.html">
+<link rel="alternate" hreflang="ar" href="https://farisaabbasi-coder.github.io/mezanety/recipes.html?mzl=ar">
+<link rel="alternate" hreflang="fr" href="https://farisaabbasi-coder.github.io/mezanety/recipes.html?mzl=fr">
+<link rel="alternate" hreflang="x-default" href="https://farisaabbasi-coder.github.io/mezanety/recipes.html">
 <meta property="og:url" content="https://farisaabbasi-coder.github.io/mezanety/recipes.html">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/logo-icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Mezanety ميزانيتي">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="expect" href="#mz-end" blocking="render">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -75,61 +80,58 @@ details li{margin-bottom:4px}
 }
 .outp{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:var(--greenbg);font-size:13.5px}.outp span{color:var(--muted)}.outp b{color:var(--green)}
 </style>
+<link rel="stylesheet" href="tidy.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top" aria-label="Main"><div class="wrap"><a class="logo" href="index.html" aria-label="Mezanety home"><img src="logo-icon.png?v=3" width="42" height="42" alt="" style="display:block">Mezanety</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button><div class="links" id="links"><a href="index.html">Home</a><a href="planner.html">Meal Planner</a><a href="prices.html">Prices</a><a href="recipes.html" class="on" aria-current="page">Recipes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="subscribe.html" class="sub">Subscribe</a></div></div></nav>
 <header class="page-head"><div class="wrap">
   <div>
-  <span class="eyebrow" id="eyeCount">43 Egyptian dishes</span>
+  <span class="eyebrow" id="eyeCount">59 Egyptian dishes</span>
   <h1>Recipes</h1>
   <p>Everyday Egyptian dishes with the real cost for your family, worked out from this month's prices.</p>
   </div>
   <div class="head-word" aria-hidden="true"><span data-notr data-en="Recipes" data-ar="وصفات" data-fr="Recettes">Recipes</span></div>
 </div></header>
 <main id="main" class="wrap band">
-  <div class="filters">
-    <div><label for="q">Search</label><input id="q" type="search" placeholder="e.g. koshary, eggs, ملوخية"></div>
-    <div><label for="meal">Meal</label><select id="meal"><option value="">Any</option><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option><option value="snack">Snack</option></select></div>
-    <div><label for="max">Max per person</label><select id="max"><option value="">Any price</option><option value="15">Under 15 EGP</option><option value="30">Under 30 EGP</option><option value="60">Under 60 EGP</option></select></div>
-    <div><label for="people">Cost for</label><select id="people"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option></select></div>
-  </div>
-  <div class="filters2">
+  <div class="rtools">
+    <div class="f-q"><label for="q">Search</label><div class="f-row"><input id="q" type="search" placeholder="e.g. koshary, eggs, ملوخية"><button type="button" class="f-btn" id="fBtn" aria-expanded="false" aria-controls="fPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/></svg><span>Filters</span></button></div></div>
+    <div class="f-panel" id="fPanel">
+      <div class="f-meal"><label for="meal">Meal</label><select id="meal"><option value="">Any</option><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option><option value="snack">Snack</option></select></div>
+      <div class="f-max"><label for="max">Max per person</label><select id="max"><option value="">Any price</option><option value="15">Under 15 EGP</option><option value="30">Under 30 EGP</option><option value="60">Under 60 EGP</option></select></div>
+      <div class="f-people"><label for="people">Cost for</label><select id="people"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option></select></div>
+      <div class="f-mine" id="mineBox"></div>
+      <div class="f-world"><div id="worldBox"></div><div id="cuisineBox" hidden><label for="cuisine">Cuisine</label><select id="cuisine"></select></div></div>
+    </div>
     <div class="chips" id="types" role="group" aria-label="Main ingredient"></div>
-    <span id="mineBox"></span>
+    <details class="kitchen" id="kitchen"><summary><span class="kt">What's in my kitchen?<small id="kitchenN">Tap what you have and see what you can cook</small></span></summary>
+      <p class="muted small">Tap what you already have. Dishes that need the least shopping come first, with what's missing and what it costs.</p>
+      <div id="kChips"></div><button type="button" class="btn ghost small" id="kClear" hidden>Clear my kitchen</button></details>
   </div>
-  <div class="worldrow"><div id="worldBox"></div><div id="cuisineBox" hidden><label for="cuisine">Cuisine</label><select id="cuisine"></select></div></div>
-  <details class="kitchen" id="kitchen"><summary><span class="kt">What's in my kitchen?</span><span class="kn" id="kitchenN"></span></summary>
-    <p class="muted small">Tap what you already have. Dishes that need the least shopping come first, with what's missing and what it costs.</p>
-    <div id="kChips"></div><button type="button" class="btn ghost small" id="kClear" hidden>Clear my kitchen</button></details>
   <div class="lockbar freebar" id="freeBar" hidden><span class="plusbadge">Plus</span><p></p><button class="btn small" type="button">Try Plus free for 14 days</button></div>
-  <p class="muted small" id="count"></p>
+  <div class="listbar"><h2 id="count" aria-live="polite"></h2><div class="sortbox"><label for="sort">Sort by</label><select id="sort"><option value="">Our picks</option><option value="cheap">Cheapest first</option><option value="quick">Quickest first</option><option value="az">A to Z</option></select></div></div>
+  <div class="f-on" id="fOn" hidden></div>
   <div class="grid" id="list"></div>
 </main>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
-<script src="data.js?v=210"></script>
-<script src="world.js?v=210"></script>
-<script src="api.js?v=211"></script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan meals</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Mezanety</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=251"></script>
+<script>if (worldNeeded()) document.write('<script src="world.js?v=220"><\/script>');</script>
+<script src="api.js?v=231"></script>
 <script src="account.js?v=211"></script>
-<script src="helper.js?v=211"></script>
-<script src="motion.js?v=210"></script>
-<script src="common.js?v=213"></script>
-<script src="app.js?v=210"></script>
-<script src="search.js?v=211"></script>
+<script src="helper.js?v=231"></script>
+<script src="motion.js?v=220"></script>
+<script src="common.js?v=260"></script>
+<script src="app.js?v=231"></script>
+<script src="search.js?v=220"></script>
+<script src="recipe.js?v=100"></script>
 <script>
 MZ.ready(() => {
   const $ = id => document.getElementById(id);
-  const TYPEICON = {"veg": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M8 32C8 16 18 7 33 7c0 15-9 25-25 25z\" fill=\"#1f6e45\" opacity=\".25\"/><path d=\"M8 32C8 16 18 7 33 7c0 15-9 25-25 25zM8 32L24 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "egg": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M20 5c7 0 12 11 12 18a12 12 0 0 1-24 0C8 16 13 5 20 5z\" fill=\"#f3d7b8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"16\" rx=\"2\" ry=\"4\" fill=\"#fff\"/></svg>", "dairy": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M14 5h12v6l4 6v18H10V17l4-6z\" fill=\"#fff\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10 22h20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"28\" r=\"2.5\" fill=\"#1f6e45\"/></svg>", "chicken": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M24 6c6 0 10 4 10 10s-6 10-12 9l-7 7a3 3 0 1 1-4-1 3 3 0 1 1-1-4l7-7c-1-8 2-14 7-14z\" fill=\"#f3d7b8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "beef": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M10 9c10-4 22 2 22 12s-8 12-16 12S5 27 6 19c1-5 2-8 4-10z\" fill=\"#d93d22\" opacity=\".85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"24\" cy=\"19\" rx=\"4\" ry=\"3\" fill=\"#fff\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "fish": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M5 20c6-9 18-9 24 0c-6 9-18 9-24 0zM29 20l7-6v12z\" fill=\"#1f6e45\" opacity=\".18\"/><path d=\"M5 20c6-9 18-9 24 0c-6 9-18 9-24 0zM29 20l7-6v12z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"18\" r=\"1.8\" fill=\"currentColor\"/></svg>"};
   const typeName = {veg:t("Vegetarian"),egg:t("Eggs"),dairy:t("Dairy"),chicken:t("Chicken"),beef:t("Beef"),fish:t("Fish")};
-  const amount = (id, q) => { const it = ITEM[id];
-    if (it.unit==="pc") return (Math.round(q*10)/10) + (id==="eggs"?"":id==="bread"?t(" loaves"):t(" pcs"));
-    return q >= 1000 ? (Math.round(q/100)/10) + t(it.unit==="L"?" L":" kg") : Math.round(q) + t(it.unit==="L"?" ml":" g"); };
   let type = "";
   const prefs = getPrefs();
-  // how hard a dish is, from its cooking time and number of steps (a guide, not a promise)
-  const level = r => r.time <= 30 && r.steps.length <= 4 ? "Easy" : r.time <= 75 ? "Medium" : "Takes time";
+  const level = RecipeView.level, heart = RecipeView.heart, TYPEICON = {get: RecipeView.icon};
   const favs = new Set(store("favs") || []);
-  const heart = on => `<svg width="18" height="18" viewBox="0 0 24 24" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
   $("eyeCount").textContent = t("{n} Egyptian dishes",{n:RECIPES.length});
   $("types").innerHTML = [["","All"],["fav","♥ Favourites"],["veg","Vegetarian"],["egg","Eggs"],["dairy","Dairy"],["chicken","Chicken"],["beef","Beef"],["fish","Fish"]]
     .map(([v,l]) => `<button type="button" data-v="${v}" class="${v===""?"on":""}" aria-pressed="${v===""}">${t(l)}</button>`).join("");
@@ -142,64 +144,82 @@ MZ.ready(() => {
   const used = new Set(RECIPES.flatMap(r => Object.keys(r.ing)));
   const have = new Set((store("kitchen") || []).filter(id => ITEM[id]));
   const need = r => Object.keys(ingFor(r, prefs)).filter(i => !(r.opt || []).includes(i) || have.has(i));
+  const kSay = () => { $("kitchenN").textContent = have.size ? t("{n} things at home", {n: have.size}) : t("Tap what you have and see what you can cook"); $("kClear").hidden = !have.size; };
   function kChips(){
     const cats = [...new Set(ITEMS.filter(i => used.has(i.id)).map(i => i.cat))];
     $("kChips").innerHTML = cats.map(c => `<p class="k-cat">${esc(t(c))}</p><div class="chips kc">${ITEMS.filter(i => i.cat === c && used.has(i.id)).map(i =>
       `<button type="button" class="kchip${have.has(i.id) ? " on" : ""}" data-k="${i.id}" aria-pressed="${have.has(i.id)}">${esc(i.name.replace(/ \(.*\)/, ""))}${LANG === "ar" ? "" : ` <span class="ar" data-notr lang="ar">${esc(i.ar)}</span>`}</button>`).join("")}</div>`).join("");
-    $("kitchenN").textContent = have.size ? t("{n} things at home", {n: have.size}) : "";
-    $("kClear").hidden = !have.size;
+    kSay();
   }
   $("kChips").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; const id = b.dataset.k;
     have.has(id) ? have.delete(id) : have.add(id); store("kitchen", [...have]);
     b.classList.toggle("on", have.has(id)); b.setAttribute("aria-pressed", have.has(id));
-    $("kitchenN").textContent = have.size ? t("{n} things at home", {n: have.size}) : ""; $("kClear").hidden = !have.size; smooth(); });
+    kSay(); page = PAGE; smooth(); });
   $("kClear").addEventListener("click", () => { have.clear(); store("kitchen", []); kChips(); smooth(); });
   if (have.size) $("kitchen").open = true;
   kChips();
   const buyOf = r => need(r).filter(i => !have.has(i)).reduce((s2, i) => s2 + (ITEM[i].unit === "pc" ? r.ing[i] : r.ing[i] / 1000) * ITEM[i].price, 0);
+  const keys = new Map(), keyOf = r => keys.get(r.id) || keys.set(r.id, searchKey(r.name, r.ar, r.id, ALSO[r.id], ...Object.keys(r.ing).flatMap(i => [ITEM[i].name, ITEM[i].ar, ALSO[i]]))).get(r.id);
+  // the dishes most families know come first; after them, the cheapest
+  const PICKS = ["koshary","molokhia","mahshi","chicken-rice","ful-medames","bechamel","fattah","taameya","hawawshi","shakshuka","kofta-tray","lentil-soup","bamya","chicken-shawarma","moussaka","liver","rice-pudding","torly","tilapia","basbousa","om-ali"];
+  const rank = r => { const i = PICKS.indexOf(r.id); return i < 0 ? 99 : i; };
+  const hitRank = (r, q) => { const a = fold(r.name), b = fold(r.ar), w = fold(q).trim(); return a.startsWith(w) || b.startsWith(w) ? 0 : (" " + a + " " + b).includes(" " + w) ? 1 : searchHit(searchKey(r.name, r.ar), q) ? 2 : 3; };
+  const missing = r => need(r).filter(i => !have.has(i)).length;
+  const ORDER = {cheap: (a, b) => costPerServing(a) - costPerServing(b), quick: (a, b) => a.time - b.time || costPerServing(a) - costPerServing(b), az: (a, b) => a.name.localeCompare(b.name, LANG), "": (a, b) => rank(a) - rank(b) || costPerServing(a) - costPerServing(b)};
   function render(){
-    const q = $("q").value.trim().toLowerCase(), meal = $("meal").value, max = +$("max").value || Infinity, n = +$("people").value, fam = $("people").selectedOptions[0].dataset.fam;
+    const q = $("q").value.trim(), meal = $("meal").value, max = +$("max").value || Infinity, n = +$("people").value, fam = $("people").selectedOptions[0].dataset.fam;
     const mine = $("mine") && $("mine").checked;
     const cu = MZ.worldOn() ? $("cuisine").value : "";
     const list = MZ.recipes().concat(MZ.isPaid() ? [] : RECIPES.filter(r => !FREE_RECIPES.has(r.id))).filter(r => (!cu || (cu === "eg" ? !r.world : r.cuisine === cu)) && (!meal || r.meals.includes(meal)) && costPerServing(r) <= max && (!type || (type === "fav" ? favs.has(r.id) : r.type===type)) && (!mine || prefsAllow(r, prefs)) &&
-      (!q || r.name.toLowerCase().includes(q) || r.ar.includes(q) || Object.keys(r.ing).some(i => ITEM[i].name.toLowerCase().includes(q) || ITEM[i].ar.includes(q))))
-      .sort((a,b) => (MZ.recipeOpen(b) - MZ.recipeOpen(a)) || (have.size ? (need(a).filter(i => !have.has(i)).length - need(b).filter(i => !have.has(i)).length) || (buyOf(a) - buyOf(b)) : 0) || costPerServing(a) - costPerServing(b));   // open recipes first; with a kitchen: least shopping first
+      (!q || searchHit(keyOf(r), q)))
+      .sort((a, b) => (MZ.recipeOpen(b) - MZ.recipeOpen(a)) || (q ? hitRank(a, q) - hitRank(b, q) : 0) || (have.size && !$("sort").value ? missing(a) - missing(b) || buyOf(a) - buyOf(b) : 0) || ORDER[$("sort").value](a, b));   // open recipes first; with a kitchen: least shopping first
     const open = list.filter(r => MZ.recipeOpen(r)).length;
     $("freeBar").hidden = MZ.isPaid();
     $("freeBar").querySelector("p").textContent = t("The free plan includes 10 recipes. Plus unlocks all {n}, with every ingredient and step.", {n: RECIPES.length});
-    $("count").textContent = have.size ? t(list.length===1 ? "{n} recipe, least shopping first" : "{n} recipes, least shopping first",{n:list.length}) : t(list.length===1 ? "{n} recipe, cheapest first" : "{n} recipes, cheapest first",{n:list.length});
+    $("count").textContent = LANG === "ar" ? (list.length === 1 ? "وصفة واحدة" : list.length === 2 ? "وصفتين" : list.length > 2 && list.length < 11 ? list.length + " وصفات" : list.length + " وصفة") : t(list.length === 1 ? "{n} recipe" : "{n} recipes", {n: list.length});
+    $("sort").options[0].textContent = t(have.size ? "Least shopping first" : "Our picks");
+    applied(q, meal, max, mine, cu);
     { const hi = location.hash ? list.findIndex(r => r.id === decodeURIComponent(location.hash.slice(1))) : -1; if (hi >= page) page = hi + 1; }   // a link to a dish further down still opens it
     const shown = list.slice(0, page);
     $("list").innerHTML = list.length ? shown.map(r => {
       const c = costPerServing(r);
       if (!MZ.recipeOpen(r)) return `<article class="rc lift rc-locked" data-type="${r.type}" id="${r.id}" style="view-transition-name:rc-${r.id}">
-        <div class="rtop"><span class="ico">${TYPEICON[r.type]}</span><span class="plusbadge">Plus</span></div>
+        <div class="rtop"><span class="ico">${TYPEICON.get(r.type)}</span><span class="plusbadge">Plus</span></div>
         <div class="meta">${r.meals.map(m => `<span class="tag">${t(m)}</span>`).join("")}<span class="tag grey">${typeName[r.type]}</span></div>
         <h3>${esc(r.name)}</h3><span class="ar" data-notr>${r.ar}</span>
         <div class="price"><span class="muted small">${t("{x} per person",{x:egp(c)})}</span></div>
         <button class="btn ghost small unlock" type="button" data-trial><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> ${t("Unlock with Plus")}</button></article>`;
       return `<article class="rc lift" data-type="${r.type}" id="${r.id}" style="view-transition-name:rc-${r.id}">
-        <div class="rtop"><span class="ico">${TYPEICON[r.type]}</span><span class="rfacts"><span class="tag grey">${t("{n} min",{n:r.time})}</span><span class="tag grey lvl">${t(level(r))}</span></span>
+        <div class="rtop"><span class="ico">${TYPEICON.get(r.type)}</span><span class="rfacts"><span class="tag grey">${t("{n} min",{n:r.time})}</span><span class="tag grey lvl">${t(level(r))}</span></span>
           <button type="button" class="fav${favs.has(r.id) ? " on" : ""}" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}" aria-label="${esc(t(favs.has(r.id) ? "Remove {x} from favourites" : "Add {x} to favourites", {x: r.name}))}">${heart(favs.has(r.id))}</button></div>
+        <h3><button type="button" class="rc-t" data-see="${r.id}">${esc(r.name)}</button></h3><span class="ar" data-notr lang="${LANG === "ar" ? "en" : "ar"}">${esc(r.ar)}</span>
         <div class="meta">${r.meals.map(m => `<span class="tag">${t(m)}</span>`).join("")}<span class="tag grey">${typeName[r.type]}</span>${r.world ? `<span class="tag world">${esc(cuisineName(r))}</span>` : ""}${["egg","dairy"].includes(r.type) ? `<span class="tag green">${t("Vegetarian")}</span>` : ""}</div>
-        <h3>${esc(r.name)}</h3><span class="ar" data-notr>${r.ar}</span>
         ${(a => a.length ? `<span class="allerg">${t("Contains:")} ${a.map(id => { const x = ALLERGENS.find(z => z.id===id); const lbl = x.short + (optionalAllergens(r).includes(id) ? t(" (only in the side, skip it if needed)") : ""); return prefs.allergies.includes(id) ? `<b>${lbl}</b>` : lbl; }).join(t(", "))}</span>` : `<span class="allerg">No common allergens</span>`)(allergensOf(r))}
         <div class="price"><span class="muted small">${t("{x} per person",{x:egp(c)})}</span><span><span class="muted small">${fam ? t("for your family:") : t("for {n}:",{n})} </span><b class="num">${egp(c*n)}</b></span></div>
         ${OUT[r.id] ? (o => { const home = c / o.n, save = Math.round((1 - home / ((o.lo + o.hi) / 2)) * 100);
           return `<div class="outp" title="${esc(t(OUT_SRC[o.src]))}"><span>${t(o.per === "plate" ? "Restaurant: {lo}–{hi} a plate" : "Restaurant: {lo}–{hi} a sandwich", {lo: Math.round(o.lo), hi: egp(o.hi)})}</span><b>${t(o.per === "plate" ? "At home: about {x} a plate" : "At home: about {x} a sandwich", {x: egp(home)})}${save > 0 ? ` · ${t("save {p}%", {p: save})}` : ""}</b></div>`; })(OUT[r.id]) : ""}
         ${have.size ? (ids => { const miss = ids.filter(i => !have.has(i)), got = ids.length - miss.length;
           return `<div class="kline${miss.length ? "" : " full"}"><span class="kring" style="--p:${Math.round(got / ids.length * 100)}" aria-hidden="true"><b>${got}/${ids.length}</b></span><span>${miss.length ? `${t("Still need:")} ${miss.map(i => esc(ITEM[i].name.replace(/ \(.*\)/, "").toLowerCase())).join(t(", "))}` : t("You have everything for this")}</span>${miss.length ? `<b class="num">${egp(miss.reduce((s2, i) => s2 + ((ITEM[i].unit === "pc" ? r.ing[i] : r.ing[i] / 1000) * ITEM[i].price * n), 0))}</b>` : ""}</div>`; })(need(r)) : ""}
-        <button type="button" class="btn ghost small addlist" data-add="${r.id}">${App.svg("list", 18)}${t("Add to shopping list")}</button>
-        <details${location.hash==="#"+r.id?" open":""}><summary>${t("Ingredients & how to cook")}</summary>
-          <p class="small muted serves">${fam ? t("Amounts for your family") : t("Amounts for {n} servings", {n})} · ${t("{x} a serving", {x: egp(c)})}</p>
-          <ul>${Object.entries(r.ing).map(([id,qq]) => `<li>${amount(id, qq*n)} ${esc(ITEM[id].name.toLowerCase())} <span class="muted small">${egp((ITEM[id].unit==="pc"?qq:qq/1000)*ITEM[id].price*n)}</span>${BUY[id] ? `<span class="buyhint" data-notr>${esc(buyLine(id))}</span>` : ""}</li>`).join("")}</ul>
-          ${r.ing.tuna ? `<p class="small muted buyhint">${t("For the better version, use solid tuna:")} ${esc(buyLine("tunasolid"))}</p>` : ""}
-          <ol>${r.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
-        </details></article>`;
+        <div class="rc-acts"><button type="button" class="btn ghost small addlist" data-add="${r.id}" aria-label="${esc(t("Add to list"))}: ${esc(r.name)}">${App.svg("list", 18)}<span>${t("Add to list")}</span></button><button type="button" class="btn small" data-see="${r.id}" aria-label="${esc(t("See the recipe"))}: ${esc(r.name)}">${t("See the recipe")}</button></div></article>`;
     }).join("") + (list.length > page ? `<div class="more-row"><button class="btn ghost" type="button" id="moreR">${t("Show {n} more recipes", {n: Math.min(PAGE, list.length - page)})}</button></div>` : "") : `<p class="muted">${t("No recipes match. Try a higher price, a different meal or another type.")}</p>`;
     $("moreR")?.addEventListener("click", () => { page += PAGE; render(); });
   }
-  const PAGE = 48; let page = PAGE;
+  function applied(q, meal, max, mine, cu){
+    const sel = id => $(id).selectedOptions[0].textContent, on = [];
+    if (q) on.push(["q", "“" + q + "”"]); if (meal) on.push(["meal", sel("meal")]); if (max < Infinity) on.push(["max", sel("max")]);
+    if (type) on.push(["type", $("types").querySelector(`[data-v="${type}"]`).textContent.replace("♥ ", "")]); if (cu) on.push(["cuisine", sel("cuisine")]); if (mine) on.push(["mine", t("My tastes & allergies")]);
+    $("fOn").hidden = !on.length; const k = on.filter(x => !["q", "type"].includes(x[0])).length;
+    $("fBtn").dataset.n = k || ""; $("fBtn").classList.toggle("has", !!k);
+    $("fOn").innerHTML = on.map(([id, x]) => `<button type="button" data-off="${id}">${esc(x)}<span aria-hidden="true">×</span><span class="sr">${esc(t("Remove"))}</span></button>`).join("") + (on.length > 1 ? `<button type="button" class="all" data-off="all">${esc(t("Clear all"))}</button>` : "");
+  }
+  const turnOff = id => {
+    if (id === "all") { ["q", "meal", "max", "type", "cuisine", "mine"].forEach(turnOff); return; }
+    if (id === "type") { type = ""; $("types").querySelectorAll("button").forEach(x => { const on = !x.dataset.v; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); }
+    else if (id === "mine") { if ($("mine")) $("mine").checked = false; } else if ($(id)) $(id).value = "";
+  };
+  $("fOn").addEventListener("click", e => { const b = e.target.closest("[data-off]"); if (!b) return; turnOff(b.dataset.off); page = PAGE; smooth(); $("q").focus({preventScroll: true}); });
+  $("fBtn").addEventListener("click", () => { const on = $("fPanel").classList.toggle("open"); $("fBtn").setAttribute("aria-expanded", on); });
+  const PAGE = matchMedia("(max-width:760px)").matches ? 16 : 24; let page = PAGE;   // the rest comes with "Show more"
   function cuisines() {
     const on = MZ.worldOn(); $("cuisineBox").hidden = !on; if (!on) return;
     const cur = $("cuisine").value, counts = {}; for (const r of WORLD) counts[r.cuisine] = (counts[r.cuisine] || 0) + 1;
@@ -224,7 +244,7 @@ MZ.ready(() => {
       o.textContent = t(k ? "Your family: {a} adults, {k} kids" : "Your family: {a} adults", {a, k});
       $("people").prepend(o); $("people").value = o.value;
     } }
-  for (const id of ["q","meal","max","people"]) $(id).addEventListener("input", () => { page = PAGE; smooth(); });
+  for (const id of ["q","meal","max","people","sort"]) $(id).addEventListener("input", () => { page = PAGE; smooth(); });
   /* "Open the list": the message grows into a full green screen with a list that ticks itself, then the planner opens
      under the same screen (splash.js) and it slides away to show the list */
   function goToList(e, tst){
@@ -273,6 +293,7 @@ MZ.ready(() => {
   }
   $("list").addEventListener("click", e => {
     if (e.target.closest("[data-trial]")) return Account.trial("plus");
+    const see = e.target.closest("[data-see]"); if (see) return void RecipeView.open(see.dataset.see, {n: +$("people").value || 1, fam: !!$("people").selectedOptions[0].dataset.fam});
     const f = e.target.closest("[data-fav]");
     if (f) { const id = f.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); store("favs", [...favs]);
       const on = favs.has(id); f.classList.toggle("on", on); f.setAttribute("aria-pressed", on); f.innerHTML = heart(on);
@@ -280,27 +301,26 @@ MZ.ready(() => {
       if (type === "fav") smooth(); return; }
     const a = e.target.closest("[data-add]");
     if (a) {
-      // the ingredients for the servings chosen above go into the planner's shopping list; the same item merges into one line
-      const r = recipeById(a.dataset.add), n = +$("people").value || 1, ex = store("extras") || {items: {}, recipes: []};
-      for (const [id, q] of Object.entries(ingFor(r, prefs))) ex.items[id] = (ex.items[id] || 0) + q * n;
-      const had = ex.recipes.find(x => x.id === r.id); had ? had.n = Math.round((had.n + n) * 10) / 10 : ex.recipes.push({id: r.id, n: Math.round(n * 10) / 10});
-      store("extras", ex);
-      try { const prev = JSON.parse(sessionStorage.getItem("mz-added") || "[]"); sessionStorage.setItem("mz-added", JSON.stringify([...new Set([...prev, ...Object.keys(ingFor(r, prefs))])])); } catch (e) {}   // the planner highlights these
+      // the ingredients for the servings chosen above go into the planner's shopping list
+      const r = recipeById(a.dataset.add), nIng = RecipeView.addToList(r, +$("people").value || 1);
       const tst = toast(t("{x} added to your shopping list.", {x: r.name.replace(/ (with|&) bread$/, "")}), "ok", {label: t("Open the list"), href: "planner.html#list"});
-      addedFx(a, tst, Object.keys(ingFor(r, prefs)).length);
+      addedFx(a, tst, nIng);
       tst?.querySelector(".toast-a")?.addEventListener("click", e => goToList(e, tst));
     }
   });
   $("freeBar").querySelector("button").addEventListener("click", () => Account.trial("plus"));
   MZ.onUser(() => render());
+  document.addEventListener("mz-online", e => { if (e.detail.prices) render(); });   // the online prices came in after the page was drawn
   if ($("mine")) $("mine").addEventListener("change", smooth);
   render();
   setTimeout(() => { $("list").dataset.calm = 1; }, 300);
-  const toRecipe = smooth => { if (!location.hash) return; const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (!el) return;
-    const d = el.querySelector("details"); if (d) d.open = true;
-    el.scrollIntoView({behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto", block: "start"});
-    el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); };
-  toRecipe(false); addEventListener("hashchange", () => toRecipe(true));
+  // recipes.html#koshary opens that recipe (links from your plan and the quick search)
+  const toRecipe = first => { const id = decodeURIComponent(location.hash.slice(1)), r = id && recipeById(id);
+    if (!r) { if (/^w-/.test(id) && typeof WORLD === "undefined") loadWorld().then(() => toRecipe(first), () => {}); return; }
+    const el = document.getElementById(id); if (el) { el.scrollIntoView({behavior: "auto", block: "center"}); el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); }
+    RecipeView.open(id, {n: +$("people").value || 1, fam: !!$("people").selectedOptions[0].dataset.fam, fromLink: true}); };
+  toRecipe(true); addEventListener("hashchange", () => toRecipe(false));
+  document.addEventListener("mz-fav", e => { const id = e.detail; (store("favs") || []).includes(id) ? favs.add(id) : favs.delete(id); const f = $("list").querySelector(`[data-fav="${id}"]`); if (f) { const on = favs.has(id); f.classList.toggle("on", on); f.setAttribute("aria-pressed", on); f.innerHTML = heart(on); } });
 });
 </script>
 <script>/* finish the menu bar now, so it is complete before the page first shows (no jump) */

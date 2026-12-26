@@ -43,8 +43,7 @@ const Motion = (() => {
   const SELECT = [
     "main h2", "main .eyebrow:not(.page-head *)", ".steps .step", ".pricecards .pc", ".board .more", ".cta",
     ".stats .stat", ".chartcard", ".seclead", ".twocol>div", ".honest", ".apibox", "#shopBox", ".scroll",
-    ".rc", ".plans .plan", ".compare", ".faq details", ".join", ".cgrid>*", ".soon", ".sec-saved", ".planner>*:first-child",
-    "footer .wrap>*",
+    ".plans .plan", ".compare", ".faq details", ".join", ".cgrid>*", ".soon", ".sec-saved", ".planner>*:first-child",
   ].join(",");
   let io;
   function reveal(root) {

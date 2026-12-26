@@ -6,24 +6,29 @@
 <meta name="theme-color" content="#d93d22" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111814" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mezanety – About</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=210">
-<script src="i18n.js?v=210"></script>
+<title>About Mezanety: how it works and its competitors</title>
+
+<link rel="stylesheet" href="style.css?v=232">
+<script src="i18n.js?v=221"></script>
 <script>/* the Arabic or French words load only for people reading in that language */
-if (LANG === "ar") document.write('<script src="i18n-ar.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');
-else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');</script>
-<script src="a11y.js?v=1"></script>
+if (LANG === "ar") document.write('<script src="i18n-ar.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');
+else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');</script>
+<script src="a11y.js?v=3"></script>
 <script src="splash.js?v=210"></script>
-<meta property="og:title" content="Mezanety – About">
+<meta property="og:title" content="About Mezanety: how it works and its competitors">
 <meta property="og:description" content="Why Mezanety was built, how the meal planner works and where the prices come from.">
-<meta property="og:type" content="website">
 <link rel="canonical" href="https://farisaabbasi-coder.github.io/mezanety/about.html">
+<link rel="alternate" hreflang="en" href="https://farisaabbasi-coder.github.io/mezanety/about.html">
+<link rel="alternate" hreflang="ar" href="https://farisaabbasi-coder.github.io/mezanety/about.html?mzl=ar">
+<link rel="alternate" hreflang="fr" href="https://farisaabbasi-coder.github.io/mezanety/about.html?mzl=fr">
+<link rel="alternate" hreflang="x-default" href="https://farisaabbasi-coder.github.io/mezanety/about.html">
 <meta property="og:url" content="https://farisaabbasi-coder.github.io/mezanety/about.html">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/logo-icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Mezanety ميزانيتي">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="expect" href="#mz-end" blocking="render">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -81,6 +86,7 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script
   .endcta{padding:20px;border-radius:18px}.endcta .resbtns{width:100%}.endcta .btn{flex:1}
 }
 </style>
+<link rel="stylesheet" href="tidy.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -94,7 +100,33 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script
   <div class="head-word" aria-hidden="true"><img src="logo-320.png" width="160" height="160" alt="" style="width:68%;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.28))"></div>
 </div></header>
 <main id="main" class="wrap band">
-  <section class="story" aria-labelledby="whyT">
+  <section id="competitors" aria-labelledby="rivT">
+    <h2 id="rivT">Our competitors</h2>
+    <p class="muted secp">Three apps and websites already help with part of this job. Here is what each one does, and where Mezanety is different.</p>
+    <div class="three rivals">
+      <article class="card rival"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7.5c0-1 1-1.5 1-2.5M12 7.5c0-1 1-1.5 1-2.5M16 7.5c0-1 1-1.5 1-2.5"/></svg></span><h3><a href="https://eltaybat.com/" target="_blank" rel="noopener"><span data-notr>Eltaybat <bdi lang="ar">الطيبات</bdi></span><svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h11v11M19 5L5 19"/></svg></a></h3>
+        <p>Egyptian recipes and kitchen tools</p><p class="rival-b"><b>Better than us at</b> <span>Many more Egyptian recipes, and tools for leftovers and measuring.</span></p></article>
+      <article class="card rival"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span><h3><a href="https://fattuta.com/eg/en" target="_blank" rel="noopener"><span data-notr>Fattuta <bdi lang="ar">فطوطة</bdi></span><svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h11v11M19 5L5 19"/></svg></a></h3>
+        <p>Compares supermarket prices in Egypt</p><p class="rival-b"><b>Better than us at</b> <span>Comparing prices in 17 shops. We compare 2.</span></p></article>
+      <article class="card rival"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3><a href="https://apps.apple.com/us/app/id1133637674" target="_blank" rel="noopener"><span data-notr>Samsung Food</span><svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h11v11M19 5L5 19"/></svg></a></h3>
+        <p>Recipes and meal planning</p><p class="rival-b"><b>Better than us at</b> <span>More than 240,000 recipes. We have 59 Egyptian dishes and 417 from other countries.</span></p></article>
+    </div>
+    <table class="cmp" role="table" aria-labelledby="rivT">
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What you get</th><th scope="col" role="columnheader" class="us"><span data-notr>Mezanety</span></th><th scope="col" role="columnheader"><span data-notr>Eltaybat</span></th><th scope="col" role="columnheader"><span data-notr>Fattuta</span></th><th scope="col" role="columnheader"><span data-notr>Samsung Food</span></th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th scope="row" role="rowheader">Plans your meals</th><td role="cell" class="us"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span><small>Every meal of the day</small></td><td role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span><small>One dish a day</small></td><td role="cell"><span class="nope"><span aria-hidden="true">–</span><span class="sr">No</span></span></td><td role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Fits a budget you set</th><td role="cell" class="us"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span><small>The whole plan</small></td><td role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span><small>In a separate tool, by dish</small></td><td role="cell"><span class="nope"><span aria-hidden="true">–</span><span class="sr">No</span></span></td><td role="cell"><span class="nope"><span aria-hidden="true">–</span><span class="sr">No</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Makes a shopping list</th><td role="cell" class="us"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span><small>With every price</small></td><td role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span></td><td role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span><small>A basket you fill yourself</small></td><td role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Prices at Egyptian shops</th><td role="cell" class="us"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span><small>2 shops, plus market prices</small></td><td role="cell"><span class="nope"><span aria-hidden="true">–</span><span class="sr">No</span></span><small>Estimates</small></td><td role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span><small>17 shops</small></td><td role="cell"><span class="nope"><span aria-hidden="true">–</span><span class="sr">No</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader">In Arabic</th><td role="cell" class="us"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span></td><td role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span></td><td role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.4l3 3 6-6.4"/></svg><span class="sr">Yes</span></span></td><td role="cell"><span class="nope"><span aria-hidden="true">–</span><span class="sr">No</span></span><small>Not in its language list</small></td></tr>
+      </tbody>
+    </table>
+    <div class="card diff"><h3>What makes Mezanety different</h3>
+      <ul><li>You start with your money: the plan is built to fit your budget and your family.</li><li>It plans breakfast, lunch, dinner and snacks, then prices the shopping list in Egyptian pounds.</li><li>Every price shows its source and date.</li></ul></div>
+    <p class="muted small">Checked in December 2026 on each one's own website or App Store page. A dash means we didn't find it there. These apps change, so tell us if something is out of date.</p>
+  </section>
+
+  <section class="story sec" aria-labelledby="whyT">
     <div>
       <h2 id="whyT">Why we built it</h2>
       <p>Food prices in Egypt have changed fast since 2022. Many families now plan the week around what they can afford, not what they would like to cook.</p>
@@ -135,7 +167,7 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script
     <h2 id="srcT">Where the prices come from</h2>
     <p class="muted">We collect the latest published prices and enter them into our database. Every price on the site shows where it came from and when.</p>
     <div class="src"><span>Government price portal (IDSC)</span><span>Obour wholesale market</span><span>Ministry of Supply</span><span>News reports</span><span>Talabat Mart</span><span>Carrefour</span></div>
-    <a class="btn ghost" href="prices.html#api">See the prices and the API</a>
+    <a class="btn ghost" href="prices.html">See every price and its source</a>
   </section>
 
   <section class="sec vals" aria-labelledby="valT">
@@ -143,7 +175,7 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script
     <div class="three">
       <div class="card"><h3>Honest numbers</h3><p>We show the date and source of every price, and we say clearly when something is an estimate.</p></div>
       <div class="card"><h3>Real Egyptian food</h3><p>Ful, koshary, molokhia and mahshi, the food families actually cook, not imported diet plans.</p></div>
-      <div class="card"><h3>Free to try</h3><p>Everyone gets Plus free for 14 days from their first visit. No account and no card needed.</p></div>
+      <div class="card"><h3 class="oa-only">Free for every family</h3><p class="oa-only">Everything on Mezanety is free until payments open. No account and no card needed.</p><h3 class="paid-only">Free to try</h3><p class="paid-only">Everyone gets Plus free for 14 days from their first visit. No account and no card needed.</p></div>
     </div>
   </section>
 
@@ -158,19 +190,19 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script
   </section>
 
   <section class="endcta">
-    <div><h2>Ready to plan your week?</h2><p>It takes less than a minute, and your first 14 days are free.</p></div>
+    <div><h2>Ready to plan your week?</h2><p class="oa-only">It takes less than a minute, and it's free.</p><p class="paid-only">It takes less than a minute, and your first 14 days are free.</p></div>
     <div class="resbtns"><a class="btn" href="planner.html">Open the meal planner</a><a class="btn ghost" href="contact.html">Contact us</a></div>
   </section>
 </main>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
-<script src="data.js?v=210"></script>
-<script src="api.js?v=211"></script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan meals</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Mezanety</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=251"></script>
+<script src="api.js?v=231"></script>
 <script src="account.js?v=211"></script>
-<script src="helper.js?v=211"></script>
-<script src="motion.js?v=210"></script>
-<script src="common.js?v=213"></script>
-<script src="app.js?v=210"></script>
-<script src="search.js?v=211"></script>
+<script src="helper.js?v=231"></script>
+<script src="motion.js?v=220"></script>
+<script src="common.js?v=260"></script>
+<script src="app.js?v=231"></script>
+<script src="search.js?v=220"></script>
 <script>
 MZ.ready(() => {
   // the numbers on this page come from the same data as the rest of the site

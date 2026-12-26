@@ -161,7 +161,8 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
   function build() {
     fab = document.createElement("button");
     fab.type = "button"; fab.className = "aiFab"; fab.setAttribute("aria-haspopup", "dialog"); fab.setAttribute("aria-expanded", "false");
-    fab.innerHTML = `${sparkle}<span>${esc(t("AI helper"))}</span>`;
+    fab.setAttribute("aria-label", t("Ask AI"));
+    fab.innerHTML = `<i class="aiRing" aria-hidden="true"><i></i></i>${sparkle}<span aria-hidden="true">${esc(t("Ask AI"))}</span>`;
     fab.addEventListener("click", () => panel.hidden ? open() : close());
     document.body.appendChild(fab);
 
@@ -170,22 +171,25 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
     document.body.appendChild(panel);
     panel.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
     paint(); MZ.onUser(paint);
-    // phones: the button slides away while you scroll down, and comes back when you scroll up
-    let last = scrollY, ticking = false;
-    addEventListener("scroll", () => {
-      if (ticking) return; ticking = true;
-      requestAnimationFrame(() => {
-        const y = scrollY, down = y > last + 6, up = y < last - 6;
-        if (innerWidth <= 600 && panel.hidden) { if (down && y > 200) fab.classList.add("tuck"); else if (up) fab.classList.remove("tuck"); }
-        if (down || up) last = y; ticking = false;
-      });
-    }, {passive: true});
+    // phones: the button is always there. At the top of a page it says "Ask AI"; once you scroll, or when it would sit on a button,
+    // a field or a price, it folds into a small round one (on laptops tidy.css does the same)
+    const wide = fab.offsetWidth; let rest = 0, ticking = false;
+    const covers = () => { const r = fab.getBoundingClientRect(), rtl = document.documentElement.dir === "rtl", x0 = rtl ? r.left : r.right - wide, y = r.top;
+      return [.08, .5, .92].some(k => [8, r.height - 8].some(d => document.elementsFromPoint(x0 + wide * k, y + d).some(el => !el.closest(".aiFab,.tabbar,.mzA") && el.closest("main") && (el.matches("input,select,textarea,.num") || el.closest("button,label,a.btn"))))); };
+    const settle = () => fab.classList.toggle("mini", innerWidth <= 760 && (scrollY > 60 || covers()));
+    const later = ms => { clearTimeout(rest); rest = setTimeout(settle, ms); };
+    addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { settle(); ticking = false; }); }, {passive: true});
+    addEventListener("resize", () => later(150)); later(400);
+    if (window.ResizeObserver && document.querySelector("main")) new ResizeObserver(() => later(200)).observe(document.querySelector("main"));   // the page grows while it loads
+    // a dish in an answer opens right here, on the pages that have the recipe window
+    panel.addEventListener("click", e => { const a = e.target.closest('a[href^="recipes.html#"]'), id = a && a.getAttribute("href").split("#")[1];
+      if (!a || typeof RecipeView === "undefined" || !recipeById(id)) return; e.preventDefault(); e.stopPropagation(); close(); RecipeView.open(id, {n: peopleDefault(), hash: false}); });
   }
 
   function paint() {
     const fam = canAsk(), plus = isPlus();
-    panel.innerHTML = `<header class="aiHead"><span class="aiIcon">${sparkle}</span>
-        <div><h2 id="aiTitle">${esc(t("AI kitchen helper"))}</h2><span class="aiMode">${esc(fam ? (MZ.state.ai ? t("Powered by AI · knows Mezanety's recipes and prices") : t("Built-in helper · uses Mezanety's recipes and prices")) : t("Part of the Family plan"))}</span></div>
+    panel.innerHTML = `<i class="aiRing aiEdge" aria-hidden="true"><i></i></i><header class="aiHead"><span class="aiIcon"><i class="aiRing" aria-hidden="true"><i></i></i>${sparkle}</span>
+        <div><h2 id="aiTitle">${esc(t("Ask AI"))}</h2><span class="aiMode">${esc(fam ? (MZ.state.ai ? t("Powered by AI · knows Mezanety's recipes and prices") : t("Built-in helper · uses Mezanety's recipes and prices")) : t("Part of the Family plan"))}</span></div>
         <button type="button" class="sv-x" data-x aria-label="${esc(t("Close"))}">×</button></header>
       <div class="aiLog" role="log" aria-live="polite"></div>
       ${plus ? `<div class="aiQuota"><span>${esc(t("{n} of {m} questions left today", {n: leftToday(), m: PLUS_DAILY}))}</span><button type="button" class="linkish" data-fam>${esc(t("No limit with Family"))}</button></div>` : ""}
@@ -244,7 +248,8 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
 
   function open() {
     panel.hidden = false; fab.setAttribute("aria-expanded", "true"); fab.classList.add("on");
-    (panel.querySelector("#aiIn") || panel.querySelector("[data-fam]") || panel.querySelector("[data-x]")).focus();
+    // on a phone the keyboard waits until you tap the box, so the examples can be seen first
+    const touch = matchMedia("(pointer:coarse)").matches; (!touch && panel.querySelector("#aiIn") || panel.querySelector("[data-fam]") || panel.querySelector("[data-x]")).focus({preventScroll: true});
   }
   function close() {
     // closing is quicker and quieter than opening

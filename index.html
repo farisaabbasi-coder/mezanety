@@ -6,24 +6,30 @@
 <meta name="theme-color" content="#d93d22" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111814" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mezanety – Home</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=210">
-<script src="i18n.js?v=210"></script>
+<title>Mezanety | Family meal planner for your food budget in Egypt</title>
+
+<link rel="stylesheet" href="style.css?v=232">
+<script src="i18n.js?v=221"></script>
 <script>/* the Arabic or French words load only for people reading in that language */
-if (LANG === "ar") document.write('<script src="i18n-ar.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');
-else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script><script src="i18n-v6.js?v=210"><\/script>');</script>
-<script src="a11y.js?v=1"></script>
+if (LANG === "ar") document.write('<script src="i18n-ar.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');
+else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=220"><\/script><script src="i18n-v6.js?v=222"><\/script>');</script>
+<script src="a11y.js?v=3"></script>
 <script src="splash.js?v=210"></script>
-<meta property="og:title" content="Mezanety – Home">
+<meta property="og:title" content="Mezanety | Family meal planner for your food budget in Egypt">
 <meta property="og:description" content="Mezanety plans a week of Egyptian family meals and a shopping list to fit your budget, using this month's food prices.">
-<meta property="og:type" content="website">
 <link rel="canonical" href="https://farisaabbasi-coder.github.io/mezanety/">
+<link rel="alternate" hreflang="en" href="https://farisaabbasi-coder.github.io/mezanety/">
+<link rel="alternate" hreflang="ar" href="https://farisaabbasi-coder.github.io/mezanety/?mzl=ar">
+<link rel="alternate" hreflang="fr" href="https://farisaabbasi-coder.github.io/mezanety/?mzl=fr">
+<link rel="alternate" hreflang="x-default" href="https://farisaabbasi-coder.github.io/mezanety/">
 <meta property="og:url" content="https://farisaabbasi-coder.github.io/mezanety/">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/logo-icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://farisaabbasi-coder.github.io/mezanety/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Mezanety ميزانيتي">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://farisaabbasi-coder.github.io/mezanety/#org", "name": "Mezanety", "alternateName": "ميزانيتي", "url": "https://farisaabbasi-coder.github.io/mezanety/", "logo": "https://farisaabbasi-coder.github.io/mezanety/icon-512.png"}, {"@type": "WebSite", "@id": "https://farisaabbasi-coder.github.io/mezanety/#site", "url": "https://farisaabbasi-coder.github.io/mezanety/", "name": "Mezanety", "alternateName": "ميزانيتي", "inLanguage": ["en", "ar-EG", "fr"], "publisher": {"@id": "https://farisaabbasi-coder.github.io/mezanety/#org"}}, {"@type": "WebApplication", "name": "Mezanety meal planner", "url": "https://farisaabbasi-coder.github.io/mezanety/planner.html", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "inLanguage": ["en", "ar-EG", "fr"], "description": "Plans family meals and one shopping list to fit a budget, using food prices in Egypt.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}]}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="expect" href="#mz-end" blocking="render">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -68,6 +74,8 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script
 .receipt .rh b{padding-inline:44px}
 @media(max-width:620px){.stamp b{font-size:15px}[lang=fr] .stamp b{font-size:12px;padding:0 4px}}
 .receipt .rh b{font-family:"Reem Kufi",Cairo,sans-serif}
+/* computers: the button gets its own row, so Budget, Day/Week and People all have room */
+@media(min-width:621px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}.quick .btn{grid-column:1/-1}}
 /* steps */
 .steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:26px}
 .step{position:relative;padding-top:clamp(22px,2.4vw,30px)}
@@ -200,6 +208,7 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script
 @media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fx.big{grid-row:auto;grid-column:span 2}.fx.wide{grid-column:span 2}}
 @media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr);gap:10px}.fx,.fx.big,.fx.wide{grid-column:auto;padding:18px;border-radius:20px}.fdemo{padding-top:12px}}
 </style>
+<link rel="stylesheet" href="tidy.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -219,7 +228,6 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script
     </form>
   </div>
   <div class="stage">
-    <div class="ftags" aria-hidden="true" id="ftags"></div>
     <div class="arch" aria-hidden="true"></div>
     <div class="feed"><div class="receipt" role="img" aria-labelledby="rcpLabel">
       <span class="stamp" aria-hidden="true"><b>Enjoy!</b></span>
@@ -242,7 +250,7 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script
 
 <section class="wrap statstrip" aria-label="Mezanety in numbers">
   <div><b class="num" data-count="59">59</b><span>Egyptian dishes</span></div>
-  <div><b class="num" data-count="49">49</b><span>market prices</span></div>
+  <div><b class="num" data-count="50">50</b><span>market prices</span></div>
   <div><b class="num" data-count="3">3</b><span>languages</span></div>
   <div><b class="num" data-count="30">30</b><span>days per plan</span></div>
 </section>
@@ -280,28 +288,60 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=210"><\/script
   </div>
 </section>
 
+<section class="wrap" id="tonight" aria-labelledby="tnT"><div class="tngt">
+  <div class="tn-in">
+    <h2 id="tnT">What can you cook tonight?</h2>
+    <p>Slide to what you want to spend. These are real dishes at this week's prices.</p>
+    <output class="tn-amt num" id="tnAmt" for="tnR" data-notr></output>
+    <input type="range" id="tnR" aria-label="What you want to spend">
+    <div class="tn-row"><span class="tn-fit" id="tnFit" aria-live="polite"></span>
+      <div class="rcp-n"><button type="button" data-tn="-1" aria-label="Fewer">−</button><span id="tnN" aria-live="polite"></span><button type="button" data-tn="1" aria-label="More">+</button></div></div>
+    <div class="tn-go"><a class="btn" href="planner.html">Plan the whole week</a><button class="btn ghost" type="button" id="tnMore">Show me others</button></div>
+  </div>
+  <div class="tn-list" id="tnList" data-notr></div>
+</div></section>
+
+<section class="wrap beamsec" id="sources" aria-labelledby="beamT">
+  <span class="eyebrow">Real sources</span>
+  <h2 id="beamT">How Mezanety gets its prices</h2>
+  <p class="muted" id="beamP">49 of our 50 prices come from published reports. We check each one and write down its source and date, then your plan is worked out from them.</p>
+  <div data-beam></div>
+</section>
+
 <section class="wrap"><div class="board">
   <span class="eyebrow">The market board</span>
   <h2>What staples cost this week</h2>
   <p class="bsub">Latest published prices, and how much each has risen since 2022.</p>
   <div class="pricecards" id="pcs"></div>
-  <div class="more"><span class="livechip onboard" id="live"><span class="skel"></span></span><a class="btn ghost small" href="prices.html">Compare all 49 prices</a></div>
+  <div class="more"><span class="livechip onboard" id="live"><span class="skel"></span></span><a class="btn ghost small" href="prices.html">Compare all 50 prices</a></div>
 </div></section>
+
+<section class="wrap shopsrow" aria-labelledby="shopsT">
+  <h2 id="shopsT">Compare Talabat and Carrefour</h2>
+  <p class="muted">See what the same staples cost at each shop before you go.</p>
+  <div class="shoptiles">
+    <a class="card shoptile" href="prices.html#shops"><img src="shop-talabat.webp" width="64" height="64" alt=""><span><b data-notr>Talabat Mart</b><small id="bkT"></small></span></a>
+    <a class="card shoptile" href="prices.html#shops"><img src="shop-carrefour.webp" width="64" height="64" alt=""><span><b data-notr>Carrefour</b><small id="bkC"></small></span></a>
+  </div>
+  <p class="muted small">Lowest prices we saw on the shops' websites on 30 November 2026. Mezanety isn't part of either company.</p>
+</section>
 
 <section class="wrap band" style="padding-bottom:0"><div class="cta">
   <div><h2>Ready to plan your week?</h2><p>Your budget, your family, your food. A full plan in seconds.</p></div>
   <a class="btn" href="planner.html">Open the meal planner</a>
 </div></section>
 </main>
-<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Learn</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
-<script src="data.js?v=210"></script>
-<script src="api.js?v=211"></script>
+<footer><div class="wrap"><div class="foot"><div><a class="logo" href="index.html"><img src="logo-icon.png?v=3" width="38" height="38" alt="" style="display:block">Mezanety</a><p>ميزانيتي helps Egyptian families eat well on any budget, with real dishes and this month's prices.</p></div><div><h2 class="fh">Plan meals</h2><ul><li><a href="planner.html">Meal Planner</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="prices.html">Prices</a></li></ul></div><div><h2 class="fh">Mezanety</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="subscribe.html">Subscribe</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></div><div class="foot-bar"><span>© 2026 Mezanety · ميزانيتي</span><span>Prices last checked 17/12/2026 · Made with HTML, CSS, JavaScript &amp; Node.js</span></div></div></footer>
+<script src="data.js?v=251"></script>
+<script src="api.js?v=231"></script>
 <script src="account.js?v=211"></script>
-<script src="helper.js?v=211"></script>
-<script src="motion.js?v=210"></script>
-<script src="common.js?v=213"></script>
-<script src="app.js?v=210"></script>
-<script src="search.js?v=211"></script>
+<script src="helper.js?v=231"></script>
+<script src="motion.js?v=220"></script>
+<script src="common.js?v=260"></script>
+<script src="app.js?v=231"></script>
+<script src="search.js?v=220"></script>
+<script src="recipe.js?v=100"></script>
+<script src="beam.js?v=100"></script>
 <script>
 MZ.ready(() => {
   const $ = id => document.getElementById(id);
@@ -343,7 +383,7 @@ MZ.ready(() => {
     const s = store("today"), pl = store("plan");
     if (!s || !s.meals || !s.meals.length) return false;
     if (pl){ $("qb").value = pl.budget; $("qper").value = pl.per || "day"; $("qp").value = (+pl.adults||0) + (+pl.kids||0) || s.people; }
-    if (window.App && App.sync) App.sync();
+    if (typeof App !== "undefined" && App.sync) App.sync();
     const label = {breakfast:"Breakfast", lunch:"Lunch", dinner:"Dinner", snack:"Snack"};
     const day = s.meals.map(m => ({w:t(label[m.slot]), r:RECIPES.find(r => r.id === m.id), c:m.c})).filter(d => d.r);
     $("rcpLabel").textContent = t("Your plan, day 1, for a family of {n}", {n:s.people});
@@ -357,9 +397,6 @@ MZ.ready(() => {
   }
   if (!savedReceipt()) receipt();
   dash();
-  /* little price tags float around the receipt (real prices from this month) */
-  const tagIds = [["rice", "kg"], ["chicken", "kg"], ["eggs", "pc"]];
-  $("ftags").innerHTML = tagIds.map(([id], i) => { const it = ITEM[id]; return `<span class="ftag f${i}" style="--d:${i * .7}s"><i></i>${esc(LANG === "ar" ? it.name : it.name)} <b class="num">${egp(it.price)}</b></span>`; }).join("");
   /* the numbers strip counts up the first time you see it */
   const strip = document.querySelector(".statstrip");
   if (strip && "IntersectionObserver" in window) {
@@ -381,10 +418,10 @@ MZ.ready(() => {
     const meals = s.meals.map(m => ({...m, r: RECIPES.find(r => r.id === m.id)})).filter(m => m.r);
     const tonight = meals.find(m => m.slot === "dinner") || meals[meals.length - 1];
     const nm = r => esc(r.name.replace(/ (with|&) bread$/, ""));
-    // the staple whose price moved most this month (from the price portal's daily averages)
-    const mv = DAILY.series.map(x => { const v = x.v.filter(n => n != null); return {id:x.id, ch:(v[v.length-1] - v[0]) / v[0]}; }).sort((a, b) => Math.abs(b.ch) - Math.abs(a.ch))[0];
-    const it = ITEM[mv.id], down = mv.ch < 0, chg = Math.abs(Math.round(mv.ch * 100));
-    const tk = store("ticks"), got = tk && tk.key === s.tickKey ? tk.ids.length : 0, items = s.items || 0;
+    // the staple whose price moved most in the latest month we have: the same numbers as the Prices page
+    const mv = DAILY_DEC.series.map(x => { const v = x.v.filter(n => n != null); return {id:x.id, ch:(v[v.length-1] - v[0]) / v[0]}; }).sort((a, b) => Math.abs(b.ch) - Math.abs(a.ch))[0];
+    const it = ITEM[mv.id], down = mv.ch < 0, chg = Math.abs(mv.ch * 100).toFixed(1);
+    const sh = store("shop"), mine = sh && sh.key === s.tickKey ? sh : {got: [], have: [], custom: []}, got = mine.got.length, items = (s.items || 0) - mine.have.length + mine.custom.length;   // the same list as the planner
     box.innerHTML = `
       <div class="dash-top"><div><p class="hi">${hi}</p><h2 id="dashT">${name ? t("Your plan, {n}", {n: esc(name)}) : t("Your plan")}</h2></div></div>
       <div class="bento">
@@ -437,11 +474,38 @@ MZ.ready(() => {
   }));
   // the market board
   const show = [["eggs",30,t("tray of 30")],["chicken",1,t("kg")],["beef",1,t("kg")],["rice",1,t("kg")],["milk",1,t("litre")],["sugar",1,t("kg")]];
-  $("pcs").innerHTML = show.map(([id,mult,unit]) => {
+  const board = () => { $("pcs").innerHTML = show.map(([id,mult,unit]) => {
     const it = ITEM[id], h = it.hist, x = (h[h.length-1]/h[0]).toFixed(1);
     const big = LANG === "ar" ? it.name : it.ar, small = LANG === "ar" ? it.ar : it.name;
     return `<div class="pc"><span class="ar">${big}</span><span class="en" data-notr>${esc(small)}</span><b class="num">${egp(it.price*mult)}<small>/ ${unit}</small></b><span class="rise">${t("×{x} since 2022",{x})}</span></div>`;
-  }).join("");
+  }).join(""); };
+  board();
+  /* ---------- what can you cook tonight: slide the budget, and real dishes that fit come up ---------- */
+  const tonight = (() => {
+    const R = $("tnR"), L = $("tnList"), pl = store("plan"); let n = pl ? Math.max(1, Math.min(12, (+pl.adults || 0) + (+pl.kids || 0))) : 4, turn = 0, last = "";
+    const dishes = () => MZ.recipes().filter(r => !r.world && r.meals.some(m => m === "lunch" || m === "dinner")).map(r => ({r, c: costPerServing(r) * n})).sort((a, b) => a.c - b.c);
+    // the slider runs from the cheapest dish to the dearest one, for this many people
+    const scale = first => { const d = dishes(), at = first ? null : (R.value - R.min) / (R.max - R.min || 1); R.step = 5; R.min = Math.ceil(d[0].c / 5) * 5; R.max = Math.ceil(d[d.length - 1].c / 5) * 5;
+      R.value = at === null ? Math.ceil(d[Math.floor(d.length * .6)].c / 5) * 5 : +R.min + (R.max - R.min) * at; };
+    const paint = () => {
+      const all = dishes(), b = +R.value, fit = all.filter(x => x.c <= b).reverse(), at = fit.length ? turn * 3 % fit.length : 0, ring = [...fit.slice(at), ...fit.slice(0, at)], out = [];
+      for (const x of ring) if (out.length < 3 && !out.some(y => y.r.type === x.r.type)) out.push(x);   // three different kinds first
+      for (const x of ring) if (out.length < 3 && !out.includes(x)) out.push(x);
+      R.style.setProperty("--p", (b - R.min) / (R.max - R.min || 1) * 100 + "%"); R.setAttribute("aria-valuetext", egp(b)); $("tnAmt").textContent = egp(b);
+      $("tnN").textContent = t(n === 1 ? "1 person" : "{n} people", {n}); $("tnFit").textContent = t("{n} of {m} dishes fit", {n: fit.length, m: all.length}); $("tnMore").disabled = fit.length <= 3;
+      const key = n + out.map(x => x.r.id).join(); if (key === last) return; last = key;
+      L.innerHTML = out.sort((x, y) => y.c - x.c).map((x, i) => `<button type="button" class="tn-d" data-see="${x.r.id}" data-type="${x.r.type}" style="--i:${i}"><span class="ico">${RecipeView.icon(x.r.type)}</span><span class="tn-t"><b>${esc(x.r.name)}</b><small>${esc(t("{n} min", {n: x.r.time}))} · ${esc(t(RecipeView.level(x.r)))}</small></span><b class="num tn-c">${egp(Math.ceil(x.c))}</b></button>`).join("");
+    };
+    R.addEventListener("input", () => { turn = 0; paint(); });
+    $("tnMore").addEventListener("click", () => { turn++; paint(); });
+    $("tonight").addEventListener("click", e => { const p = e.target.closest("[data-tn]"), s = e.target.closest("[data-see]");
+      if (p) { n = Math.max(1, Math.min(12, n + +p.dataset.tn)); scale(); paint(); } else if (s) RecipeView.open(s.dataset.see, {n, hash: false}); });
+    scale(true); paint(); return () => { last = ""; scale(); paint(); };
+  })();
+  // the same basket in both shops, at the lowest prices we found (the same sum as on the Prices page)
+  const shops = () => { const both = STORE_PRICES.filter(x => x.p.talabat && x.p.carrefour), sum = k => both.reduce((a, x) => a + x.p[k][0], 0);
+    for (const [id, k] of [["bkT", "talabat"], ["bkC", "carrefour"]]) if (both.length) $(id).closest(".shoptile").classList.toggle("win", sum(k) === Math.min(sum("talabat"), sum("carrefour"))), $(id).innerHTML = t("{n} staples: {x}", {n: both.length, x: `<b class="num">${esc(egp(sum(k)))}</b>`}); };
+  shops();
   $("quick").addEventListener("submit", e => {
     e.preventDefault();
     const b = +$("qb").value, p = +$("qp").value, per = $("qper").value;
@@ -453,9 +517,10 @@ MZ.ready(() => {
     const to = "planner.html?budget="+b+"&per="+per+"&adults="+adults+"&kids="+kids;
     window.MZGo ? MZGo.leave(to, e.submitter || $("quick")) : (location.href = to);
   });
-  const lc = document.getElementById("live"), st = MZ.state;
-  lc.classList.toggle("api", st.source === "api");
-  lc.textContent = st.source === "api" ? t("Live from the Mezanety API") : t("Prices last checked 17/12/2026");
+  const live = () => { const lc = $("live"), on = MZ.state.source === "api"; lc.classList.toggle("api", on); lc.textContent = t(on ? "Live from the Mezanety API" : "Prices last checked 17/12/2026"); };
+  live();
+  // the online prices came in after the page was drawn
+  document.addEventListener("mz-online", e => { live(); if (e.detail.prices) { board(); shops(); tonight(); if (!savedReceipt()) receipt(); } });
 });
 </script>
 <script>/* finish the menu bar now, so it is complete before the page first shows (no jump) */

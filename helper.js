@@ -156,13 +156,16 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
   const usedToday = () => { try { return +localStorage.getItem(dayKey()) || 0; } catch (e) { return 0; } };
   const useOne = () => { try { localStorage.setItem(dayKey(), usedToday() + 1); } catch (e) {} };
   const leftToday = () => Math.max(0, PLUS_DAILY - usedToday());
+  const AI_LOOK = "classic";   // "classic" = the green button; "glow" = the colourful "Ask AI" one, saved in ai-glow.css
+  const GLOW = AI_LOOK === "glow", ring = c => GLOW ? `<i class="aiRing${c}" aria-hidden="true"><i></i></i>` : "";
+  if (GLOW) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "ai-glow.css?v=1"; document.head.appendChild(l); }
   const sparkle = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>`;
 
   function build() {
     fab = document.createElement("button");
-    fab.type = "button"; fab.className = "aiFab"; fab.setAttribute("aria-haspopup", "dialog"); fab.setAttribute("aria-expanded", "false");
-    fab.setAttribute("aria-label", t("Ask AI"));
-    fab.innerHTML = `<i class="aiRing" aria-hidden="true"><i></i></i>${sparkle}<span aria-hidden="true">${esc(t("Ask AI"))}</span>`;
+    fab.type = "button"; fab.className = GLOW ? "aiFab glow" : "aiFab"; fab.setAttribute("aria-haspopup", "dialog"); fab.setAttribute("aria-expanded", "false");
+    fab.setAttribute("aria-label", t(GLOW ? "Ask AI" : "AI helper"));
+    fab.innerHTML = `${ring("")}${sparkle}<span aria-hidden="true">${esc(t(GLOW ? "Ask AI" : "AI helper"))}</span>`;
     fab.addEventListener("click", () => panel.hidden ? open() : close());
     document.body.appendChild(fab);
 
@@ -188,8 +191,8 @@ const RX = Object.fromEntries(Object.entries(WORDS).map(([id, w]) => [id, new Re
 
   function paint() {
     const fam = canAsk(), plus = isPlus();
-    panel.innerHTML = `<i class="aiRing aiEdge" aria-hidden="true"><i></i></i><header class="aiHead"><span class="aiIcon"><i class="aiRing" aria-hidden="true"><i></i></i>${sparkle}</span>
-        <div><h2 id="aiTitle">${esc(t("Ask AI"))}</h2><span class="aiMode">${esc(fam ? (MZ.state.ai ? t("Powered by AI · knows Mezanety's recipes and prices") : t("Built-in helper · uses Mezanety's recipes and prices")) : t("Part of the Family plan"))}</span></div>
+    panel.innerHTML = `${ring(" aiEdge")}<header class="aiHead"><span class="aiIcon">${ring("")}${sparkle}</span>
+        <div><h2 id="aiTitle">${esc(t(GLOW ? "Ask AI" : "AI kitchen helper"))}</h2><span class="aiMode">${esc(fam ? (MZ.state.ai ? t("Powered by AI · knows Mezanety's recipes and prices") : t("Built-in helper · uses Mezanety's recipes and prices")) : t("Part of the Family plan"))}</span></div>
         <button type="button" class="sv-x" data-x aria-label="${esc(t("Close"))}">×</button></header>
       <div class="aiLog" role="log" aria-live="polite"></div>
       ${plus ? `<div class="aiQuota"><span>${esc(t("{n} of {m} questions left today", {n: leftToday(), m: PLUS_DAILY}))}</span><button type="button" class="linkish" data-fam>${esc(t("No limit with Family"))}</button></div>` : ""}

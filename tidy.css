@@ -79,49 +79,16 @@ html .foot-bar{padding-block:16px 20px}
 }
 
 /* =====================================================================
-   the "Ask AI" button: a dark pill, a band of coloured light turning inside its edge, and a soft glow on the page under it
+   the AI helper button, classic look (the colourful one is saved in ai-glow.css; the switch is AI_LOOK in helper.js)
    ===================================================================== */
-html .aiFab{isolation:isolate;overflow:visible;justify-content:center;gap:0;min-width:52px;min-height:52px;padding:0 25px;border:0;border-radius:999px;background:#070a08;color:#fff;font:700 16px/1 "IBM Plex Sans Arabic",sans-serif;box-shadow:none;white-space:nowrap;
-  transition:padding .3s var(--ease-out),transform .35s var(--spring-soft),opacity .2s var(--ease-out)}
-html .aiFab>span{display:inline-block;max-width:12em;overflow:hidden;line-height:1.5;transition:max-width .3s var(--ease-out),opacity .2s}
-html .aiFab>svg{width:0;opacity:0;transition:width .3s var(--ease-out),opacity .2s}
-.aiRing{position:absolute;z-index:-1;inset:0;border-radius:inherit;overflow:hidden}
-.aiRing i{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;background:conic-gradient(from 210deg,#8b35ff,#2b3dff 18%,#0fb5c9 34%,#ffb347 50%,#ff6a2b 60%,#ff2e63 74%,#c22bff 88%,#8b35ff);animation:aiTurn 8s linear infinite}
-.aiRing::after{content:"";position:absolute;inset:8px 11px;border-radius:999px;background:#070a08;filter:blur(6px)}
-.aiFab::before{content:"";position:absolute;z-index:-2;inset:52% 9% -9px;border-radius:50%;background:linear-gradient(90deg,#9a35ff,#ff2e88 46%,#ff8a2b);filter:blur(12px);opacity:.62;transition:opacity .25s,inset .25s}
-html .aiFab:hover{transform:translateY(-1px)}html .aiFab:hover::before{opacity:.9;inset:50% 4% -12px}
-html .aiFab:focus-visible{outline:3px solid var(--red);outline-offset:4px}
-@keyframes aiTurn{to{transform:rotate(1turn)}}
+html .aiFab:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+html[data-theme=dark] .aiFab:not(.glow){background:#24503c;box-shadow:0 0 0 1.5px rgba(255,255,255,.38),0 4px 14px rgba(0,0,0,.45)}
 /* once you scroll on a laptop it folds into a round button, so it never sits on the page's text; it opens again when you point at it */
 @media(min-width:761px) and (max-width:1420px){
-  nav.top.scrolled~.aiFab:not(:hover,:focus-visible){padding:0 16px}
-  nav.top.scrolled~.aiFab:not(:hover,:focus-visible)>span{max-width:0;opacity:0}
-  nav.top.scrolled~.aiFab:not(:hover,:focus-visible)>svg{width:20px;opacity:1}
-  nav.top.scrolled~.aiFab:not(:hover,:focus-visible) .aiRing::after{inset:7px}
+  nav.top.scrolled~.aiFab:not(.glow):not(:hover,:focus-visible){width:52px;padding:0;gap:0;justify-content:center}
+  nav.top.scrolled~.aiFab:not(.glow):not(:hover,:focus-visible)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
-@media(max-width:760px){html .aiFab{width:auto;min-width:46px;min-height:46px;padding:0 19px;font-size:14.5px;inset-inline-end:14px}html .aiFab>span{display:inline-block}.aiRing::after{inset:7px 9px;filter:blur(5px)}}
-@media(max-width:760px){html .aiFab.mini{padding:0 13px}html .aiFab.mini>span{max-width:0;opacity:0}html .aiFab.mini>svg{width:20px;opacity:1}.aiFab.mini .aiRing::after{inset:6px}}
-/* its chat window wears the same black and the same turning light, in light and in dark mode */
-html .aiPanel{--bg:#070a08;--card:#141a17;--surface:#1f2824;--line:#2d3731;--ink:#f4f5f2;--muted:#abb5ae;--redtext:#ffb08a;--red:#ff8a5c;--green:#8fdcb0;isolation:isolate;background:#070a08;color:var(--ink);border:0;border-radius:28px;
-  box-shadow:0 26px 70px -14px rgba(154,53,255,.5),0 12px 44px -12px rgba(255,106,43,.42),0 2px 10px rgba(0,0,0,.35);animation:aiGrow .46s cubic-bezier(.2,.85,.25,1) backwards}
-html[dir=rtl] .aiPanel{animation-name:aiGrowR}html .aiPanel.closing{animation:aiOut .18s var(--ease-in) both}
-@keyframes aiGrow{from{clip-path:inset(calc(100% - 52px) 0 0 calc(100% - 118px) round 26px)}to{clip-path:inset(-100px round 28px)}}
-@keyframes aiGrowR{from{clip-path:inset(calc(100% - 52px) calc(100% - 118px) 0 0 round 26px)}to{clip-path:inset(-100px round 28px)}}
-.aiEdge i{width:1160px;height:1160px;margin:-580px 0 0 -580px;animation-duration:14s}html .aiEdge::after{inset:6px;border-radius:23px;filter:blur(6px)}
-html .aiHead{background:none;color:#fff;padding:20px 18px 12px 20px;gap:13px}html .aiHead h2{font-size:21px;line-height:1.25;color:#fff}html .aiMode{color:var(--muted);font-size:13px;line-height:1.45}
-html .aiIcon{position:relative;isolation:isolate;width:46px;height:46px;border-radius:50%;background:none;color:#fff}.aiIcon .aiRing i{width:96px;height:96px;margin:-48px 0 0 -48px}html .aiIcon .aiRing::after{inset:5px;filter:blur(3px)}
-html .aiHead .sv-x{width:44px;height:44px;background:rgba(255,255,255,.1);color:#fff}html .aiHead .sv-x:hover{background:rgba(255,255,255,.18)}
-html .aiLog{padding:8px 18px 14px;scrollbar-color:#2d3731 transparent}html .aiMsg.user{background:linear-gradient(100deg,#7a2bf0,#c01a72);color:#fff}html .aiMsg.bot{background:var(--card);border-color:var(--line)}html .aiMsg .num{color:#fff}
-html .aiChips{padding:2px 18px 12px;gap:8px}html .aiChips button{min-height:42px;padding:0 15px;background:var(--card);border-color:var(--line);color:var(--ink)}html .aiChips button:hover{border-color:#b26bff}
-html .aiForm{background:none;border:0;padding:0 16px 18px;gap:10px}
-html .aiForm input{min-height:50px;font-size:16px;color:#fff;border:2px solid transparent;outline:none;box-shadow:none;background:linear-gradient(#141a17,#141a17) padding-box,linear-gradient(#3a463f,#3a463f) border-box}html .aiForm input::placeholder{color:#9aa59e;opacity:1}
-html .aiForm input:focus{background:linear-gradient(#141a17,#141a17) padding-box,linear-gradient(90deg,#8b35ff,#ff2e63 55%,#ff8a2b) border-box}
-html .aiForm .btn{width:50px;min-height:50px;color:#fff;background:linear-gradient(135deg,#7a2bf0,#d11a63 62%,#e0560f);box-shadow:none}html .aiLocked{background:none}
-html .aiPanel :focus-visible:not(input){outline:3px solid #ffb347;outline-offset:2px}
-@media(max-width:600px){html .aiPanel{inset-inline:8px;width:auto;height:min(80dvh,660px);border-radius:28px}
-  @keyframes aiGrow{from{clip-path:inset(calc(100% - 124px) 6px 76px calc(100% - 116px) round 26px)}to{clip-path:inset(-100px round 28px)}}
-  @keyframes aiGrowR{from{clip-path:inset(calc(100% - 124px) calc(100% - 116px) 76px 6px round 26px)}to{clip-path:inset(-100px round 28px)}}}
-@media (prefers-reduced-motion:reduce){.aiRing i,html .aiPanel{animation:none}html .aiFab,html .aiFab>*{transition:none}}
+@media(min-width:601px) and (max-width:760px){html .aiFab.mini:not(.glow){width:50px;padding:0;gap:0;justify-content:center}html .aiFab.mini:not(.glow)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
 /* =====================================================================
    "How Mezanety gets its prices" (beam.js): sources, light along the lines, the logo, then your plan and your list
@@ -182,10 +149,10 @@ html .aiPanel :focus-visible:not(input){outline:3px solid #ffb347;outline-offset
    About: the three competitors
    ===================================================================== */
 .secp{max-width:66ch;margin:0 0 20px}
-.rival{display:flex;flex-direction:column;gap:6px}html .rival .fi{margin-bottom:6px}
+.rival{display:flex;flex-direction:column;gap:6px}.rlogo{display:grid;place-items:center;height:104px;margin-bottom:10px;padding:12px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,35,27,.1)}.rlogo img{display:block;width:auto;height:auto;max-width:100%;max-height:80px}
 html .three .rival h3{margin:0;font-size:20px}.rival h3 a{color:var(--ink);text-decoration:none}.rival h3 a:hover{text-decoration:underline;text-underline-offset:4px}
 .rival h3 bdi{color:var(--muted);font-weight:600;font-size:17px;margin-inline-start:4px}.rival .ext{margin-inline-start:7px;color:var(--muted);vertical-align:baseline}[dir=rtl] .rival .ext{transform:scaleX(-1)}
-html .three .rival-b{margin-top:auto;padding-top:12px;color:var(--ink);font-size:14.5px;line-height:1.5}.rival-b b{display:block;color:var(--green);font-size:13.5px;font-weight:700}
+html .three .rival-b.win{margin-top:0}html .three .rival-b{margin-top:auto;padding-top:12px;color:var(--ink);font-size:14.5px;line-height:1.5}.rival-b b{display:block;color:var(--muted);font-size:13.5px;font-weight:700}.rival-b.win b{color:var(--green)}
 .cmp{border-collapse:separate;border-spacing:0;margin:22px 0 18px}
 .cmp th,.cmp td{width:18.5%;padding:13px 10px;border:0;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;font-size:15.5px;color:var(--ink)}
 .cmp th:first-child{width:26%;text-align:start;padding-inline-start:4px}.cmp thead th{font:700 16px/1.3 Cairo,"IBM Plex Sans Arabic",sans-serif}.cmp thead th:first-child{font:600 14px/1.3 "IBM Plex Sans Arabic",sans-serif;color:var(--muted)}

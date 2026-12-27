@@ -1,0 +1,49 @@
+/* SAVED: the colourful "Ask AI" look (black pill, turning coloured light, glow).
+   The site uses the classic look now. To bring this one back, open helper.js and change
+   AI_LOOK = "classic" to AI_LOOK = "glow". Nothing else is needed. */
+
+/* =====================================================================
+   the "Ask AI" button: a dark pill, a band of coloured light turning inside its edge, and a soft glow on the page under it
+   ===================================================================== */
+html .aiFab{isolation:isolate;overflow:visible;justify-content:center;gap:0;min-width:52px;min-height:52px;padding:0 25px;border:0;border-radius:999px;background:#070a08;color:#fff;font:700 16px/1 "IBM Plex Sans Arabic",sans-serif;box-shadow:none;white-space:nowrap;
+  transition:padding .3s var(--ease-out),transform .35s var(--spring-soft),opacity .2s var(--ease-out)}
+html .aiFab>span{display:inline-block;max-width:12em;overflow:hidden;line-height:1.5;transition:max-width .3s var(--ease-out),opacity .2s}
+html .aiFab>svg{width:0;opacity:0;transition:width .3s var(--ease-out),opacity .2s}
+.aiRing{position:absolute;z-index:-1;inset:0;border-radius:inherit;overflow:hidden}
+.aiRing i{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;background:conic-gradient(from 210deg,#8b35ff,#2b3dff 18%,#0fb5c9 34%,#ffb347 50%,#ff6a2b 60%,#ff2e63 74%,#c22bff 88%,#8b35ff);animation:aiTurn 8s linear infinite}
+.aiRing::after{content:"";position:absolute;inset:8px 11px;border-radius:999px;background:#070a08;filter:blur(6px)}
+.aiFab::before{content:"";position:absolute;z-index:-2;inset:52% 9% -9px;border-radius:50%;background:linear-gradient(90deg,#9a35ff,#ff2e88 46%,#ff8a2b);filter:blur(12px);opacity:.62;transition:opacity .25s,inset .25s}
+html .aiFab:hover{transform:translateY(-1px)}html .aiFab:hover::before{opacity:.9;inset:50% 4% -12px}
+html .aiFab:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+@keyframes aiTurn{to{transform:rotate(1turn)}}
+/* once you scroll on a laptop it folds into a round button, so it never sits on the page's text; it opens again when you point at it */
+@media(min-width:761px) and (max-width:1420px){
+  nav.top.scrolled~.aiFab:not(:hover,:focus-visible){padding:0 16px}
+  nav.top.scrolled~.aiFab:not(:hover,:focus-visible)>span{max-width:0;opacity:0}
+  nav.top.scrolled~.aiFab:not(:hover,:focus-visible)>svg{width:20px;opacity:1}
+  nav.top.scrolled~.aiFab:not(:hover,:focus-visible) .aiRing::after{inset:7px}
+}
+@media(max-width:760px){html .aiFab{width:auto;min-width:46px;min-height:46px;padding:0 19px;font-size:14.5px;inset-inline-end:14px}html .aiFab>span{display:inline-block}.aiRing::after{inset:7px 9px;filter:blur(5px)}}
+@media(max-width:760px){html .aiFab.mini{padding:0 13px}html .aiFab.mini>span{max-width:0;opacity:0}html .aiFab.mini>svg{width:20px;opacity:1}.aiFab.mini .aiRing::after{inset:6px}}
+/* its chat window wears the same black and the same turning light, in light and in dark mode */
+html .aiPanel{--bg:#070a08;--card:#141a17;--surface:#1f2824;--line:#2d3731;--ink:#f4f5f2;--muted:#abb5ae;--redtext:#ffb08a;--red:#ff8a5c;--green:#8fdcb0;isolation:isolate;background:#070a08;color:var(--ink);border:0;border-radius:28px;
+  box-shadow:0 26px 70px -14px rgba(154,53,255,.5),0 12px 44px -12px rgba(255,106,43,.42),0 2px 10px rgba(0,0,0,.35);animation:aiGrow .46s cubic-bezier(.2,.85,.25,1) backwards}
+html[dir=rtl] .aiPanel{animation-name:aiGrowR}html .aiPanel.closing{animation:aiOut .18s var(--ease-in) both}
+@keyframes aiGrow{from{clip-path:inset(calc(100% - 52px) 0 0 calc(100% - 118px) round 26px)}to{clip-path:inset(-100px round 28px)}}
+@keyframes aiGrowR{from{clip-path:inset(calc(100% - 52px) calc(100% - 118px) 0 0 round 26px)}to{clip-path:inset(-100px round 28px)}}
+.aiEdge i{width:1160px;height:1160px;margin:-580px 0 0 -580px;animation-duration:14s}html .aiEdge::after{inset:6px;border-radius:23px;filter:blur(6px)}
+html .aiHead{background:none;color:#fff;padding:20px 18px 12px 20px;gap:13px}html .aiHead h2{font-size:21px;line-height:1.25;color:#fff}html .aiMode{color:var(--muted);font-size:13px;line-height:1.45}
+html .aiIcon{position:relative;isolation:isolate;width:46px;height:46px;border-radius:50%;background:none;color:#fff}.aiIcon .aiRing i{width:96px;height:96px;margin:-48px 0 0 -48px}html .aiIcon .aiRing::after{inset:5px;filter:blur(3px)}
+html .aiHead .sv-x{width:44px;height:44px;background:rgba(255,255,255,.1);color:#fff}html .aiHead .sv-x:hover{background:rgba(255,255,255,.18)}
+html .aiLog{padding:8px 18px 14px;scrollbar-color:#2d3731 transparent}html .aiMsg.user{background:linear-gradient(100deg,#7a2bf0,#c01a72);color:#fff}html .aiMsg.bot{background:var(--card);border-color:var(--line)}html .aiMsg .num{color:#fff}
+html .aiChips{padding:2px 18px 12px;gap:8px}html .aiChips button{min-height:42px;padding:0 15px;background:var(--card);border-color:var(--line);color:var(--ink)}html .aiChips button:hover{border-color:#b26bff}
+html .aiForm{background:none;border:0;padding:0 16px 18px;gap:10px}
+html .aiForm input{min-height:50px;font-size:16px;color:#fff;border:2px solid transparent;outline:none;box-shadow:none;background:linear-gradient(#141a17,#141a17) padding-box,linear-gradient(#3a463f,#3a463f) border-box}html .aiForm input::placeholder{color:#9aa59e;opacity:1}
+html .aiForm input:focus{background:linear-gradient(#141a17,#141a17) padding-box,linear-gradient(90deg,#8b35ff,#ff2e63 55%,#ff8a2b) border-box}
+html .aiForm .btn{width:50px;min-height:50px;color:#fff;background:linear-gradient(135deg,#7a2bf0,#d11a63 62%,#e0560f);box-shadow:none}html .aiLocked{background:none}
+html .aiPanel :focus-visible:not(input){outline:3px solid #ffb347;outline-offset:2px}
+@media(max-width:600px){html .aiPanel{inset-inline:8px;width:auto;height:min(80dvh,660px);border-radius:28px}
+  @keyframes aiGrow{from{clip-path:inset(calc(100% - 124px) 6px 76px calc(100% - 116px) round 26px)}to{clip-path:inset(-100px round 28px)}}
+  @keyframes aiGrowR{from{clip-path:inset(calc(100% - 124px) calc(100% - 116px) 76px 6px round 26px)}to{clip-path:inset(-100px round 28px)}}}
+@media (prefers-reduced-motion:reduce){.aiRing i,html .aiPanel{animation:none}html .aiFab,html .aiFab>*{transition:none}}
+

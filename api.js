@@ -3,10 +3,10 @@
    - Without it (GitHub Pages, or opening the file): prices come from data/prices.json and accounts are a demo
      kept in this browser only. Every page waits for MZ.ready before drawing. */
 /* Owner mode shows the private API Studio on the Prices page in this browser. It unlocks no paid features. */
-/* FREE_FOR_ALL: true = every feature is free for everyone and nothing locks. Payments aren't open yet, so keep it true:
-   with false, people are locked out when their 14 free days end and have no way to pay.
-   Set it to false on the day payments open. */
-const FREE_FOR_ALL = true;
+/* FREE_FOR_ALL: false = everyone gets 14 days from their first visit (Plus, with the Family extras open too), then the planner, recipes and AI helper lock.
+   Payments aren't open yet, so people can't pay when their 14 days end. To stop the locking, set it to true:
+   then every feature is open for everyone. */
+const FREE_FOR_ALL = false;
 /* OWNER: this browser sees the private tools, like the API Studio on the Prices page. */
 const OWNER = (() => {
   try {
@@ -34,7 +34,7 @@ const TRIAL_DAYS = 14;
    No account needed. When it ends, the planner, recipes and AI helper lock until the person picks Plus or Family. */
 const TRIAL = (() => {
   const day = 864e5; let start = Date.now();
-  try { const s = +localStorage.getItem("mezanety-trial-start"); if (s > 0 && s <= Date.now()) start = s; else localStorage.setItem("mezanety-trial-start", String(start)); } catch (e) {}
+  try { const s = +localStorage.getItem("mezanety-trial-start-2"); if (s > 0 && s <= Date.now()) start = s; else localStorage.setItem("mezanety-trial-start-2", String(start)); } catch (e) {}
   const end = start + TRIAL_DAYS * day;
   return { start, end, on: () => Date.now() < end, daysLeft: () => Math.max(0, Math.ceil((end - Date.now()) / day)) };
 })();
@@ -57,10 +57,12 @@ const MZ = (() => {
   }
 
   /* ---------- prices: API first, then the saved copy, then the prices built into data.js ---------- */
+  // the online price is used unless the one that came with the page was checked on a later day (PRICES_DAY in data.js)
+  const newer = n => !n.updatedAt || String(n.updatedAt).slice(0, 10) >= PRICES_DAY;
   function applyPrices(d) {
     if (!d || !Array.isArray(d.items)) return;
     for (const n of d.items) {
-      const it = ITEM[n.id]; if (!it) continue;
+      const it = ITEM[n.id]; if (!it || !newer(n)) continue;
       it.price = n.price; it.src = n.src || it.src;
       if (n.d) it.d = typeof locDate === "function" ? locDate(n.d) : n.d;
       it.updatedAt = n.updatedAt;
@@ -68,7 +70,7 @@ const MZ = (() => {
     if (Array.isArray(d.storePrices)) for (const n of d.storePrices) {
       const sp = STORE_PRICES.find(x => x.id === n.id); if (sp) sp.p = n.p;
     }
-    state.updated = d.updated || "";
+    state.updated = [d.updated || "", PRICES_DAY].sort().at(-1);
   }
   // the last prices and account seen in this browser, so the next page can draw at once (Supabase is checked right after)
   const snap = {
@@ -224,6 +226,7 @@ const MZ = (() => {
   })();
 
   const api = {
+    newer,
     ready: fn => ready.then(fn).catch(e => { console.error(e); }),
     state, onUser: f => listeners.push(f),
     open: OPEN_ACCESS,
@@ -404,7 +407,7 @@ const MZ = (() => {
       return this.worldOn() ? base.concat(WORLD) : base;
     },
     // Family only: the AI helper without a limit, the diet planner and 400+ dishes from around the world
-    isFamily: () => OPEN_ACCESS || effPlan(state.user) === "family" || (!!state.user && state.user.role === "admin"),
+    isFamily: () => OPEN_ACCESS || MZ.onTrial() || effPlan(state.user) === "family" || (!!state.user && state.user.role === "admin"),
     // dishes from around the world are an option (Mezanety stays Egyptian first): off until a Family member turns them on
     worldOn() { return typeof WORLD !== "undefined" && this.isFamily() && store("world") === true; },
     recipeOpen(r) { return r.world ? this.isFamily() : this.isPaid() || FREE_RECIPES.has(r.id); },

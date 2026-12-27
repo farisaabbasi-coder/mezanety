@@ -276,7 +276,7 @@ const App = (() => {
       const old = document.querySelector(".staticnote"); if (MZ.online()) return old && old.remove();
       const bar = document.querySelector(".foot-bar"); if (!bar || old) return;
       const n = document.createElement("p"); n.className = "staticnote";
-      n.textContent = t("Not connected to our server right now: your plans and lists are saved on this device only. Prices were last checked on 17/12/2026.");
+      n.textContent = t("Not connected to our server right now: your plans and lists are saved on this device only. Prices were last checked on 27/12/2026.");
       bar.after(n);
     };
     if (typeof MZ !== "undefined") { MZ.ready(say); document.addEventListener("mz-online", say); }

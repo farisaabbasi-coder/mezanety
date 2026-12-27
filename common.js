@@ -204,7 +204,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     const tr = by && by.querySelector(".tr");
     if (tr) {
       if (MZ.open) { tr.className = "tr"; tr.innerHTML = `${t("Free for everyone")}<a href="subscribe.html#join">${t("Join the list")}</a>`; }
-      else if (MZ.onTrial()) { const n = MZ.trial.daysLeft(); tr.className = "tr"; tr.innerHTML = `${t(n <= 1 ? "Plus free: last day" : "Plus free: {n} days left", { n })}<a href="subscribe.html">${t("See plans")}</a>`; }
+      else if (MZ.onTrial()) { const n = MZ.trial.daysLeft(); tr.className = "tr"; tr.innerHTML = `${t(n <= 1 ? "Last day of Plus" : "{n} days left of Plus", { n })}<a href="subscribe.html">${t("See plans")}</a>`; }
       else if (MZ.locked()) { tr.className = "tr end"; tr.innerHTML = `${t("Your free trial has ended")}<a href="subscribe.html">${t("Choose a plan")}</a>`; }
       else tr.textContent = "";
     }

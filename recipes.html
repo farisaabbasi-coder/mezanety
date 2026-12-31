@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="style.css?v=232">
 <script src="i18n.js?v=221"></script>
 <script>/* the Arabic or French words load only for people reading in that language */
-if (LANG === "ar") document.write('<script src="i18n-ar.js?v=221"><\/script><script src="i18n-v6.js?v=226"><\/script>');
-else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=221"><\/script><script src="i18n-v6.js?v=226"><\/script>');</script>
+if (LANG === "ar") document.write('<script src="i18n-ar.js?v=221"><\/script><script src="i18n-v6.js?v=228"><\/script>');
+else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=221"><\/script><script src="i18n-v6.js?v=228"><\/script>');</script>
 <script src="a11y.js?v=5"></script>
 <script src="splash.js?v=210"></script>
 <meta property="og:title" content="Egyptian recipes with the cost for your family | Mezanety">
@@ -72,7 +72,6 @@ details li{margin-bottom:4px}
   .rc{padding:14px;gap:6px;border-radius:16px}
   .rc{position:relative}
   .rtop{position:absolute;top:12px;inset-inline-end:12px}
-  .rtop .ico{display:none}
   .rc .meta{padding-inline-end:64px}
 
   .rc h3{font-size:17px}.rc .ar{font-size:15px}
@@ -80,7 +79,7 @@ details li{margin-bottom:4px}
 }
 .outp{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:var(--greenbg);font-size:13.5px}.outp span{color:var(--muted)}.outp b{color:var(--green)}
 </style>
-<link rel="stylesheet" href="tidy.css?v=17">
+<link rel="stylesheet" href="tidy.css?v=20">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -120,17 +119,19 @@ details li{margin-bottom:4px}
 <script src="account.js?v=211"></script>
 <script src="helper.js?v=232"></script>
 <script src="motion.js?v=220"></script>
-<script src="common.js?v=262"></script>
+<script src="common.js?v=263"></script>
 <script src="app.js?v=232"></script>
 <script src="search.js?v=220"></script>
-<script src="recipe.js?v=100"></script>
+<script src="photos.js?v=101"></script>
+<script src="videos.js?v=100"></script>
+<script src="recipe.js?v=103"></script>
 <script>
 MZ.ready(() => {
   const $ = id => document.getElementById(id);
   const typeName = {veg:t("Vegetarian"),egg:t("Eggs"),dairy:t("Dairy"),chicken:t("Chicken"),beef:t("Beef"),fish:t("Fish")};
   let type = "";
   const prefs = getPrefs();
-  const level = RecipeView.level, heart = RecipeView.heart, TYPEICON = {get: RecipeView.icon};
+  const level = RecipeView.level, heart = RecipeView.heart;
   const favs = new Set(store("favs") || []);
   $("eyeCount").textContent = t("{n} Egyptian dishes",{n:RECIPES.length});
   $("types").innerHTML = [["","All"],["fav","♥ Favourites"],["veg","Vegetarian"],["egg","Eggs"],["dairy","Dairy"],["chicken","Chicken"],["beef","Beef"],["fish","Fish"]]
@@ -161,7 +162,7 @@ MZ.ready(() => {
   const buyOf = r => need(r).filter(i => !have.has(i)).reduce((s2, i) => s2 + (ITEM[i].unit === "pc" ? r.ing[i] : r.ing[i] / 1000) * ITEM[i].price, 0);
   const keys = new Map(), keyOf = r => keys.get(r.id) || keys.set(r.id, searchKey(r.name, r.ar, r.id, ALSO[r.id], ...Object.keys(r.ing).flatMap(i => [ITEM[i].name, ITEM[i].ar, ALSO[i]]))).get(r.id);
   // the dishes most families know come first; after them, the cheapest
-  const PICKS = ["koshary","molokhia","mahshi","chicken-rice","ful-medames","bechamel","fattah","taameya","hawawshi","shakshuka","kofta-tray","lentil-soup","bamya","chicken-shawarma","moussaka","liver","rice-pudding","torly","tilapia","basbousa","om-ali"];
+  const PICKS = ["koshary","chicken-rice","bechamel","molokhia","ful-medames","mahshi","fattah","taameya","hawawshi","shakshuka","kofta-tray","lentil-soup","bamya","chicken-shawarma","moussaka","liver","rice-pudding","torly","tilapia","basbousa","om-ali"];
   const rank = r => { const i = PICKS.indexOf(r.id); return i < 0 ? 99 : i; };
   const hitRank = (r, q) => { const a = fold(r.name), b = fold(r.ar), w = fold(q).trim(); return a.startsWith(w) || b.startsWith(w) ? 0 : (" " + a + " " + b).includes(" " + w) ? 1 : searchHit(searchKey(r.name, r.ar), q) ? 2 : 3; };
   const missing = r => need(r).filter(i => !have.has(i)).length;
@@ -184,13 +185,13 @@ MZ.ready(() => {
     $("list").innerHTML = list.length ? shown.map(r => {
       const c = costPerServing(r);
       if (!MZ.recipeOpen(r)) return `<article class="rc lift rc-locked" data-type="${r.type}" id="${r.id}" style="view-transition-name:rc-${r.id}">
-        <div class="rtop"><span class="ico">${TYPEICON.get(r.type)}</span><span class="plusbadge">Plus</span></div>
+        <div class="rtop${PHOTOS[r.id] ? " pic" : ""}">${dishPhoto(r.id, "rc-pic")}<span class="plusbadge">Plus</span></div>
         <div class="meta">${r.meals.map(m => `<span class="tag">${t(m)}</span>`).join("")}<span class="tag grey">${typeName[r.type]}</span></div>
         <h3>${esc(r.name)}</h3><span class="ar" data-notr>${r.ar}</span>
         <div class="price"><span class="muted small">${t("{x} per person",{x:egp(c)})}</span></div>
         <button class="btn ghost small unlock" type="button" data-trial><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> ${t("Unlock with Plus")}</button></article>`;
       return `<article class="rc lift" data-type="${r.type}" id="${r.id}" style="view-transition-name:rc-${r.id}">
-        <div class="rtop"><span class="ico">${TYPEICON.get(r.type)}</span><span class="rfacts"><span class="tag grey">${t("{n} min",{n:r.time})}</span><span class="tag grey lvl">${t(level(r))}</span></span>
+        <div class="rtop${PHOTOS[r.id] ? " pic" : ""}">${dishPhoto(r.id, "rc-pic")}<span class="rfacts"><span class="tag grey">${t("{n} min",{n:r.time})}</span><span class="tag grey lvl">${t(level(r))}</span></span>
           <button type="button" class="fav${favs.has(r.id) ? " on" : ""}" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}" aria-label="${esc(t(favs.has(r.id) ? "Remove {x} from favourites" : "Add {x} to favourites", {x: r.name}))}">${heart(favs.has(r.id))}</button></div>
         <h3><button type="button" class="rc-t" data-see="${r.id}">${esc(r.name)}</button></h3><span class="ar" data-notr lang="${LANG === "ar" ? "en" : "ar"}">${esc(r.ar)}</span>
         <div class="meta">${r.meals.map(m => `<span class="tag">${t(m)}</span>`).join("")}<span class="tag grey">${typeName[r.type]}</span>${r.world ? `<span class="tag world">${esc(cuisineName(r))}</span>` : ""}${["egg","dairy"].includes(r.type) ? `<span class="tag green">${t("Vegetarian")}</span>` : ""}</div>

@@ -1,8 +1,8 @@
 /* The recipe window. It opens from a recipe card, or from a meal in your plan (so you never leave the plan).
-   First the whole recipe: ingredients with the amounts for your family, and the steps. Then "Start cooking": one step at a time in
+   First the whole recipe: ingredients with the amounts for your family, and the steps. A video of the dish opens on YouTube.
+   Then "Start cooking": one step at a time in
    big letters, the screen stays on, and a step that says "5 minutes" gets its own timer. */
 const RecipeView = (() => {
-  const TYPEICON = {"veg": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M8 32C8 16 18 7 33 7c0 15-9 25-25 25z\" fill=\"#1f6e45\" opacity=\".25\"/><path d=\"M8 32C8 16 18 7 33 7c0 15-9 25-25 25zM8 32L24 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "egg": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M20 5c7 0 12 11 12 18a12 12 0 0 1-24 0C8 16 13 5 20 5z\" fill=\"#f3d7b8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"16\" rx=\"2\" ry=\"4\" fill=\"#fff\"/></svg>", "dairy": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M14 5h12v6l4 6v18H10V17l4-6z\" fill=\"#fff\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10 22h20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"28\" r=\"2.5\" fill=\"#1f6e45\"/></svg>", "chicken": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M24 6c6 0 10 4 10 10s-6 10-12 9l-7 7a3 3 0 1 1-4-1 3 3 0 1 1-1-4l7-7c-1-8 2-14 7-14z\" fill=\"#f3d7b8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "beef": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M10 9c10-4 22 2 22 12s-8 12-16 12S5 27 6 19c1-5 2-8 4-10z\" fill=\"#d93d22\" opacity=\".85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"24\" cy=\"19\" rx=\"4\" ry=\"3\" fill=\"#fff\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "fish": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M5 20c6-9 18-9 24 0c-6 9-18 9-24 0zM29 20l7-6v12z\" fill=\"#1f6e45\" opacity=\".18\"/><path d=\"M5 20c6-9 18-9 24 0c-6 9-18 9-24 0zM29 20l7-6v12z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"18\" r=\"1.8\" fill=\"currentColor\"/></svg>"};
   const AR_ = LANG === "ar", FRA = LANG === "fr", num = n => nf(FRA ? "fr-FR" : "en-US", 1).format(n);
   const ic = (d, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const I = {clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/>', play: '<path d="M7 4.5l12 7.5-12 7.5z" fill="currentColor"/>', list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
@@ -27,7 +27,6 @@ const RecipeView = (() => {
   const favs = () => new Set(store("favs") || []);
 
   let dlg, cur, n = 5, o = {}, step = -1, opener = null, pushed = false, wake = null;
-  const ready = new Set();   // ingredients ticked while cooking
 
   /* ---------- a kitchen timer that keeps running while you change steps ---------- */
   let tm = null;
@@ -49,7 +48,6 @@ const RecipeView = (() => {
     dlg = document.createElement("dialog"); dlg.className = "acct rcp"; dlg.setAttribute("aria-labelledby", "rcpT"); dlg.setAttribute("data-notr", "");
     document.body.appendChild(dlg);
     dlg.addEventListener("click", e => { if (e.target === dlg) return dlg.close(); const b = e.target.closest("[data-do]"); if (b) act(b.dataset.do, b); });
-    dlg.addEventListener("change", e => { const i = e.target.dataset.ing; if (i) e.target.checked ? ready.add(i) : ready.delete(i); });
     dlg.addEventListener("close", () => { awake(false); step = -1;
       if (pushed) { pushed = false; history.back(); } else if (location.hash === "#" + (cur && cur.id)) history.replaceState(history.state, "", location.pathname + location.search);
       if (opener && opener.isConnected) opener.focus({preventScroll: true}); });
@@ -65,7 +63,7 @@ const RecipeView = (() => {
   function act(k, b){
     if (k === "close") return dlg.close();
     if (k === "less" || k === "more") { n = Math.max(1, Math.min(20, Math.round(n) + (k === "more" ? 1 : -1))); o.fam = false; paint(); dlg.querySelector(`[data-do=${k}]`)?.focus(); return; }
-    if (k === "cook") { step = 0; ready.clear(); awake(true); return paint(true); }
+    if (k === "cook") { step = 1; awake(true); return paint(true); }
     if (k === "next") return move(1);
     if (k === "back") return move(-1);
     if (k === "timer") return startTimer(+b.dataset.min);
@@ -76,46 +74,64 @@ const RecipeView = (() => {
   }
   function move(d){
     const last = cur.steps.length + 1, next = step + d;
-    if (next < 0) { step = -1; awake(false); return paint(true); }
+    if (next < 1) { step = -1; awake(false); return paint(true); }
     if (next > last) return dlg.close();
     step = next; paint(true, d);
   }
 
+  // a video of the dish, spoken in the language the site is in (videos.js)
+  const video = r => { const v = typeof VIDEOS !== "undefined" && VIDEOS[r.id] && VIDEOS[r.id][LANG]; return v ? `<a class="rcp-yt" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" aria-label="${esc(t("Watch how to cook"))}: ${esc(r.name)} (YouTube)"><img src="youtube.webp" width="29" height="20" alt="">${esc(t("Watch how to cook"))}</a>` : ""; };
   const people = () => o.fam ? t("Your family") : t(n === 1 ? "1 serving" : "{n} servings", {n: num(n)});
-  const row = ([id, q], tickable) => { const it = ITEM[id], buy = BUY[id] ? `<small>${esc(buyLine(id))}</small>` : "";
-    return tickable ? `<li><label><input type="checkbox" data-ing="${id}"${ready.has(id) ? " checked" : ""}><span>${esc(it.name.replace(/ \(.*\)/, ""))}</span><b class="num">${esc(amount(id, q * n))}</b></label></li>`
-      : `<li><span class="rcp-in">${esc(it.name.replace(/ \(.*\)/, ""))}${buy}</span><b class="num">${esc(amount(id, q * n))}</b><span class="num rcp-c">${esc(egp(costOf(cur, id, q) * n))}</span></li>`; };
+  const row = ([id, q]) => { const it = ITEM[id], buy = BUY[id] ? `<small>${esc(buyLine(id))}</small>` : "";
+    return `<li><span class="rcp-in">${esc(it.name.replace(/ \(.*\)/, ""))}${buy}</span><b class="num">${esc(amount(id, q * n))}</b><span class="num rcp-c">${esc(egp(costOf(cur, id, q) * n))}</span></li>`; };
 
   function paint(fresh, dir){
     const r = cur, ing = Object.entries(ingFor(r, getPrefs())), c = costPerServing(r), f = favs().has(r.id);
     const xBtn = `<button type="button" class="rcp-x" data-do="close" aria-label="${esc(t("Close"))}">×</button>`;
     dlg.classList.toggle("cooking", step >= 0);
     if (step < 0) {
-      dlg.innerHTML = `<header class="rcp-head" data-type="${r.type}"><span class="ico">${TYPEICON[r.type]}</span>
-          <div><h2 id="rcpT" tabindex="-1">${esc(r.name)}</h2><p class="ar" lang="${AR_ ? "en" : "ar"}">${esc(r.ar)}</p></div>${xBtn}</header>
+      dlg.innerHTML = `<header class="rcp-head" data-type="${r.type}"><div><h2 id="rcpT" tabindex="-1">${esc(r.name)}</h2><p class="ar" lang="${AR_ ? "en" : "ar"}">${esc(r.ar)}</p></div>${xBtn}</header>
         <div class="rcp-body">
           <div class="rcp-facts"><span><b class="num">${r.time}</b> ${esc(t("min"))}</span><span><b>${esc(t(level(r)))}</b></span><span><b class="num">${esc(egp(c))}</b> ${esc(t("a serving"))}</span></div>
           <div class="rcp-cols"><section><div class="rcp-h"><h3>${esc(t("Ingredients"))}</h3>
               <div class="rcp-n"><button type="button" data-do="less" aria-label="${esc(t("Fewer"))}"${n <= 1 ? " disabled" : ""}>−</button><span aria-live="polite">${esc(people())}</span><button type="button" data-do="more" aria-label="${esc(t("More"))}">+</button></div></div>
             <ul class="rcp-ing">${ing.map(x => row(x)).join("")}<li class="rcp-tot"><span class="rcp-in">${esc(t("Total"))}</span><b class="num">${esc(egp(c * n))}</b></li></ul>
             ${r.ing.tuna ? `<p class="small muted">${esc(t("For the better version, use solid tuna:"))} ${esc(buyLine("tunasolid"))}</p>` : ""}</section>
-          <section><div class="rcp-h"><h3>${esc(t("How to cook"))}</h3></div><ol class="rcp-steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></section></div>
+          <section><div class="rcp-h"><h3>${esc(t("How to cook"))}</h3>${video(r)}</div><ol class="rcp-steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></section></div>
         </div>
         <footer class="rcp-foot"><button type="button" class="fav${f ? " on" : ""}" data-do="fav" aria-pressed="${f}" aria-label="${esc(t(f ? "Remove {x} from favourites" : "Add {x} to favourites", {x: r.name}))}">${heart(f)}</button>
           ${o.add === false ? "" : `<button type="button" class="btn ghost" data-do="add">${ic(I.list)}<span class="rcp-l">${esc(t("Add to shopping list"))}</span><span class="rcp-s" aria-hidden="true">${esc(t("Add to list"))}</span></button>`}
           <button type="button" class="btn" data-do="cook">${ic(I.play, 16)}${esc(t("Start cooking"))}</button></footer>`;
     } else {
-      const total = r.steps.length, min = step > 0 && step <= total ? minutesIn(r.steps[step - 1]) : 0, end = step > total;
+      const total = r.steps.length, min = step <= total ? minutesIn(r.steps[step - 1]) : 0, end = step > total;
       dlg.innerHTML = `<header class="rcp-head slim"><h2 id="rcpT">${esc(r.name)}</h2>${timerPill()}${xBtn}</header>
-        <div class="rcp-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${Math.min(step, total)}" aria-label="${esc(t("Step {a} of {b}", {a: Math.min(step, total), b: total}))}">${Array.from({length: total + 1}, (_, i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>
+        <div class="rcp-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${Math.min(step, total)}" aria-label="${esc(t("Step {a} of {b}", {a: Math.min(step, total), b: total}))}">${Array.from({length: total}, (_, i) => `<i class="${i < step ? "on" : ""}"></i>`).join("")}</div>
         <div class="rcp-body"><div class="rcp-one${fresh ? " in" : ""}" style="--from:${(dir || 1) * (AR_ ? -1 : 1)}">${
-          step === 0 ? `<p class="rcp-k">${esc(t("Before you start"))}</p><h3>${esc(t("Get these ready"))}</h3><ul class="rcp-ready">${ing.map(x => row(x, true)).join("")}</ul>`
-          : end ? `<div class="rcp-end"><span class="rcp-ok">${ic(I.tick, 40)}</span><h3>${esc(t("Enjoy your meal!"))}</h3><p>${esc(t("{x} for {n}, about {c}.", {x: r.name, n: people().toLowerCase(), c: egp(c * n)}))}</p><button type="button" class="btn ghost" data-do="fav">${heart(f)}${esc(t(f ? "In your favourites" : "Add to favourites"))}</button></div>`
+          end ? `<div class="rcp-end"><span class="rcp-ok">${ic(I.tick, 40)}</span><h3>${esc(t("Enjoy your meal!"))}</h3><p>${esc(t("{x} for {n}, about {c}.", {x: r.name, n: people().toLowerCase(), c: egp(c * n)}))}</p><button type="button" class="btn ghost" data-do="fav">${heart(f)}${esc(t(f ? "In your favourites" : "Add to favourites"))}</button></div>`
           : `<p class="rcp-k" aria-live="polite">${esc(t("Step {a} of {b}", {a: step, b: total}))}</p><p class="rcp-big">${esc(r.steps[step - 1])}</p>${min && !tm ? `<button type="button" class="btn ghost" data-do="timer" data-min="${min}">${ic(I.clock)}${esc(t("Start a {n} min timer", {n: min}))}</button>` : ""}`}</div></div>
-        <footer class="rcp-foot"><button type="button" class="btn ghost" data-do="back">${esc(t("Back"))}</button><button type="button" class="btn" data-do="${end ? "close" : "next"}">${esc(t(end ? "Close" : step === 0 ? "First step" : step === total ? "Finish" : "Next step"))}</button></footer>`;
+        <footer class="rcp-foot"><button type="button" class="btn ghost" data-do="back">${esc(t("Back"))}</button><button type="button" class="btn" data-do="${end ? "close" : "next"}">${esc(t(end ? "Close" : step === total ? "Finish" : "Next step"))}</button></footer>`;
       if (fresh) dlg.querySelector(".rcp-foot .btn:last-child").focus({preventScroll: true});
     }
     if (fresh) { const b = dlg.querySelector(".rcp-body"); if (b) b.scrollTop = 0; }
+  }
+
+  /* the window grows out of the card you pressed, then the recipe lays itself out: title, facts, ingredients, steps.
+     Closing stays a quick fade. Nothing moves for people who asked for less motion. */
+  const calm = () => (typeof Motion !== "undefined" && Motion.calm) || matchMedia("(prefers-reduced-motion:reduce)").matches || !Element.prototype.animate;
+  function unfold(a){
+    const d = dlg.getBoundingClientRect(), w = Math.min(a.width, d.width), h = Math.min(a.height, d.height), side = (d.width - w) / 2, out = "cubic-bezier(.22,1,.36,1)";
+    dlg.animate([
+      {clipPath: `inset(0px ${side}px ${d.height - h}px ${side}px round 22px)`, transform: `translate(${a.left + a.width / 2 - d.left - d.width / 2}px,${a.top - d.top}px)`},
+      {clipPath: "inset(-70px -70px -70px -70px round 70px)", transform: "none"}], {duration: 520, easing: out});
+    dlg.animate([{opacity: 0}, {opacity: 1}], {duration: 130, easing: "linear"});   // the card melts into the window instead of going blank
+    const all = s => [...dlg.querySelectorAll(s)], rise = (el, delay, y = 16) => el.animate([{opacity: 0, transform: `translateY(${y}px)`}, {opacity: 1, transform: "none"}], {duration: 380, delay, easing: out, fill: "backwards"});
+    all(".rcp-head>div").forEach(el => rise(el, 60, 10));
+    all(".rcp-facts span").forEach((el, i) => rise(el, 120 + i * 45));
+    all(".rcp-h").forEach(el => rise(el, 180));
+    all(".rcp-ing li").forEach((el, i) => rise(el, 210 + Math.min(i, 8) * 40));
+    all(".rcp-steps li").forEach((el, i) => { const at = 230 + Math.min(i, 7) * 70; rise(el, at);
+      try { el.animate([{transform: "scale(.5)"}, {transform: "scale(1.12)", offset: .6}, {transform: "none"}], {duration: 420, delay: at + 60, easing: out, fill: "backwards", pseudoElement: "::before"}); } catch (e) {} });
+    all(".rcp-foot").forEach(el => rise(el, 220, 24));
   }
 
   function open(id, opt = {}){
@@ -123,11 +139,14 @@ const RecipeView = (() => {
     if (typeof MZ !== "undefined" && MZ.recipeOpen && !MZ.recipeOpen(r)) { Account.trial("plus"); return false; }
     if (!dlg) build(); if (dlg.open) return true;
     cur = r; o = opt; n = Math.max(1, +opt.n || 1); step = -1; opener = document.activeElement;
+    const from = opt.fromLink || calm() ? null : opener.closest?.(".rc,.tn-d,.sw-opt,.meal") || document.querySelector(`.rc[id="${id}"]`);
+    dlg.classList.toggle("rcp-fly", !!from);
     paint(); dlg.showModal(); dlg.querySelector("#rcpT").focus({preventScroll: true}); dlg.querySelector(".rcp-body").scrollTop = 0;
+    if (from) unfold(from.getBoundingClientRect());
     if (!opt.fromLink) { pushed = true; history.pushState({rcp: id}, "", opt.hash === false ? location.href : "#" + id); } else pushed = false;
     return true;
   }
-  return {open, addToList, amount, level, heart, icon: k => TYPEICON[k]};
+  return {open, addToList, amount, level, heart};
 })();
 
 /* ---------- the "Dishes from around the world" switch (recipes page and meal planner) ---------- */

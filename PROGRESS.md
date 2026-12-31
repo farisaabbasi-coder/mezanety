@@ -146,3 +146,12 @@ Status: [x] done and tested · [ ] still to do · [~] partly done / limitation e
 - Talabat and Carrefour logos on Home, Prices and the Talabat button. Floating price bubbles removed. Footer links readable.
 - About: "Our competitors" (checked 26 Dec 2026: Eltaybat, Fattuta, Cookpad, Mealime, Samsung Food). Re-check before presenting later.
 - Accessibility button: back to the original size and place.
+
+## 31 Dec 2026: real photos
+- All 59 Egyptian dishes have a real photograph from Pexels or Unsplash (photos/, small ones in photos/small/), on the recipe
+  cards, the home page and the planner (not in the recipe window, which opens out of the card instead). The cartoon food icons are gone. Free licences, no credit needed.
+- photos.js links to each photo's own page. Closest matches rather than the exact dish: liver (roast beef), ful-eggs (shakshuka),
+  feteer (paratha), roz-meammar, qolqas, guava-dates (dates only), om-ali (rice pudding with nuts), spinach.
+- To change a photo: put your own 800x600 .webp in photos/ (240x180 in photos/small/) with the dish's name, and raise ?v= in photos.js.
+- Recipe window: "Watch how to cook" opens a YouTube video in the site's language (videos.js, 3 per dish). "Start cooking" goes
+  straight to step 1; the ingredients are only on the first page.

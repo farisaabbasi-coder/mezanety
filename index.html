@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="style.css?v=232">
 <script src="i18n.js?v=221"></script>
 <script>/* the Arabic or French words load only for people reading in that language */
-if (LANG === "ar") document.write('<script src="i18n-ar.js?v=221"><\/script><script src="i18n-v6.js?v=226"><\/script>');
-else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=221"><\/script><script src="i18n-v6.js?v=226"><\/script>');</script>
+if (LANG === "ar") document.write('<script src="i18n-ar.js?v=221"><\/script><script src="i18n-v6.js?v=228"><\/script>');
+else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=221"><\/script><script src="i18n-v6.js?v=228"><\/script>');</script>
 <script src="a11y.js?v=5"></script>
 <script src="splash.js?v=210"></script>
 <meta property="og:title" content="Mezanety | Family meal planner for your food budget in Egypt">
@@ -208,7 +208,7 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=221"><\/script
 @media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fx.big{grid-row:auto;grid-column:span 2}.fx.wide{grid-column:span 2}}
 @media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr);gap:10px}.fx,.fx.big,.fx.wide{grid-column:auto;padding:18px;border-radius:20px}.fdemo{padding-top:12px}}
 </style>
-<link rel="stylesheet" href="tidy.css?v=17">
+<link rel="stylesheet" href="tidy.css?v=20">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -337,10 +337,12 @@ else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=221"><\/script
 <script src="account.js?v=211"></script>
 <script src="helper.js?v=232"></script>
 <script src="motion.js?v=220"></script>
-<script src="common.js?v=262"></script>
+<script src="common.js?v=263"></script>
 <script src="app.js?v=232"></script>
 <script src="search.js?v=220"></script>
-<script src="recipe.js?v=100"></script>
+<script src="photos.js?v=101"></script>
+<script src="videos.js?v=100"></script>
+<script src="recipe.js?v=103"></script>
 <script src="beam.js?v=100"></script>
 <script>
 MZ.ready(() => {
@@ -494,7 +496,7 @@ MZ.ready(() => {
       R.style.setProperty("--p", (b - R.min) / (R.max - R.min || 1) * 100 + "%"); R.setAttribute("aria-valuetext", egp(b)); $("tnAmt").textContent = egp(b);
       $("tnN").textContent = t(n === 1 ? "1 person" : "{n} people", {n}); $("tnFit").textContent = t("{n} of {m} dishes fit", {n: fit.length, m: all.length}); $("tnMore").disabled = fit.length <= 3;
       const key = n + out.map(x => x.r.id).join(); if (key === last) return; last = key;
-      L.innerHTML = out.sort((x, y) => y.c - x.c).map((x, i) => `<button type="button" class="tn-d" data-see="${x.r.id}" data-type="${x.r.type}" style="--i:${i}"><span class="ico">${RecipeView.icon(x.r.type)}</span><span class="tn-t"><b>${esc(x.r.name)}</b><small>${esc(t("{n} min", {n: x.r.time}))} · ${esc(t(RecipeView.level(x.r)))}</small></span><b class="num tn-c">${egp(Math.ceil(x.c))}</b></button>`).join("");
+      L.innerHTML = out.sort((x, y) => y.c - x.c).map((x, i) => `<button type="button" class="tn-d" data-see="${x.r.id}" data-type="${x.r.type}" style="--i:${i}">${dishPhoto(x.r.id, "tn-pic", 1)}<span class="tn-t"><b>${esc(x.r.name)}</b><small>${esc(t("{n} min", {n: x.r.time}))} · ${esc(t(RecipeView.level(x.r)))}</small></span><b class="num tn-c">${egp(Math.ceil(x.c))}</b></button>`).join("");
     };
     R.addEventListener("input", () => { turn = 0; paint(); });
     $("tnMore").addEventListener("click", () => { turn++; paint(); });

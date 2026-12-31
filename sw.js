@@ -6,7 +6,7 @@
    - The fonts are saved too: the site's own (fonts folder, they have a version in their address) and Google's, which the
      accessibility tools use.
    - Accounts, Supabase data and /api/ requests are never saved here. */
-const CACHE = "mezanety-v32";
+const CACHE = "mezanety-v33";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => {

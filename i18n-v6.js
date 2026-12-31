@@ -642,6 +642,8 @@ Object.assign(FR, {
     "You don't need to do anything. The first time you open Mezanety, Plus unlocks for 14 days. No account and no card needed.": ["مش محتاج تعمل أي حاجة. أول ما تفتح ميزانيتي، بلس بيتفتح لك 14 يوم. من غير حساب ومن غير كارت.", "Vous n'avez rien à faire. La première fois que vous ouvrez Mezanety, Plus se débloque pendant 14 jours. Sans compte et sans carte."],
     "What happens after the 14 days?": ["إيه اللي بيحصل بعد الـ 14 يوم؟", "Que se passe-t-il après les 14 jours ?"],
     "The meal planner, the recipes and the AI helper lock until you choose Plus or Family. Today's prices, About and Contact stay open for everyone.": ["خطة الأكل والوصفات والمساعد الذكي بيتقفلوا لحد ما تختار بلس أو العيلة. أسعار النهارده وعن الموقع وكلّمنا بيفضلوا مفتوحين للكل.", "Le planificateur de repas, les recettes et l'assistant IA se verrouillent jusqu'à ce que vous choisissiez Plus ou Famille. Les prix du jour, À propos et Contact restent ouverts à tous."],
+    "Watch how to cook": ["شوف طريقة العمل", "Voir la recette en vidéo"],
+    "Dish photos from Pexels and Unsplash. Some show a very similar dish.": ["صور الأكل من Pexels وUnsplash. بعض الصور لأكلة شبهها جدًا.", "Photos des plats : Pexels et Unsplash. Certaines montrent un plat très proche."],
   };
   for (const [k, v] of Object.entries(W)) { if (!(k in AR)) AR[k] = v[0]; if (!(k in FR)) FR[k] = v[1]; }
   // French: "?", "!", ":" and "»" never start a line on their own

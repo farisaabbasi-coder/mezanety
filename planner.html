@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="style.css?v=232">
 <script src="i18n.js?v=221"></script>
 <script>/* the Arabic or French words load only for people reading in that language */
-if (LANG === "ar") document.write('<script src="i18n-ar.js?v=221"><\/script><script src="i18n-v6.js?v=226"><\/script>');
-else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=221"><\/script><script src="i18n-v6.js?v=226"><\/script>');</script>
+if (LANG === "ar") document.write('<script src="i18n-ar.js?v=221"><\/script><script src="i18n-v6.js?v=228"><\/script>');
+else if (LANG === "fr") document.write('<script src="i18n-fr.js?v=221"><\/script><script src="i18n-v6.js?v=228"><\/script>');</script>
 <script src="a11y.js?v=5"></script>
 <script src="splash.js?v=210"></script>
 <meta property="og:title" content="Meal planner that fits your budget | Mezanety">
@@ -125,10 +125,10 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
 }
 .packnote{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--greenbg);color:var(--ink)}
 </style>
-<link rel="stylesheet" href="tidy.css?v=17">
+<link rel="stylesheet" href="tidy.css?v=20">
 <style>
 /* pictures of the food (food/): on each meal, in the swap window and in the shopping list */
-.mpic{flex:none;width:68px;height:51px;object-fit:contain;margin:-4px 0}
+.mpic{flex:none;width:68px;height:51px;object-fit:cover;border-radius:9px;margin:-4px 0}
 .ipic{flex:none;width:40px;height:40px;object-fit:contain}
 .sl-i.got .ipic{opacity:.45}
 .sw-opt .sw-n{flex:1;text-align:start}
@@ -242,11 +242,13 @@ dialog#survey[open]{display:flex;animation:svIn .35s var(--ease,ease) both}
 <script src="account.js?v=211"></script>
 <script src="helper.js?v=232"></script>
 <script src="motion.js?v=220"></script>
-<script src="common.js?v=262"></script>
+<script src="common.js?v=263"></script>
 <script src="app.js?v=232"></script>
 <script src="search.js?v=220"></script>
-<script src="recipe.js?v=100"></script>
-<script src="cook.js?v=102"></script>
+<script src="photos.js?v=101"></script>
+<script src="videos.js?v=100"></script>
+<script src="recipe.js?v=103"></script>
+<script src="cook.js?v=103"></script>
 <script src="spend.js?v=100"></script>
 <script>
 MZ.ready(() => {
@@ -318,7 +320,7 @@ MZ.ready(() => {
   // pictures of the dishes and the shopping items. Dishes from other countries have none yet, so they keep their icon
   // the pictures sit next to the pages; if they are in the food folder instead, they are found there
   window.picGone = i => { if (i.dataset.f) return i.remove(); i.dataset.f = 1; i.src = "food/" + i.getAttribute("src"); };
-  const dishPic = r => r.world ? "" : `<img class="mpic" src="${r.id}.webp" alt="" width="400" height="300" loading="lazy" decoding="async" onerror="picGone(this)">`;
+  const dishPic = r => dishPhoto(r.id, "mpic", 1);
   const itemPic = id => `<img class="ipic" src="i-${id}.webp" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="picGone(this)">`;
   let swappedKey = null;
   function render(o, quiet = false){

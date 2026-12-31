@@ -467,7 +467,7 @@ html .cside .card:nth-child(1)::before{background:var(--redbg)}html .cside .card
 .ck-arch{position:absolute;inset:0 34px;border-radius:126px 126px 26px 26px;background:#d93d22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff8ec' stroke-width='1.1' opacity='.2'%3E%3Cpath d='M28 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z'/%3E%3Cpath d='M14 14h28v28H14z' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E") center/50px;box-shadow:inset 0 0 0 9px rgba(255,248,236,.2)}
 .ck-pot{position:absolute;left:60px;top:200px;width:200px;height:150px;transform-origin:50% 92%}.ck-pot>*{position:absolute}
 .ck-b,.ck-f{inset:0;width:200px;height:150px;overflow:visible}.ck-l{left:0;top:-34px;width:200px;height:70px;opacity:0}
-.ck-i{left:69px;top:-9px;width:62px;height:62px;object-fit:contain;opacity:0}.ck-d{left:38px;top:-24px;width:124px;height:93px;object-fit:contain;opacity:0;filter:drop-shadow(0 8px 10px rgba(20,8,4,.35))}
+.ck-i{left:69px;top:-9px;width:62px;height:62px;object-fit:contain;opacity:0}.ck-d{left:53px;top:-24px;width:93px;height:93px;object-fit:cover;border-radius:50%;border:4px solid #fff;opacity:0;filter:drop-shadow(0 8px 10px rgba(20,8,4,.35))}
 .ck-g{left:-60px;top:-200px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,205,.95),rgba(255,214,130,.45) 38%,transparent 68%);opacity:0}
 .ck-fire{position:absolute;left:85px;top:336px;width:150px;height:34px;overflow:visible}.ck-fire path{transform-box:fill-box;transform-origin:50% 100%;animation:ckFire .34s ease-in-out infinite alternate}.ck-fire path:nth-child(2n){animation-delay:.15s}.ck-fire path:nth-child(3n){animation-delay:.24s}
 @keyframes ckFire{from{transform:scale(.86,.72)}to{transform:scale(1.06,1.12)}}
@@ -480,3 +480,19 @@ html .mt .slot{font-size:12.5px!important}
 .bkr>span{min-width:0}.bkr .rcp-n{flex:none}.bkr .rcp-n button{flex:0 0 38px}
 /* phones: the "Edited by" line and the free-trial days stay on one line, in full */
 @media(max-width:430px){html .mzBy .wrap{gap:8px;padding-inline:12px}html .mzBy span,html .mzBy a{font-size:clamp(10.5px,3.1vw,12.5px);white-space:nowrap}html .mzBy .tr a{margin-inline-start:5px}}
+
+/* real photos of the dishes: on the recipe cards, in the recipe window, on the home page and in the planner */
+html .rc .rtop{background:var(--surface)}html .rc .rtop::before,html .rc .rtop::after{display:none}
+html .rc .rtop.pic{aspect-ratio:4/3;align-items:flex-start;padding:12px;background:var(--surface);overflow:hidden}
+html .rc .rtop .rc-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+html .rc .rtop.pic .rfacts{margin-inline:0 auto}html .rc .rtop.pic .tag{background:#fff;color:#14231b}
+html .rc .rtop.pic .plusbadge{margin-inline-start:auto}
+html .rc-locked .rc-pic{opacity:.6}
+@media(max-width:760px){html .rc .rtop.pic{padding:10px;margin-bottom:6px}}
+.tn-pic{flex:none;width:76px;height:57px;object-fit:cover;border-radius:12px;background:var(--surface)}
+html .rc .rtop.pic .tag{box-shadow:0 1px 4px rgba(20,35,27,.28)}html .rc .rtop.pic .fav{box-shadow:0 1px 4px rgba(20,35,27,.28)}
+html .rcp-foot{margin-top:0}
+/* the recipe window opens out of its card (recipe.js, unfold), so the usual pop is off while it is open */
+html dialog.rcp.rcp-fly[open]{animation:none!important;transition:none!important}
+.rcp-yt{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:14.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:border-color .15s,background .15s}
+.rcp-yt img{display:block;width:29px;height:20px}@media(hover:hover){.rcp-yt:hover{border-color:#ff0033;background:color-mix(in srgb,#ff0033 6%,var(--card))}}.rcp-yt:focus-visible{outline:3px solid var(--green);outline-offset:2px}

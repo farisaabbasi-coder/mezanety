@@ -478,3 +478,5 @@ html .cside .card:nth-child(1)::before{background:var(--redbg)}html .cside .card
 html .mt .slot{font-size:12.5px!important}
 .family .fg{min-width:24px;display:inline-grid;justify-items:center;align-items:end}
 .bkr>span{min-width:0}.bkr .rcp-n{flex:none}.bkr .rcp-n button{flex:0 0 38px}
+/* phones: the "Edited by" line and the free-trial days stay on one line, in full */
+@media(max-width:430px){html .mzBy .wrap{gap:8px;padding-inline:12px}html .mzBy span,html .mzBy a{font-size:clamp(10.5px,3.1vw,12.5px);white-space:nowrap}html .mzBy .tr a{margin-inline-start:5px}}

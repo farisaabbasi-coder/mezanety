@@ -168,7 +168,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   if (nav && !by) {
     by = document.createElement("aside");
     by.className = "mzBy"; by.setAttribute("data-notr", ""); by.setAttribute("aria-label", "Mezanety");
-    by.innerHTML = `<div class="wrap"><span class="tr" dir="auto"></span><span class="by" dir="auto">${L === "ar" ? "تعديل: فارس" : L === "fr" ? "Modifié par Faris" : "Edited by Faris"}</span></div>`;
+    by.innerHTML = `<div class="wrap"><span class="tr" dir="auto"></span><span class="by" dir="auto">${L === "ar" ? "تعديل: فارس - سنة أولى" : L === "fr" ? "Par : Faris - 1re année" : "Edited by: Faris - Year 1"}</span></div>`;
     nav.after(by);
   }
 
